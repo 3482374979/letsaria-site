@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
-    <loc>https://letsaria.com/ko/</loc>
-    <lastmod>2026-10-22</lastmod>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://letsaria.com/ko/"/>
+    <loc>https://letsaria.com/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://letsaria.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://letsaria.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://letsaria.com/"/>
   </url>
@@ -33,9 +33,9 @@
   </url>
   <url>
     <loc>https://letsaria.com/en/</loc>
-    <lastmod>2026-10-22</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <xhtml:link rel="alternate" hreflang="en" href="https://letsaria.com/en/"/>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://letsaria.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://letsaria.com/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://letsaria.com/"/>
   </url>
   <url>

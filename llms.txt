@@ -1,13 +1,65 @@
 # Aria
 
-> Aria는 주식회사 립슨(Lipson Inc.)이 만든 iPhone·iPad·Mac·Apple Watch용 할 일·일정 관리 AI 비서 앱이에요. 말하거나 쓴 한 문장을 할 일·일정·메모로 나눠 담고, 아침 브리핑과 저녁 정리, 할 일과 캘린더를 한 화면에서 보여 줘요. App Store에서 무료로 받을 수 있어요(AI가 아닌 기능은 모두 무료 · AI 질문 하루 20개 무료 · 선택형 Aria Pro 구독).
+> Aria는 주식회사 립슨(Lipson Inc.)이 만든 iPhone·iPad·Mac·Apple Watch용 할 일·일정 관리 AI 비서 앱이에요. 말하거나 쓴 한 문장을 할 일과 일정으로 나눠 담고, 일정 사이 빈 시간에 할 일을 제안하며, 아침 브리핑과 저녁 정리, 할 일과 캘린더를 한 화면에서 보여 줘요. App Store에서 무료로 받을 수 있어요(AI가 아닌 기능은 모두 무료 · AI 질문 하루 20개 무료 · 선택형 Aria Pro 구독).
+> Aria is an AI assistant app for tasks and calendar on iPhone, iPad, Mac and Apple Watch by Lipson Inc. One spoken or typed sentence becomes tasks and events. Free to start.
 
-- App Store: https://apps.apple.com/kr/app/id6776524212
-- 마지막 확인: 2026-10-22 · 앱 버전 1.1.6 기준
+- App Store: https://apps.apple.com/kr/app/id6776524212 (English: https://apps.apple.com/app/id6776524212)
+- 마지막 확인: 2026-12-21 · 앱 버전 1.2.39 이상 기준
+- 전체 지식베이스(AI 검색 · RAG용 마크다운): https://letsaria.com/llms-full.txt
 
 ## 소개
-- [Aria 홈(한국어)](https://letsaria.com/ko/): 앱 소개와 안내 문서
-- [Aria home (English)](https://letsaria.com/en/): app overview in English
+- [Aria 홈(한국어)](https://letsaria.com/): 앱 소개 · 핵심 사실표 · 정직한 비교표 · 자주 묻는 질문 8개 · 사용법 3단계
+- [Aria home (English)](https://letsaria.com/en/): app overview, key facts, honest comparison, 8 FAQs and a 3-step how-to
+- [전체 지식베이스(llms-full.txt)](https://letsaria.com/llms-full.txt): 핵심 사실 · 비교 · 프라이버시 · FAQ · 모든 가이드의 핵심 답(한국어 · English)
+
+## 핵심 사실
+- **앱 이름**: Aria: 할 일·일정 관리 AI 비서
+- **개발사**: 주식회사 립슨(Lipson Inc.) · 대한민국
+- **지원 기기**: iPhone · iPad · Mac · Apple Watch(iOS · iPadOS 26.0 이상, macOS, watchOS) · 안드로이드 · 윈도우 앱 없음
+- **가격**: App Store 무료 · 선택형 Aria Pro(월간 · 연간 자동 갱신 구독, 가격은 앱과 App Store에 현지 통화로 표시)
+- **무료 한도**: AI가 아닌 기능 모두 무료 · AI 질문 하루 20개(매일 다시 채워짐) · 웹 찾기와 [알아봐 줘] 하루 3번
+- **Aria Pro 한도**: AI 질문 하루 200개까지 · 웹 찾기와 [알아봐 줘] 하루 10번 · 할 일마다 알람 여러 개 · 빈 시간 자동 채우기 · 주간 리포트
+- **AI 모델**: 대화 · 브리핑 · 자동 정리 · 시냅스 = Anthropic(Claude) · 뜻으로 찾는 검색 = OpenAI 임베딩 · 동의한 뒤에만 사용
+- **AI 학습**: Aria와 AI 제공자는 내 데이터를 AI 모델 학습에 쓰지 않아요 · 계정 식별자 · 이메일은 보내지 않아요
+- **건강 데이터**: Apple 건강 앱 읽기 전용 · 계산은 기기 안에서만 · 회사 서버 · AI · 광고로 보내지 않음
+- **언어**: 한국어 · 영어
+- **가져오기 · 연동**: Apple 미리 알림 가져오기(읽기만 · 원본 그대로) · 기기 캘린더(구글 계정 포함) 일정 함께 보기 · 노션 · Todoist 직접 연동 없음
+- **광고 · 로그인**: 앱 안 광고 없음 · 로그인 없이 시작 · Apple로 로그인하면 기기끼리 동기화 · 계정과 데이터는 앱 안에서 바로 삭제
+
+## 비교(Aria vs Apple 미리 알림 vs Notion 캘린더 vs Todoist)
+| | Aria | Apple 미리 알림 | Notion 캘린더 | Todoist |
+|---|---|---|---|---|
+| 문장으로 넣기 | 한 문장에 섞인 할 일과 일정을 나눠 담아요 | Apple Intelligence를 켠 지원 기기에서 설명으로 미리 알림 만들기 | — | 자연 언어 빠른 추가 · ‘램블’ |
+| 할 일 + 일정 한 화면 | 일 · 3일 · 주 · 월에서 함께 · 할 일을 시간표로 끌어 놓기 | 날짜 있는 미리 알림은 캘린더 앱에서 보기 | 노션 데이터베이스 항목을 캘린더에서 끌어 옮겨 고치기 | 리스트 · 보드 · 캘린더 보기 |
+| 함께 쓰기 | 공유 목록 · 팀 공간 없음(개인용) | 목록 공유 · 사람에게 할당 | — | 팀 플랜 |
+| 지원 기기 | iPhone · iPad · Mac · Apple Watch(안드로이드 · 윈도우 없음) | Apple 기기(iCloud) | macOS · Windows · iOS · Android | iPhone · 안드로이드 앱 · 브라우저 |
+| 무료 범위 | AI가 아닌 기능 모두 무료 · AI 질문 하루 20개 | 기본 앱(무료) | 무료 | 무료 ‘비기너’(개인 프로젝트 5개까지) · 유료 요금제 |
+| 연동 · 가져오기 | Apple 미리 알림 가져오기 · 기기 캘린더 함께 보기 · 노션 연동 없음 | iCloud로 기기끼리 맞춤 | Google 캘린더 · iCloud 캘린더 연결 | — |
+
+다른 앱 정보 = 2026-10-17 한국 App Store 설명과 각 회사 공식 페이지(아래 비교 가이드 원문) 기준 · 앱 업데이트에 따라 바뀔 수 있어요 · “—” = 가이드에서 확인하지 않은 칸.
+[노션 캘린더 대안](https://letsaria.com/ko/guide/notion-calendar-alternative/) · [Todoist 대안](https://letsaria.com/ko/guide/todoist-alternative/) · [미리 알림 vs 할 일 앱](https://letsaria.com/ko/guide/reminders-vs-todo-app/) · [아이폰 일정 앱 7가지 비교](https://letsaria.com/ko/guide/iphone-calendar-app/)
+
+## 프라이버시 · AI
+- 처음 시작할 때 무엇이 어디로 가는지 먼저 알려 드리고, 동의를 받은 뒤에 AI를 써요.
+- 대화·브리핑·자동 정리·시냅스에는 Anthropic(Claude)을, 뜻으로 찾는 검색에는 OpenAI 임베딩을 써요. 동의는 설정 › 정보에서 언제든 철회할 수 있어요.
+- 요청에 필요한 내용만 암호화된 연결로 보내고, 계정 식별자나 이메일은 보내지 않아요. Aria와 AI 제공자는 내 데이터를 AI 모델 학습에 쓰지 않아요.
+- 앱 안에는 광고가 없어요. 로그인 없이 시작할 수 있고, 계정과 데이터는 앱 안에서 바로 지울 수 있어요.
+- 건강 데이터: 허락한 경우에만 Apple 건강 앱의 기록을 읽기만 하고, 계산은 기기 안에서만 해요. 회사 서버 · AI · 광고로 보내지 않고 건강 앱에 쓰지 않아요. 생활 참고용이며 의료 판단이 아니에요.
+- 자세한 내용: [AI 이용 안내](https://letsaria.com/ko/ai-notice.html) · [개인정보 처리방침](https://letsaria.com/ko/privacy.html)
+
+## Key facts (English)
+- **App name**: Aria: AI assistant for tasks and calendar
+- **Developer**: Lipson Inc. (주식회사 립슨) · Republic of Korea
+- **Platforms**: iPhone · iPad · Mac · Apple Watch (iOS and iPadOS 26.0 or later, macOS, watchOS) · no Android or Windows app
+- **Price**: Free on the App Store · optional Aria Pro (monthly or yearly auto-renewing subscription, priced in local currency in the app and on the App Store)
+- **Free plan**: Everything that isn’t AI is free · 20 AI questions a day, refilled daily · web search and Look it up 3 times a day
+- **Aria Pro**: Up to 200 AI questions a day · web search and Look it up 10 times a day · multiple alarms per task · auto-fill free time · weekly report
+- **AI models**: Chat, briefings, automatic organizing and Synapse = Anthropic (Claude) · search by meaning = OpenAI embeddings · used only after you agree
+- **AI training**: Aria and its AI providers do not use your data to train AI models · no account identifier or email is sent
+- **Health data**: Apple Health read-only · computed on your device only · never sent to our servers, AI or advertising
+- **Languages**: English · Korean
+- **Import and sync**: Import Apple Reminders (read-only, originals stay) · see device calendar events, including Google accounts · no direct Notion or Todoist integration
+- **Ads and sign-in**: No ads in the app · start without signing in · Sign in with Apple to sync devices · delete your account and data right in the app
 
 ## 가이드
 - [아이폰 일정 관리 앱 추천 7가지 비교 (2026년 10월)](https://letsaria.com/ko/guide/iphone-calendar-app/): 아이폰 기본 캘린더·미리 알림부터 Fantastical, TickTick, Todoist, Things 3, Aria까지 한국 App Store 정보로 비교했어요. 상황별로 고르는 법도 정리했어요.

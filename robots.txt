@@ -1,3 +1,34 @@
+# letsaria.com — 검색 · AI 검색 크롤러 모두 허용(2026-12-21)
+# LLMs: https://letsaria.com/llms.txt
+# LLMs (full): https://letsaria.com/llms-full.txt
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
 User-agent: *
 Allow: /
 

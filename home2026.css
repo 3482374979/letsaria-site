@@ -1,0 +1,192 @@
+/* Aria 홈 2026 — home452.css 위에 얹는 덧층(바탕 판 = home452 그대로: 색 · 글 · 스크롤 장면 리듬).
+   더하는 것: 유리 머리 막대(Liquid Glass · 데스크톱에서 붙음) · 테마 토글 · 문장 나누기 체험 · 실제 캡처 벤토 ·
+   미리보기 영상 · 사실표 · 비교표 · 사용법 · 가이드 허브.
+   유리 = 떠 있는 것(머리 막대 · 체험판 · 영상 단추)에만. 나머지 판 = home452 처럼 옅은 회색 + 헤어라인 · 그림자 0.
+   움직임 = opacity/transform 만 · 동작 줄이기 = 정지. */
+:root{
+  --ink-3:#8a909b; --card:#ffffff;
+  --task:#2563eb; --event:#c2410c; --free:#047857;
+  --glass:rgba(255,255,255,.66); --glass-edge:rgba(255,255,255,.9); --glass-hair:rgba(29,29,31,.10);
+  --glass-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px -10px rgba(0,0,0,.16);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ink-3:#8e8e93; --card:#1c1c1e;
+    --task:#6b9bff; --event:#ff9f6b; --free:#4cd6a0;
+    --glass:rgba(28,28,30,.62); --glass-edge:rgba(255,255,255,.22); --glass-hair:rgba(255,255,255,.10);
+    --glass-shadow:0 1px 2px rgba(0,0,0,.4),0 10px 32px -10px rgba(0,0,0,.8);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ink-3:#8e8e93; --card:#1c1c1e;
+  --task:#6b9bff; --event:#ff9f6b; --free:#4cd6a0;
+  --glass:rgba(28,28,30,.62); --glass-edge:rgba(255,255,255,.22); --glass-hair:rgba(255,255,255,.10);
+  --glass-shadow:0 1px 2px rgba(0,0,0,.4),0 10px 32px -10px rgba(0,0,0,.8);
+}
+:root[data-theme="light"]{color-scheme:light}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:10px}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;padding:8px 14px;border-radius:12px;background:var(--paper);color:var(--ink)}
+.skip:focus{top:12px}
+
+/* ── Liquid Glass ── blur 20 · saturate 180% · 위 왼쪽이 밝은 반사 테두리 */
+.glass{
+  position:relative;isolation:isolate;background:var(--glass);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  box-shadow:var(--glass-shadow),inset 0 1px 0 var(--glass-edge),inset 0 0 0 1px var(--glass-hair);
+}
+.glass::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:-1;
+  background:linear-gradient(150deg,var(--glass-edge),transparent 42%,transparent 70%,var(--glass-edge));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.glass{background:var(--paper)}}
+
+/* ── 머리 막대 ── */
+.top{position:relative;z-index:40}
+.top .bar{display:flex;align-items:center;gap:4px;min-height:56px}
+.top .nav{padding:6px 9px;border-radius:10px;white-space:nowrap}
+.top .nav:hover{color:var(--ink)}
+.top .nav.anchor{display:none}
+.theme{display:inline-flex;gap:2px;padding:3px;border-radius:12px;margin-left:4px;background:var(--mist)}
+.theme[hidden]{display:none}
+.theme button{appearance:none;border:0;background:transparent;color:var(--ink-2);cursor:pointer;width:30px;height:28px;border-radius:9px;display:grid;place-items:center;padding:0}
+.theme button svg{width:16px;height:16px}
+.theme button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.14)}
+@media (min-width:960px){
+  .top{position:sticky;top:12px;margin:12px 0 0}
+  .top .bar{border-radius:20px;padding:6px 10px 6px 24px;max-width:1180px}
+  .story-on .step-hero{padding-top:44px}
+  .top .nav.anchor{display:inline-block}
+  .story-on .stage{top:max(84px,calc((100svh - var(--stage-h,800px)) / 2 + 30px))}
+}
+@media (max-width:959px){.top .bar.glass{background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}.top .bar.glass::before{display:none}}
+@media (max-width:420px){.top .nav{padding:6px 5px;font-size:14px}.brand{font-size:17px}}
+
+/* ── 문장 나누기 체험(히어로 안 · 떠 있는 유리 판) ── */
+.pg{margin-top:30px;max-width:640px;border-radius:24px;padding:18px}
+.pg h2{margin:0;font-size:17px;line-height:1.35;letter-spacing:-.01em;font-weight:700}
+.pg .hint{margin:4px 0 12px;font-size:14px;line-height:1.5;color:var(--ink-2)}
+.pg form{display:flex;gap:8px}
+.pg input{flex:1;min-width:0;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:11px 13px}
+.pg button.go{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:600;font-size:15px;color:var(--blue-ink);background:var(--blue);border-radius:14px;padding:0 18px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.chip{appearance:none;cursor:pointer;font:inherit;font-size:13px;line-height:1.35;text-align:left;color:var(--ink-2);background:transparent;border:1px solid var(--line);border-radius:999px;padding:6px 11px;max-width:100%}
+.chip[aria-pressed="true"]{border-color:var(--blue);color:var(--blue)}
+.out{display:grid;gap:8px;margin-top:14px}
+@media (min-width:700px){.out{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.grp{border-radius:16px;padding:10px 12px;background:var(--paper);border:1px solid var(--line)}
+.grp h3{margin:0 0 6px;font-size:12.5px;font-weight:700;display:flex;align-items:center;gap:6px}
+.grp h3::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.grp.task h3{color:var(--task)} .grp.event h3{color:var(--event)} .grp.free h3{color:var(--free)}
+.grp ul{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.grp li{display:flex;flex-direction:column;gap:1px;font-size:14.5px;line-height:1.4}
+.grp li b{font-weight:600}
+.grp li span{font-size:12.5px;color:var(--ink-2)}
+.grp li.none{color:var(--ink-3);font-size:13.5px}
+.pg .note{margin:10px 2px 0;font-size:12px;line-height:1.5;color:var(--ink-3)}
+@media (prefers-reduced-motion: no-preference){
+  .out.fresh .grp li{animation:rise .38s cubic-bezier(.2,.7,.2,1) both}
+  .out.fresh .grp li:nth-child(2){animation-delay:.04s}
+  .out.fresh .grp li:nth-child(3){animation-delay:.08s}
+}
+@keyframes rise{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.kicker{margin:0 0 10px;font-size:15px;font-weight:600;color:var(--blue)}
+
+/* ── 기능 벤토(실제 App Store 캡처만) ── */
+.bento{display:grid;gap:14px;margin-top:36px;grid-template-columns:1fr}
+.tile{border-radius:24px;padding:24px;display:flex;flex-direction:column;gap:16px;overflow:hidden;background:var(--mist)}
+.t-txt{display:flex;flex-direction:column;gap:8px}
+.tile h3{font-size:20px}
+.tile p{margin:0;color:var(--ink-2);font-size:15.5px;line-height:1.55}
+.tile .tag{align-self:flex-start;font-size:13px;font-weight:600;color:var(--blue)}
+.tile .fine{margin:4px 0 0;font-size:13.5px}
+.tile .pic{margin:auto -24px -24px;height:340px;overflow:hidden}
+.tile .pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0}
+.entry{font-size:14px!important;color:var(--ink-3)!important}
+.dev{display:grid;gap:12px 20px;margin:0;padding:0;list-style:none;grid-template-columns:1fr 1fr}
+.dev b{display:block;font-size:16px}
+.dev span{font-size:14px;line-height:1.5;color:var(--ink-2)}
+@media (min-width:700px) and (max-width:1039px){
+  .bento{grid-template-columns:repeat(2,1fr)}
+  .b-health,.b-brain,.b-devices{grid-column:1/-1}
+}
+@media (min-width:700px){
+  .b-health,.b-brain{display:grid;grid-template-columns:1fr minmax(200px,42%);gap:24px}
+  .b-health .pic,.b-brain .pic{margin:-24px -24px -24px 0;height:auto;min-height:380px}
+}
+@media (min-width:1040px){
+  .bento{grid-template-columns:repeat(4,1fr);grid-template-areas:
+    "health health photo routine"
+    "brain brain record devices"
+    "brain brain focus devices"}
+  .b-health{grid-area:health} .b-photo{grid-area:photo} .b-routine{grid-area:routine}
+  .b-record{grid-area:record} .b-focus{grid-area:focus} .b-brain{grid-area:brain} .b-devices{grid-area:devices}
+  .b-brain{display:flex}
+  .b-brain .pic{margin:auto -24px -24px;height:520px;min-height:0}
+  .dev{grid-template-columns:1fr}
+}
+
+/* ── 실제 앱 미리보기 ── */
+.real-row{display:grid;gap:24px;margin-top:36px;align-items:start}
+@media (min-width:960px){.real-row{grid-template-columns:300px 1fr;gap:32px}}
+.vid{margin:0;justify-self:center}
+.vid-box{position:relative;width:min(300px,76vw);border-radius:12%/5.52%;overflow:hidden;border:1px solid var(--screen-line);background:var(--mist)}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:600/1300;object-fit:cover}
+.vid-btn{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;border:0;cursor:pointer;font:inherit;font-size:13.5px;font-weight:600;color:var(--ink);padding:8px 14px 8px 11px;border-radius:999px}
+.vid-btn[hidden]{display:none}
+.vid-ico{width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent currentColor}
+.vid-btn.playing .vid-ico{width:10px;height:12px;border:0;border-left:3px solid currentColor;border-right:3px solid currentColor}
+.vid figcaption,.gal figcaption{margin-top:10px;font-size:13.5px;line-height:1.45;color:var(--ink-2);text-align:center}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.gal figure{margin:0}
+.gal img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--screen-line)}
+@media (max-width:640px){.gal{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.gal figure{scroll-snap-align:start}}
+
+/* ── 사실표 · 비교표 ── */
+.factbox{margin-top:32px;max-width:980px;border-top:1px solid var(--line)}
+table{width:100%;border-collapse:collapse;font-size:15.5px;line-height:1.55}
+.facts th,.facts td{text-align:left;vertical-align:top;padding:14px 0;border-bottom:1px solid var(--line)}
+.facts th{width:28%;padding-right:20px;font-weight:600}
+.facts td{color:var(--ink-2)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:32px}
+.compare{min-width:760px}
+.compare caption{caption-side:bottom;text-align:left;padding:14px 0 0;font-size:13px;line-height:1.5;color:var(--ink-2)}
+.compare th,.compare td{text-align:left;vertical-align:top;padding:13px 14px;border-bottom:1px solid var(--line)}
+.compare thead th{font-size:14px;color:var(--ink-2);border-bottom:1px solid var(--ink-2)}
+.compare thead th.us{color:var(--blue)}
+.compare tbody th{font-weight:600;width:15%;padding-left:0}
+.compare td{color:var(--ink-2)}
+.compare td.us{background:var(--blue-soft);color:var(--ink)}
+.more-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin:20px 0 0;font-size:15px;font-weight:600}
+.more-links a{text-decoration:none}
+
+/* ── 사용법 ── */
+.howto{margin:32px 0 0;padding:0;list-style:none;display:grid;gap:14px;counter-reset:s}
+@media (min-width:860px){.howto{grid-template-columns:repeat(3,1fr)}}
+.howto li{border-radius:20px;padding:22px;background:var(--mist);counter-increment:s}
+.howto li::before{content:counter(s);display:grid;place-items:center;width:28px;height:28px;margin-bottom:14px;border-radius:50%;background:var(--blue);color:var(--blue-ink);font-size:14px;font-weight:700}
+.howto p{margin:6px 0 0;color:var(--ink-2);font-size:15.5px;line-height:1.55}
+
+/* ── 가이드 허브 ── */
+.guides{display:grid;gap:0 40px;margin:32px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+@media (min-width:700px){.guides{grid-template-columns:1fr 1fr}}
+.guides li{border-bottom:1px solid var(--line)}
+.guides a{display:flex;flex-direction:column;gap:4px;padding:16px 0;color:var(--ink);text-decoration:none}
+.guides a b{font-size:16.5px;line-height:1.4}
+.guides a span{font-size:14.5px;line-height:1.5;color:var(--ink-2)}
+.guides a:hover b{color:var(--blue)}
+.all-guides{margin-top:18px}
+.all-guides summary{cursor:pointer;font-weight:600;color:var(--blue);padding:8px 0}
+.gfilter{display:flex;margin:8px 0 14px;max-width:420px}
+.gfilter[hidden]{display:none}
+.gfilter input{flex:1;font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+.glist{columns:2 300px;column-gap:40px;margin:0 0 12px;padding:0 0 0 18px;font-size:15px;line-height:1.5}
+.glist li{break-inside:avoid;margin:0 0 7px}
+.glist li[hidden]{display:none}
+body>footer{padding:28px 20px 44px;background:var(--mist);font-size:13px;line-height:1.7;color:var(--ink-2)}
+body>footer .biz{max-width:1160px;margin:0 auto;display:flex;flex-wrap:wrap;gap:2px 16px}
+body>footer a{color:var(--ink)}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
