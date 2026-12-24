@@ -1,0 +1,20 @@
+{
+  "client_id": "https://letsaria.com/connect/client-notion.json",
+  "client_name": "Aria",
+  "client_uri": "https://letsaria.com",
+  "redirect_uris": [
+    "https://letsaria.com/connect/notion",
+    "http://127.0.0.1:47831/connect/notion",
+    "http://127.0.0.1:47832/connect/notion",
+    "http://127.0.0.1:47833/connect/notion"
+  ],
+  "application_type": "native",
+  "grant_types": [
+    "authorization_code",
+    "refresh_token"
+  ],
+  "response_types": [
+    "code"
+  ],
+  "token_endpoint_auth_method": "none"
+}
