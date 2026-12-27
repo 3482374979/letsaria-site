@@ -13,7 +13,9 @@ if(t!==cur)l.replace(t==='en'?'/en/':'/');
 })();
 </script>
 <script>
-(function(){try{var r=document.documentElement,t=localStorage.getItem('aria-theme');if(t==='light'||t==='dark')r.setAttribute('data-theme',t);if(window.matchMedia&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window){r.classList.add('story-on');addEventListener('load',function(){if(!window.__ariaStory)r.classList.remove('story-on')})}}catch(e){}})();
+(function(){var r=document.documentElement,m=window.matchMedia,t;r.classList.add('js');try{t=localStorage.getItem('aria-theme');if(t==='light'||t==='dark')r.setAttribute('data-theme',t)}catch(e){}
+addEventListener('load',function(){if(!window.__aria)r.classList.remove('mo','js')});
+if(m&&!m('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in window&&window.CSS&&CSS.supports('width','1cqw')&&CSS.supports('height','1svh'))r.classList.add('mo')})();
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
@@ -27,8 +29,8 @@ if(t!==cur)l.replace(t==='en'?'/en/':'/');
 <link rel="alternate" hreflang="x-default" href="https://letsaria.com/">
 <link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
 <meta name="apple-itunes-app" content="app-id=6776524212">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#2458d6">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050b24">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aria">
 <meta property="og:locale" content="ko_KR">
@@ -45,11 +47,8 @@ if(t!==cur)l.replace(t==='en'?'/en/':'/');
 <meta name="twitter:image" content="https://letsaria.com/assets/og-guide.jpg">
 <link rel="icon" type="image/png" href="/start/aria-icon.png">
 <link rel="apple-touch-icon" href="/start/aria-icon.png">
-<link rel="preload" as="image" href="/assets/home452/ko-0-talk-900.webp" imagesrcset="/assets/home452/ko-0-talk-600.webp 600w, /assets/home452/ko-0-talk-900.webp 900w" imagesizes="(min-width: 960px) 340px, 264px">
-<link rel="stylesheet" href="/home452.css">
-<link rel="stylesheet" href="/home2026.css">
-<script src="/home452.js" defer></script>
-<script src="/home2026.js" defer></script>
+<link rel="stylesheet" href="/main.css">
+<script src="/main.js" defer></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -309,274 +308,240 @@ if(t!==cur)l.replace(t==='en'?'/en/':'/');
 </head>
 <body>
 <a class="skip" href="#main">본문으로 건너뛰기</a>
-<header class="top">
-  <div class="wrap bar glass">
-    <a class="brand" href="/"><img src="/start/aria-icon.png" width="28" height="28" alt="">Aria</a>
-    <a class="nav anchor" href="#try">체험</a><a class="nav anchor" href="#features">기능</a><a class="nav anchor" href="#compare">비교</a><a class="nav anchor" href="#faq">질문</a><a class="nav" href="/ko/guide/">가이드</a><a class="nav" href="/en/" hreflang="en" lang="en" data-lang="en">English</a>
-    <div class="theme" role="group" aria-label="화면 테마" hidden>
-      <button type="button" data-v="light" aria-pressed="false" title="라이트"><span class="sr">라이트</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6 6 6M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></svg></button><button type="button" data-v="dark" aria-pressed="false" title="다크"><span class="sr">다크</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z"/></svg></button><button type="button" data-v="system" aria-pressed="true" title="시스템"><span class="sr">시스템</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17Z" fill="currentColor"/></svg></button>
-    </div>
-  </div>
-</header>
-
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="i-undo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14.5 4 9.5l5-5"/><path d="M4 9.5h10.5a5 5 0 0 1 0 10H11"/></g></symbol><symbol id="i-down" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9.5 6 6 6-6"/></g></symbol><symbol id="i-up" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14.5 6-6 6 6"/></g></symbol><symbol id="i-right" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></g></symbol><symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></g></symbol><symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g></symbol><symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></g></symbol><symbol id="i-list" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6.5h11M9 12h11M9 17.5h11"/></g><g fill="currentColor"><circle cx="4.5" cy="6.5" r="1.5"/><circle cx="4.5" cy="12" r="1.5"/><circle cx="4.5" cy="17.5" r="1.5"/></g></symbol><symbol id="i-tasks" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 8h7M12.5 16h7"/><circle cx="6.6" cy="16" r="2.6"/></g><g fill="currentColor"><circle cx="6.6" cy="8" r="3.6"/></g><path d="m5.1 8.1 1.1 1.1 2-2.2" fill="none" stroke="var(--glyph-bg,#fff)" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="3.6"/><path d="M4.6 9.4h14.8"/></g><g fill="currentColor"><circle cx="8.4" cy="12.9" r="1.1"/><circle cx="12" cy="12.9" r="1.1"/><circle cx="15.6" cy="12.9" r="1.1"/><circle cx="8.4" cy="16.4" r="1.1"/><circle cx="12" cy="16.4" r="1.1"/></g></symbol><symbol id="i-mic" viewBox="0 0 24 24"><g fill="currentColor"><rect x="8.8" y="3" width="6.4" height="11" rx="3.2"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:1.7"><path d="M5.8 11.2a6.2 6.2 0 0 0 12.4 0M12 17.6V21M9 21h6"/></g></symbol><symbol id="i-send" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:2.4"><path d="M12 19V5.5M6 11l6-6 6 6"/></g></symbol><symbol id="i-grid" viewBox="0 0 24 24"><g fill="currentColor"><rect x="3.5" y="3.5" width="7.6" height="7.6" rx="2"/><rect x="12.9" y="3.5" width="7.6" height="7.6" rx="2"/><rect x="3.5" y="12.9" width="7.6" height="7.6" rx="2"/><rect x="12.9" y="12.9" width="7.6" height="7.6" rx="2"/></g></symbol><symbol id="i-plan" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.4V8.2A3.2 3.2 0 0 0 16.800 5H6.700A3.2 3.2 0 0 0 3.500 8.200V16.300A3.2 3.2 0 0 0 6.700 19.500H11"/><path d="M4 9.300h15.500"/></g><g fill="currentColor"><circle cx="17.600" cy="17.400" r="4.600"/></g><path d="m15.600 17.500 1.500 1.500 2.700-3" fill="none" stroke="var(--glyph-bg,#fff)" stroke-width="1.500" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-tray" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.600 13.500h4.600l1.200 2.200h5.200l1.200-2.200h4.600"/><path d="M3.600 13.300 6 7.200A2.500 2.500 0 0 1 8.300 5.600h7.400A2.500 2.500 0 0 1 18 7.200l2.400 6.100v3.700a2.400 2.400 0 0 1-2.400 2.400H6a2.400 2.400 0 0 1-2.400-2.400z"/><path d="M8.600 9.400h6.800"/></g></symbol><symbol id="i-nodes" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5.200" cy="6.200" r="2.900"/><circle cx="18.800" cy="6.200" r="2.900"/><circle cx="12" cy="18" r="2.900"/></g><path d="M9.600 6.200h5M7.400 9.600l2.600 5M16.600 9.600l-2.600 5" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linecap="round" stroke-dasharray="0 3.100"/></symbol><symbol id="i-speaker" viewBox="0 0 24 24"><g fill="currentColor"><path d="M11.600 5.200v13.600a.9.9 0 0 1-1.500.7L6.300 16H4.400A1.400 1.400 0 0 1 3 14.600V9.400A1.400 1.400 0 0 1 4.400 8h1.900l3.800-3.500a.9.9 0 0 1 1.500.7z"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.800 9.200a4 4 0 0 1 0 5.600M17.600 6.600a7.700 7.700 0 0 1 0 10.800"/></g></symbol><symbol id="i-redo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.600 12.600A6.700 6.700 0 1 1 12 5.600h2.400"/><path d="m11.800 2.800 2.900 2.800-2.900 2.900"/></g></symbol><symbol id="i-sliders" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:1.700"><path d="M3.500 7h9.300M17.800 7h2.700M3.500 12h2.700M11.200 12h9.300M3.500 17h9.300M17.800 17h2.700"/><circle cx="15.300" cy="7" r="2.100"/><circle cx="8.700" cy="12" r="2.100"/><circle cx="15.300" cy="17" r="2.100"/></g></symbol><symbol id="i-moon" viewBox="0 0 24 24"><g fill="currentColor"><path d="M19.600 14.600A8 8 0 0 1 9.400 4.400a8 8 0 1 0 10.200 10.200z"/></g></symbol><symbol id="i-sun" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="12" r="4.300"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v1.800M12 19.200V21M3 12h1.800M19.200 12H21M5.600 5.600l1.300 1.300M17.100 17.100l1.300 1.300M18.400 5.600l-1.300 1.300M6.900 17.100l-1.300 1.300"/></g></symbol><symbol id="i-auto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.500"/></g><g fill="currentColor"><path d="M12 4.500a7.500 7.500 0 0 1 0 15z"/></g></symbol><symbol id="i-more" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5.500" cy="12" r="1.800"/><circle cx="12" cy="12" r="1.800"/><circle cx="18.500" cy="12" r="1.800"/></g></symbol><symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 8h15M4.500 16h15"/></g></symbol><symbol id="i-bubble" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.600c0 4-3.600 7-8 7-1 0-2-.2-2.900-.5L4.700 19.600l1.200-3.500A6.500 6.500 0 0 1 4 11.600c0-4 3.600-7 8-7s8 3 8 7z"/></g></symbol><symbol id="i-back" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.300 12a7.700 7.700 0 1 0 2.600-5.800"/><path d="M4.600 3.800v3.400H8M12 8v4.300l2.700 1.800"/></g></symbol><symbol id="i-note" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7.500 3.800h9A2.500 2.500 0 0 1 19 6.300v11.400a2.500 2.500 0 0 1-2.500 2.500h-9A2.500 2.500 0 0 1 5 17.700V6.300a2.500 2.500 0 0 1 2.500-2.500z"/><path d="M8.800 8.600h6.400M8.800 12h6.400M8.800 15.400h3.600"/></g></symbol><symbol id="i-people" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.300" r="3.300"/><path d="M3.300 19c.4-3.400 2.800-5.400 5.700-5.400s5.300 2 5.700 5.400"/><path d="M15.800 5.400a3.200 3.200 0 0 1 0 5.900M17.300 13.900c1.900.7 3.100 2.500 3.400 5.100"/></g></symbol><symbol id="i-person" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="8.400" r="4"/><path d="M4.400 20c.5-4.400 3.700-6.800 7.600-6.800s7.100 2.400 7.600 6.800z"/></g></symbol><symbol id="i-search" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.800" cy="10.800" r="6.300"/><path d="m15.600 15.600 4.600 4.600"/></g></symbol><symbol id="i-window" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="4.500" width="17" height="15" rx="3.400"/><path d="M3.900 9h16.200"/></g><g fill="currentColor"><path d="m11 11.600 6 2.300-2.600 1-1 2.600z"/></g></symbol><symbol id="i-hand" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:1.700"><path d="M8.500 12V6.200a1.500 1.500 0 0 1 3 0V11m0-.6a1.500 1.500 0 0 1 3 0v1m0-.3a1.500 1.500 0 0 1 3 .2v3.600c0 3.200-2 5.600-5.200 5.600-2.400 0-3.800-1-5-3l-2-3.500a1.400 1.400 0 0 1 2.300-1.600L8.500 14"/></g></symbol><symbol id="i-drop" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 3.200c3.300 4 6 7.300 6 10.700a6 6 0 0 1-12 0c0-3.400 2.700-6.700 6-10.700z"/></g></symbol><symbol id="i-timer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13.300" r="7"/><path d="M12 9.600v3.700M9.800 3.200h4.400"/></g></symbol><symbol id="i-bell" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 3.400a6 6 0 0 0-6 6v3.200l-1.500 2.800a1 1 0 0 0 .9 1.500h13.200a1 1 0 0 0 .9-1.500L18 12.600V9.400a6 6 0 0 0-6-6zM9.800 18.600a2.300 2.300 0 0 0 4.400 0z"/></g></symbol><symbol id="i-wifi" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 18.600 9.500 16a3.500 3.500 0 0 1 5 0z"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:2.500;stroke-linecap:butt"><path d="M6.800 13.300a7.400 7.400 0 0 1 10.400 0M3.900 10.300a11.500 11.500 0 0 1 16.200 0"/></g></symbol><symbol id="i-bag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.500" y="7.500" width="17" height="11.500" rx="3"/><path d="M9 7.300V6a1.600 1.600 0 0 1 1.600-1.600h2.800A1.600 1.600 0 0 1 15 6v1.300M3.800 12.600h16.400"/></g></symbol><symbol id="i-link" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.700 0l3-3A4 4 0 0 0 13 5.300l-1 1M14 10a4 4 0 0 0-5.700 0l-3 3A4 4 0 0 0 11 18.700l1-1"/></g></symbol><symbol id="i-heart" viewBox="0 0 24 24"><g fill="currentColor"><path d="M12 20.200c-4.600-3.200-8.200-6.300-8.200-10.300A4.500 4.500 0 0 1 12 7.300a4.500 4.500 0 0 1 8.200 2.600c0 4-3.600 7.100-8.200 10.300z"/></g></symbol><symbol id="i-flag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20.500V4.800c3.500-1.800 6.500 1.800 11.500.2v8.600c-5 1.600-8-2-11.500-.2"/></g></symbol><symbol id="i-photo" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.800" y="5" width="16.400" height="14" rx="3.400"/><path d="m4.500 16.400 4.300-4.300 3.600 3.600 2.500-2.400 4.700 4.600"/></g><g fill="currentColor"><circle cx="15" cy="9.400" r="1.500"/></g></symbol><symbol id="i-face" viewBox="34 46 172 160"><path d="M79.91 63.82A54 54 0 0 1 160.09 63.82A170 170 0 0 1 195.62 125.37A54 54 0 0 1 155.54 194.81A170 170 0 0 1 84.46 194.81A54 54 0 0 1 44.38 125.37A170 170 0 0 1 79.91 63.82Z" fill="var(--face,#2563eb)"/><ellipse class="eye" cx="101" cy="132" rx="7.6" ry="12.3" fill="var(--eye,#fff)"/><ellipse class="eye" cx="139" cy="132" rx="7.6" ry="12.3" fill="var(--eye,#fff)"/></symbol></svg>
+<header class="top"><div class="pill">
+<a class="brand" href="/"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-face"/></svg><b>Aria</b></a>
+<span class="where" aria-hidden="true"><b></b><span class="mini"><i></i></span></span>
+<details class="menu"><summary aria-label="메뉴"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg></summary>
+<div class="sheet"><nav aria-label="메뉴"><a href="#try">체험</a><a href="#features">기능</a><a href="#compare">비교</a><a href="#pricing">요금</a><a href="#faq">질문</a><a href="/ko/guide/">가이드</a><a href="/ko/support.html">고객 지원</a><a href="/en/" hreflang="en" lang="en" data-lang="en">English</a></nav>
+<div class="themes" role="group" aria-label="화면 테마" hidden><button type="button" data-v="light" aria-pressed="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><span>라이트</span></button><button type="button" data-v="dark" aria-pressed="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><span>다크</span></button><button type="button" data-v="system" aria-pressed="true"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-auto"/></svg><span>시스템</span></button></div></div></details>
+<a class="get" href="https://apps.apple.com/kr/app/id6776524212">받기</a>
+</div></header>
 <main id="main">
-<section class="story wrap" aria-label="Aria 둘러보기">
-  <div class="steps">
-    <header class="step step-hero is-on" id="talk">
-      <div class="txt">
-        <h1>말하면,<br>할 일과 일정이<br>정리돼요.</h1>
-        <p class="sub">한 문장이면 할 일과 일정으로 나눠 담고, 물어보면 오늘 하루를 한 화면으로 보여 주는 AI 비서예요.</p>
-        <div class="cta">
-          <a class="badge" href="https://apps.apple.com/kr/app/id6776524212"><img src="/assets/home452/appstore-badge-ko.svg" width="156" height="48" alt="App Store에서 다운로드하기"></a>
-          <p class="cta-note">iPhone, iPad, Mac, Apple Watch에서 무료로 시작하세요.</p>
-        </div>
-        <div class="pg glass" id="try">
-          <h2>한 문장을 입력해 보세요</h2>
-          <p class="hint">예시를 누르거나 직접 써 보세요. Aria 방식으로 할 일 · 일정 · 빈 시간 제안을 나눠 보여 드려요.</p>
-          <form id="pg-form" role="search" autocomplete="off">
-            <label class="sr" for="pg-in">할 일과 일정을 한 문장으로</label>
-            <input id="pg-in" name="s" type="text" enterkeyhint="go" maxlength="200" value="금요일까지 보고서, 내일 오후 3시 팀 회의, 엄마한테 전화하기">
-            <button class="go" type="submit">나누기</button>
-          </form>
-          <div class="chips"><button type="button" class="chip" data-text="금요일까지 보고서, 내일 오후 3시 팀 회의, 엄마한테 전화하기" aria-pressed="false">금요일까지 보고서, 내일 오후 3시 팀 회의, 엄마한테 전화하기</button><button type="button" class="chip" data-text="토요일 오전 11시 치과 예약, 장보기, 일요일까지 여행 짐 싸기" aria-pressed="false">토요일 오전 11시 치과 예약, 장보기, 일요일까지 여행 짐 싸기</button><button type="button" class="chip" data-text="다음 주 월요일 오전 10시 면접, 자기소개서 다듬기, 오늘 저녁 7시 운동" aria-pressed="false">다음 주 월요일 오전 10시 면접, 자기소개서 다듬기, 오늘 저녁 7시 운동</button></div>
-          <div class="out" id="pg-out" aria-live="polite"><div class="grp task"><h3>할 일</h3><ul><li><b>보고서</b><span>금요일 마감 · 약 90분</span></li><li><b>엄마한테 전화하기</b><span>마감 없음 · 약 15분</span></li></ul></div><div class="grp event"><h3>일정</h3><ul><li><b>팀 회의</b><span>내일 오후 3:00–4:00</span></li></ul></div><div class="grp free"><h3>빈 시간 제안</h3><ul><li><b>내일 오전 9:00–10:30</b><span>보고서 · 90분</span></li><li><b>내일 오전 10:45–11:00</b><span>엄마한테 전화하기 · 15분</span></li></ul></div></div>
-          <p class="note">이 체험은 브라우저 안에서만 돌아가요. 입력한 글은 저장하거나 어디로도 보내지 않아요. 실제 앱에서는 AI가 문맥까지 읽고, 기기 캘린더 일정을 함께 보며 나눠 담아요.</p>
-        </div>
-      </div>
-      <figure class="shot"><img class="screen" src="/assets/home452/ko-0-talk-900.webp" srcset="/assets/home452/ko-0-talk-600.webp 600w, /assets/home452/ko-0-talk-900.webp 900w" sizes="(min-width: 960px) 300px, 264px" width="900" height="1957" decoding="async" alt="Aria 채팅: ‘오늘 할 일 보여줘’에 하루 띠와 할 일 제안으로 답한 화면"></figure>
-    </header>
+<section class="stage" id="talk" aria-label="한 문장이 하루가 되기까지"><span id="preview"></span><div class="pin">
+<div class="sky" aria-hidden="true"><i class="dusk"></i><i class="noon"></i><i class="night"></i></div>
+<div class="hero"><h1><span>말하면,</span> <span>할 일과 일정이</span> <span>정리돼요.</span></h1><p class="sub">한 문장이면 할 일과 일정으로 나눠 담고, 내 하루를 한 화면에 보여 주는 AI 비서예요.</p>
+<div class="cta"><a class="badge" href="https://apps.apple.com/kr/app/id6776524212"><img src="/assets/home452/appstore-badge-ko.svg" width="156" height="48" alt="App Store에서 다운로드하기"></a><p class="free">iPhone, iPad, Mac, Apple Watch에서 무료로 시작하세요.</p></div></div>
+<article class="step" id="say" data-name="말하기"><div class="say"><h2>한 문장이면<br>돼요.</h2><p>할 일과 일정이 섞여 있어도 나눠 담아요. 잘못 담겼으면 카드에서 바로 되돌려요.</p></div><figure class="ph p-say"><div class="ph-b" role="img" aria-label="Aria 채팅 화면. “금요일까지 보고서, 내일 오후 3시 팀 회의, 엄마한테 전화하기”라고 보내자 일정에 팀 회의가, 할 일에 보고서와 엄마한테 전화하기가 담기고 카드마다 되돌리기가 있어요."><div class="scr" aria-hidden="true">
+<div class="st"><b>7:20</b><i class="isl"></i><span class="sig"><i></i><i></i><i></i><i></i></span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg><span class="bat"></span></div>
+<div class="v chat">
+<div class="bar"><span class="who"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-face"/></svg><b>Aria</b></span><span class="cir"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-list"/></svg></span></div>
+<p class="me"><span>금요일까지 보고서, 내일 오후 3시 팀 회의, 엄마한테 전화하기</span></p>
+<p class="tho">생각 과정<svg class="i" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></p>
+<div class="card a1"><div class="hd"><i class="ic ev"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-cal"/></svg></i><b>추가한 일정</b><span class="btn"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-undo"/></svg>되돌리기</span></div>
+<div class="rw"><i class="bar4"></i><span><b>팀 회의</b><small>내일 오후 3:00–4:00</small></span></div></div>
+<div class="card a2"><div class="hd"><i class="ic tk"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-tasks"/></svg></i><b>추가한 할 일</b><span class="btn"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-undo"/></svg>되돌리기</span></div>
+<div class="rw"><i class="o"></i><span><b>보고서</b><small>금요일까지</small></span><em>1</em></div>
+<div class="rw"><i class="o"></i><span><b>엄마한테 전화하기</b><small>마감 없음</small></span><em>2</em></div></div>
+<p class="bot"><span>일정 하나와 할 일 두 개를 넣었어요. 보고서는 금요일까지예요.</span></p>
+<div class="inp"><span class="cir"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span><span class="fld">Aria에게 무엇이든…<i><svg class="i" aria-hidden="true" focusable="false"><use href="#i-mic"/></svg></i></span></div>
+<div class="tabs"><div class="tb"><span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-grid"/></svg><b>대시보드</b></span><span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plan"/></svg><b>플래너</b></span><span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-tray"/></svg><b>스크랩</b></span><span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-nodes"/></svg><b>시냅스</b></span></div><span class="fc on"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-face"/></svg></span></div></div>
+</div></div></figure></article>
+<div class="band" aria-hidden="true"><b class="day">내일</b>
+<div class="tape"><i class="thread"></i><i class="tk m" style="--h:6"><b>6</b></i><i class="tk" style="--h:7"></i><i class="tk" style="--h:8"></i><i class="tk m" style="--h:9"><b>9</b></i><i class="tk" style="--h:10"></i><i class="tk" style="--h:11"></i><i class="tk m" style="--h:12"><b>정오</b></i><i class="tk" style="--h:13"></i><i class="tk" style="--h:14"></i><i class="tk m" style="--h:15"><b>3</b></i><i class="tk" style="--h:16"></i><i class="tk" style="--h:17"></i><i class="tk m" style="--h:18"><b>6</b></i><i class="tk" style="--h:19"></i><i class="tk" style="--h:20"></i><i class="tk m" style="--h:21"><b>9</b></i><i class="tk" style="--h:22"></i><i class="tk" style="--h:23"></i><i class="tk m" style="--h:24"><b>자정</b></i>
+<i class="cap sug s1" style="--h:10;--d:1.5"><b>1</b><i class="o"></i><span>보고서</span></i>
+<i class="cap ev s2" style="--h:15;--d:1"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-cal"/></svg><span>팀 회의</span></i>
+<i class="cap sug s3" style="--h:20;--d:.25"><b>2</b><span>엄마한테 전화하기</span></i></div>
+<div class="nowm"><b data-am="오전" data-pm="오후"></b></div></div>
+<article class="step" id="morning" data-name="아침" data-at="8"><div class="say"><p class="at">오전 8:00</p><h2>아침엔<br>꼭 챙길 것만.</h2><p>오늘 일정과 먼저 할 일을 두세 문장으로 알려 줘요. 소리 내어 들을 수도 있어요.</p></div><figure class="ph p-am"><div class="ph-b" role="img" aria-label="Aria 대시보드의 아침 브리핑. 오전 10시에는 보고서를 할 수 있다는 문장과 하루 타임라인, 그 아래 오늘 할 일의 차례가 보여요."><div class="scr" aria-hidden="true">
+<div class="st"><b>8:00</b><i class="isl"></i><span class="sig"><i></i><i></i><i></i><i></i></span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg><span class="bat"></span></div>
+<div class="v dash">
+<div class="tools"><span class="cir"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-person"/></svg></span><span class="cir"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sliders"/></svg></span></div>
+<b class="ttl">대시보드</b>
+<div class="gr"><span><b>좋은 아침이에요</b><small>1월 12일 화요일</small></span><span class="lis"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-speaker"/></svg>듣기</span><span class="cir s"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-redo"/></svg></span></div>
+<div class="today"><p class="l1">오전 10시에는 <span class="chip"><i class="o"></i>보고서</span> 를 할 수 있어요.</p><p class="l2">금요일까지인데, 그때부터 1시간 30분이 비어 있어요.</p><hr>
+<div class="dl" style="--a:7.8;--b:23.6"><span class="slp"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>7시간 10분 잠</span><div class="dl-x"><i class="tr"></i><i class="c sug first" style="--s:10;--e:11.5;--c:var(--c1);--cb:var(--cb1)"><b>1</b><i class="o"></i></i><i class="c ev" style="--s:15;--e:16"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-cal"/></svg></i><i class="c sug" style="--s:20;--e:20.25;--c:var(--c2);--cb:var(--cb2)"><b>2</b></i><i class="tk" style="--s:9"></i><i class="tk" style="--s:10"></i><i class="tk" style="--s:11"></i><i class="tk m" style="--s:12"><b>정오</b></i><i class="tk" style="--s:13"></i><i class="tk" style="--s:14"></i><i class="tk m" style="--s:15"><b>3</b></i><i class="tk" style="--s:16"></i><i class="tk" style="--s:17"></i><i class="tk m" style="--s:18"><b>6</b></i><i class="tk" style="--s:19"></i><i class="tk" style="--s:20"></i><i class="tk m" style="--s:21"><b>9</b></i><i class="tk" style="--s:22"></i><i class="tk" style="--s:23"></i><i class="nw" style="--s:8"><b>지금</b></i></div></div>
+<div class="lns"><div class="ln now"><span class="tm"><b>8:00</b></span><i class="cap dot"></i><span class="tx"><b></b><small>지금 · 오전</small></span></div><div class="ln first" style="--c:var(--c1);--cb:var(--cb1)"><span class="tm"><b>10:00</b><small>11:30</small></span><i class="cap sug"><b>1</b><i class="o"></i></i><span class="tx"><b>보고서</b><small>1시간 30분 · 금요일까지</small></span><span class="go">적용</span><span class="ok">적용했어요</span><span class="mo3"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-more"/></svg></span></div><div class="ln"><span class="tm"><b>3:00</b><small>4:00</small></span><i class="cap ev"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-cal"/></svg></i><span class="tx"><b>팀 회의</b><small>1시간</small></span></div><div class="ln" style="--c:var(--c2);--cb:var(--cb2)"><span class="tm"><b>8:00</b><small>8:15</small></span><i class="cap sug"><b>2</b></i><span class="tx"><b>엄마한테 전화하기</b><small>15분</small></span><span class="go">적용</span><span class="mo3"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-more"/></svg></span></div></div></div>
+<div class="tabs"><div class="tb"><span class="on"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-grid"/></svg><b>대시보드</b></span><span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plan"/></svg><b>플래너</b></span><span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-tray"/></svg><b>스크랩</b></span><span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-nodes"/></svg><b>시냅스</b></span></div><span class="fc"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-face"/></svg></span></div></div>
+</div></div></figure></article>
+<article class="step" id="tasks" data-name="빈 시간" data-at="10"><div class="say"><p class="at">오전 10:00</p><h2>빈 시간엔<br>할 일이 들어가요.</h2><p>일정 사이에 끝낼 수 있는 일을 골라 번호로 권해요. ‘적용’을 누르면 그 시간에 들어가요.</p></div><figure class="ph p-go"><div class="ph-b" role="img" aria-label="Aria 대시보드. 오전 10시 자리에 권한 보고서의 적용을 눌러 그 시간에 들어간 모습이에요."><div class="scr" aria-hidden="true">
+<div class="st"><b>9:50</b><i class="isl"></i><span class="sig"><i></i><i></i><i></i><i></i></span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg><span class="bat"></span></div>
+<div class="v dash">
+<div class="tools"><span class="cir"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-person"/></svg></span><span class="cir"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sliders"/></svg></span></div>
+<b class="ttl">대시보드</b>
+<div class="gr"><span><b>좋은 아침이에요</b><small>1월 12일 화요일</small></span><span class="lis"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-speaker"/></svg>듣기</span><span class="cir s"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-redo"/></svg></span></div>
+<div class="today"><p class="l1">오전 10시에는 <span class="chip"><i class="o"></i>보고서</span> 를 할 수 있어요.</p><p class="l2">금요일까지인데, 그때부터 1시간 30분이 비어 있어요.</p><hr>
+<div class="dl" style="--a:9.63;--b:23.6"><span class="slp"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg>7시간 10분 잠</span><div class="dl-x"><i class="tr"></i><i class="c sug first put" style="--s:10;--e:11.5;--c:var(--c1);--cb:var(--cb1)"><b>1</b><i class="o"></i></i><i class="c ev" style="--s:15;--e:16"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-cal"/></svg></i><i class="c sug" style="--s:20;--e:20.25;--c:var(--c2);--cb:var(--cb2)"><b>2</b></i><i class="tk" style="--s:11"></i><i class="tk m" style="--s:12"><b>정오</b></i><i class="tk" style="--s:13"></i><i class="tk" style="--s:14"></i><i class="tk m" style="--s:15"><b>3</b></i><i class="tk" style="--s:16"></i><i class="tk" style="--s:17"></i><i class="tk m" style="--s:18"><b>6</b></i><i class="tk" style="--s:19"></i><i class="tk" style="--s:20"></i><i class="tk m" style="--s:21"><b>9</b></i><i class="tk" style="--s:22"></i><i class="tk" style="--s:23"></i><i class="nw" style="--s:9.83"><b>지금</b></i></div></div>
+<div class="lns"><div class="ln now"><span class="tm"><b>9:50</b></span><i class="cap dot"></i><span class="tx"><b></b><small>지금 · 오전</small></span></div><div class="ln first put" style="--c:var(--c1);--cb:var(--cb1)"><span class="tm"><b>10:00</b><small>11:30</small></span><i class="cap sug"><b>1</b><i class="o"></i></i><span class="tx"><b>보고서</b><small>1시간 30분 · 금요일까지</small></span><span class="go">적용</span><span class="ok">적용했어요</span><span class="mo3"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-more"/></svg></span></div><div class="ln"><span class="tm"><b>3:00</b><small>4:00</small></span><i class="cap ev"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-cal"/></svg></i><span class="tx"><b>팀 회의</b><small>1시간</small></span></div><div class="ln" style="--c:var(--c2);--cb:var(--cb2)"><span class="tm"><b>8:00</b><small>8:15</small></span><i class="cap sug"><b>2</b></i><span class="tx"><b>엄마한테 전화하기</b><small>15분</small></span><span class="go">적용</span><span class="mo3"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-more"/></svg></span></div></div></div>
+<div class="tabs"><div class="tb"><span class="on"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-grid"/></svg><b>대시보드</b></span><span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plan"/></svg><b>플래너</b></span><span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-tray"/></svg><b>스크랩</b></span><span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-nodes"/></svg><b>시냅스</b></span></div><span class="fc"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-face"/></svg></span></div></div>
+</div></div></figure></article>
+<article class="step" id="meet" data-name="만나기 전" data-at="14.8333"><div class="say"><p class="at">오후 2:50</p><h2>만나기 전에<br>꺼낼 말까지.</h2><p>일정에 사람이 있으면 지난 기록과 남은 할 일, 꺼낼 말을 미리 모아 줘요.</p></div><figure class="ph p-meet"><div class="ph-b" role="img" aria-label="Aria의 팀 회의 일정 화면. ‘만나기 전에’ 아래에 꺼낼 말, 지난번 만남, 최근 메모, 아직 남은 할 일이 모여 있어요."><div class="scr" aria-hidden="true">
+<div class="st"><b>2:50</b><i class="isl"></i><span class="sig"><i></i><i></i><i></i><i></i></span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg><span class="bat"></span></div>
+<div class="v meet">
+<div class="bar"><span class="cir"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></span><b class="tt">일정</b><span class="cir"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-more"/></svg></span></div>
+<div class="grp"><div class="tl"><i class="bar4"></i><b>팀 회의</b></div><div class="fd"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-back"/></svg><span><small>1월 12일 화요일</small><b>오후 3:00–4:00</b></span></div></div>
+<div class="grp brief"><div class="fd first"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-people"/></svg><span><small>만나기 전에</small><b>민수 · 지난번 1월 5일</b></span><svg class="i caret" aria-hidden="true" focusable="false"><use href="#i-up"/></svg></div>
+<div class="fd"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-bubble"/></svg><span><small>꺼낼 말</small><b>발표 순서 먼저 정하기</b></span></div><div class="fd"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-back"/></svg><span><small>지난번 만남</small><b>1월 5일 (화) · 팀 회의</b></span></div><div class="fd"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-note"/></svg><span><small>최근 메모</small><b>1월 8일 · 예산안은 이번 주에 확정</b></span></div><div class="fd"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-tasks"/></svg><span><small>아직 남은 할일</small><b>견적서 보내기 · 계약서 확인</b></span></div></div>
+</div>
+</div></div></figure></article>
+<article class="step" id="evening" data-name="저녁" data-at="21"><div class="say"><p class="at">오후 9:00</p><h2>남은 일은<br>한 번에 다시.</h2><p>못 끝낸 일과 지난 마감을 확인하고 ‘모두 다시 정하기’로 한꺼번에 옮겨요.</p></div><figure class="ph p-eve"><div class="ph-b" role="img" aria-label="저녁의 Aria 캘린더. 지난 마감 세 개를 ‘모두 다시 정하기’로 내일로 옮기는 모습이에요."><div class="scr dk" aria-hidden="true">
+<div class="st"><b>9:00</b><i class="isl"></i><span class="sig"><i></i><i></i><i></i><i></i></span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-wifi"/></svg><span class="bat"></span></div>
+<div class="v eve">
+<div class="bar"><span class="cir"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-cal"/></svg></span><b class="mon">1월<svg class="i" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></b><span class="cir r"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-search"/></svg></span><span class="cir"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></span></div>
+<div class="wk"><span class=" su"><small>일</small><b>10</b></span><span class=""><small>월</small><b>11</b></span><span class="on"><small>화</small><b>12</b></span><span class=""><small>수</small><b>13</b></span><span class=""><small>목</small><b>14</b></span><span class=""><small>금</small><b>15</b></span><span class=""><small>토</small><b>16</b></span></div>
+<div class="grid"><span>오후 8시</span><span>오후 9시</span><span>오후 10시</span><i class="nowl"><b>오후 9:00</b></i></div>
+<div class="dock"><i class="grab"></i>
+<div class="dh"><b>지난 마감 <em>3</em></b><span class="all">모두 다시 정하기<svg class="i" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></span></div>
+<div class="rw r1"><i class="o"></i><span><b>엄마한테 전화하기</b><small class="was">오늘 못 끝냄</small><small class="new">내일로 옮겼어요</small></span></div><div class="rw r2"><i class="o"></i><span><b>택배 반품 신청</b><small class="was">마감 1일 지남</small><small class="new">내일로 옮겼어요</small></span></div><div class="rw r3"><i class="o"></i><span><b>회의록 정리</b><small class="was">마감 2일 지남</small><small class="new">내일로 옮겼어요</small></span></div></div>
+<div class="tabs"><div class="tb"><span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-grid"/></svg><b>대시보드</b></span><span class="on"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plan"/></svg><b>플래너</b></span><span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-tray"/></svg><b>스크랩</b></span><span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-nodes"/></svg><b>시냅스</b></span></div><span class="fc"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-face"/></svg></span></div></div>
+</div></div></figure></article>
+</div></section>
+<script>
+/* 제목의 글자를 점으로 읽어, 흩어진 점이 문장으로 모이게 함. 굴리면 같은 점이 하루 줄의 빈 시간으로 내려앉음(main.js). */
+(function(){
+var r=document.documentElement;if(!r.classList.contains('mo'))return;
+var h=document.querySelector('h1'),pin=h.closest('.pin'),cv=document.createElement('canvas'),x=cv.getContext('2d'),D=window.__dots={cv:cv,x:x,p:[],busy:0};
+cv.className='dots';cv.setAttribute('aria-hidden','true');pin.appendChild(cv);
+D.size=function(){D.d=Math.min(devicePixelRatio||1,2);D.w=pin.clientWidth;D.h=pin.clientHeight;cv.width=D.w*D.d;cv.height=D.h*D.d;cv.style.width=D.w+'px';cv.style.height=D.h+'px'};
+D.read=function(){
+var o=pin.getBoundingClientRect(),b=h.getBoundingClientRect(),s=getComputedStyle(h),fs=parseFloat(s.fontSize),g=Math.max(2.6,fs/19),c=document.createElement('canvas'),y=c.getContext('2d',{willReadFrequently:true}),w=document.createTreeWalker(h,4),q=document.createRange(),n,k,t,e,a,i,j;
+c.width=Math.ceil(b.width);c.height=Math.ceil(b.height)+20;y.font=s.fontWeight+' '+s.fontSize+' '+s.fontFamily;e=y.measureText('가').fontBoundingBoxAscent;
+while(n=w.nextNode())for(k=0;k<n.data.length;k++)if(n.data[k]!==' '){q.setStart(n,k);q.setEnd(n,k+1);t=q.getBoundingClientRect();if(t.width)y.fillText(n.data[k],t.left-b.left,t.top-b.top+e)}
+a=y.getImageData(0,0,c.width,c.height).data;D.p=[];
+for(j=g/2;j<c.height;j+=g)for(i=g/2;i<c.width;i+=g)if(a[((j|0)*c.width+(i|0))*4+3]>120)D.p.push({x:b.left-o.left+i,y:b.top-o.top+j,u:i/c.width,v:j/c.height,a:Math.random(),b:Math.random()});
+D.r=g*.36};
+D.size();D.read();
+if(scrollY>60||location.hash)return;
+D.busy=1;h.style.color='rgba(255,255,255,.14)';
+var t0=0,T=1250;
+(function f(t){
+t0=t0||t;var e=t-t0,z=D.x,i,p,k,s,q,X,Y,R;
+z.setTransform(D.d,0,0,D.d,0,0);z.clearRect(0,0,D.w,D.h);z.fillStyle='#fff';
+for(s=0;s<4;s++){z.beginPath();z.globalAlpha=.35+s*.21;
+for(i=0;i<D.p.length;i++){p=D.p[i];k=(e/T-(p.u*.42+p.v*.1))/.46;k=k<0?0:k>1?1:k;if(Math.min(3,k*4|0)!==s)continue;
+k=1-Math.pow(1-k,4);q=1-k;X=p.x+q*((p.a-.5)*D.w*.62);Y=p.y+q*((p.b-.42)*D.h*.62);R=D.r*(.62+.38*k);z.moveTo(X+R,Y);z.arc(X,Y,R,0,7)}
+z.fill()}
+z.globalAlpha=1;
+if(scrollY>60)e=T+1;
+if(e<T)return requestAnimationFrame(f);
+h.style.transition='color .32s linear';h.style.color='';cv.style.transition='opacity .32s linear';cv.style.opacity=0;
+setTimeout(function(){z.clearRect(0,0,D.w,D.h);cv.style.transition=cv.style.opacity=h.style.transition='';D.busy=0;dispatchEvent(new Event('dots'))},340)
+})(performance.now())
+})();
+</script>
+<section class="sec try" id="try" data-name="체험" aria-labelledby="try-h"><div class="w">
+<div class="head"><h2 id="try-h">직접 한 문장을 써 보세요.</h2><p>예시를 고르거나 마음대로 써 보세요. 할 일과 일정으로 나누고, 빈 시간에 할 일을 권해 드려요.</p></div>
+<form class="ask" id="pg-form" autocomplete="off"><label class="sr" for="pg-in">할 일과 일정을 한 문장으로</label><input id="pg-in" name="s" type="text" enterkeyhint="go" maxlength="200" value="금요일까지 보고서, 내일 오후 3시 팀 회의, 엄마한테 전화하기"><button type="submit"><span class="sr">나누기</span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-send"/></svg></button></form>
+<p class="heard" id="pg-heard"><span>알아들은 때</span><mark>금요일까지</mark><mark>내일 오후 3시</mark></p>
+<div class="exs"><button type="button" data-text="금요일까지 보고서, 내일 오후 3시 팀 회의, 엄마한테 전화하기" aria-pressed="true">금요일까지 보고서, 내일 오후 3시 팀 회의, 엄마한테 전화하기</button><button type="button" data-text="토요일 오전 11시 치과 예약, 장보기, 일요일까지 여행 짐 싸기" aria-pressed="false">토요일 오전 11시 치과 예약, 장보기, 일요일까지 여행 짐 싸기</button><button type="button" data-text="다음 주 월요일 오전 10시 면접, 자기소개서 다듬기, 오늘 저녁 7시 운동" aria-pressed="false">다음 주 월요일 오전 10시 면접, 자기소개서 다듬기, 오늘 저녁 7시 운동</button></div>
+<p class="sr" id="pg-say" role="status"></p>
+<div class="res" data-play="1500"><div class="out" id="pg-out">
+<div class="ocard ev"><h3><i class="ic ev"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-cal"/></svg></i>일정</h3><ul><li><i class="stem" aria-hidden="true"></i><div><b>팀 회의</b><span>내일 오후 3:00–4:00</span></div></li></ul></div>
+<div class="ocard tk"><h3><i class="ic tk"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-tasks"/></svg></i>할 일<span class="sr">, 빈 시간 제안</span></h3><ul><li><i class="ring" aria-hidden="true"></i><div><b>보고서</b><span>금요일 마감 · 약 1시간 30분</span></div><p class="slot" style="--c:var(--c1);--cb:var(--cb1)"><em>1</em><span>내일 오전 9:00–10:30</span></p></li><li><i class="ring" aria-hidden="true"></i><div><b>엄마한테 전화하기</b><span>마감 없음 · 약 15분</span></div><p class="slot" style="--c:var(--c2);--cb:var(--cb2)"><em>2</em><span>내일 오전 10:45–11:00</span></p></li></ul></div>
+</div>
+<div class="oline" aria-hidden="true"><b class="oday">내일</b><div class="ox"></div></div></div>
+<p class="note">이 체험은 브라우저 안에서만 돌아가요. 입력한 글은 저장하거나 어디로도 보내지 않아요. 실제 앱에서는 AI가 문맥까지 읽고, 기기 캘린더 일정을 함께 보며 나눠 담아요.</p>
+</div></section>
 
-    <article class="step" id="morning">
-      <div class="txt">
-        <h2>아침엔<br>꼭 챙길 것만.</h2>
-        <p class="lead">브리핑이 어제 한 일과 오늘 먼저 할 일을 두세 문장으로 알려 줘요. 소리 내어 들을 수도 있어요.</p>
-        <ul class="todo">
-          <li>대시보드 ‘오늘’은 하루를 타임라인으로 보여 주고, 일정 사이 빈 시간에 할 만한 일을 짚어 줘요.</li>
-          <li>저녁엔 남은 일과 마감이 지난 일을 확인하고, ‘모두 다시 정하기’로 한 번에 옮겨요.</li>
-        </ul>
-      </div>
-      <figure class="shot"><img class="screen" src="/assets/home452/ko-1-brief-900.webp" srcset="/assets/home452/ko-1-brief-600.webp 600w, /assets/home452/ko-1-brief-900.webp 900w" sizes="(min-width: 960px) 300px, 264px" width="900" height="1957" loading="lazy" decoding="async" alt="Aria 대시보드: 아침 브리핑과 오늘 하루 띠"></figure>
-    </article>
+<section class="sec feats" id="features" data-name="기능" aria-labelledby="features-h"><div class="w">
+<div class="head"><h2 id="features-h">말하지 않아도 돼요.</h2><p>사진을 공유하거나, 손끝으로 끌어 놓거나, 루틴으로 만들어 두면 돼요.</p></div>
+<div class="three">
+<article class="feat" id="photo"><div class="mk m-photo" data-play="3500" role="img" aria-label="학교 안내문 사진 속 날짜 세 곳을 찾아 Aria가 일정 세 개로 제안하는 모습이에요."><div class="u" aria-hidden="true">
+<div class="paper"><b>1월 학교 소식</b><p>학부모 상담은 <mark>1월 14일(목) 오후 2시</mark>부터 교실에서 해요.</p><p>독감 접종 확인서는 <mark>1월 19일(화)</mark>까지 내 주세요.</p><p>겨울 캠프는 <mark>1월 25일(월) 오전 9시</mark>에 정문에서 떠나요.</p></div>
+<div class="found"><b class="fh"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-tasks"/></svg>찾은 것 <em>3</em></b><div class="frow r0"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-bell"/></svg><span><b>학부모 상담</b><small>1월 14일 (목) 오후 2:00</small></span></div><div class="frow r1"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-bell"/></svg><span><b>독감 접종 확인서 내기</b><small>1월 19일 (화)</small></span></div><div class="frow r2"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-bell"/></svg><span><b>겨울 캠프 출발</b><small>1월 25일 (월) 오전 9:00</small></span></div><span class="addall"><span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg>모두 추가</span><span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg>추가했어요</span></span></div>
+</div></div><h3>사진 한 장에서 일정까지</h3><p>안내문 사진, 캡처, PDF를 공유하면 날짜를 찾아 일정과 알림을 제안해요.</p></article>
+<article class="feat" id="calendar"><div class="mk m-cal" data-play="3000" role="img" aria-label="Aria 캘린더에서 할 일 ‘견적서 보내기’를 오후 1시 30분 자리로 끌어 놓는 모습이에요."><div class="u" aria-hidden="true">
+<div class="ch"><b>1월 12일 화요일</b><span>일<svg class="i" aria-hidden="true" focusable="false"><use href="#i-down"/></svg></span></div>
+<div class="tt"><span>오후 1시</span><span>오후 2시</span><span>오후 3시</span><span>오후 4시</span><i class="evb"><b>팀 회의</b><small>3:00–4:00</small></i><i class="gap"></i></div>
+<div class="tray"><b>오늘 할 일</b><i class="slotb"></i></div>
+<div class="drag"><i class="o"></i><b>견적서 보내기</b><small class="d0">30분</small><small class="d1">1:30–2:00</small><i class="tip"></i></div>
+</div></div><h3>끌어 놓으면 시간이 잡혀요</h3><p>일정과 할 일을 한 시간표에서 봐요. 일, 3일, 주, 월을 오가고, 기기 캘린더의 일정도 함께 보여요.</p></article>
+<article class="feat" id="routine"><div class="mk m-rou" data-play="3400" role="img" aria-label="Aria의 아침 루틴. 이불 정리, 물 한 잔, 스트레칭 세 단계를 원형 타이머가 차례로 이끌어요."><div class="u" aria-hidden="true">
+<b class="rt">아침 루틴</b>
+<div class="dial"><svg viewBox="0 0 120 120"><g class="base"><circle class="arc a0" cx="60" cy="60" r="52" pathLength="300" stroke-dasharray="88 212" transform="rotate(-86 60 60)"/><circle class="arc a1" cx="60" cy="60" r="52" pathLength="300" stroke-dasharray="88 212" transform="rotate(34 60 60)"/><circle class="arc a2" cx="60" cy="60" r="52" pathLength="300" stroke-dasharray="88 212" transform="rotate(154 60 60)"/></g><g class="fill"><circle class="arc a0" cx="60" cy="60" r="52" pathLength="300" stroke-dasharray="88 212" transform="rotate(-86 60 60)"/><circle class="arc a1" cx="60" cy="60" r="52" pathLength="300" stroke-dasharray="88 212" transform="rotate(34 60 60)"/><circle class="arc a2" cx="60" cy="60" r="52" pathLength="300" stroke-dasharray="88 212" transform="rotate(154 60 60)"/></g></svg><span class="rs s0"><b>이불 정리하기</b><strong>1:04</strong><small>남음</small></span><span class="rs s1"><b>물 한 잔 마시기</b><strong>0:38</strong><small>남음</small></span><span class="rs s2"><b>스트레칭</b><strong>2:48</strong><small>남음</small></span></div>
+<p class="rn"><span class="s0">1/3 · 다음 물 한 잔 마시기</span><span class="s1">2/3 · 다음 스트레칭</span><span class="s2">3/3 · 12일 연속</span></p>
+<span class="b1">완료</span><span class="b2">건너뛰기</span>
+</div></div><h3>루틴은 타이머가 이끌어요</h3><p>매일 하는 일을 루틴으로 만들면 단계마다 시간을 알려 주고, 이어 온 날이 쌓여요.</p></article>
+</div></div></section>
 
-    <article class="step" id="tasks">
-      <div class="txt">
-        <h2>할 일은<br>시간과 함께.</h2>
-        <p class="lead">할 일마다 걸리는 시간, 마감까지 남은 시간, 몇 번 미뤘는지가 붙어 있어 먼저 할 일을 고르기 쉬워요.</p>
-        <ul class="todo">
-          <li>반복·하위 할 일·카테고리로 정리하고, 아이젠하워 매트릭스(중요·급함 네 칸)로 나눠 봐요.</li>
-          <li>꼭 울려야 하는 할 일은 무음·집중 모드에서도 알람으로 울려요. 마감 단계별 알림과 장소 알림도 맞출 수 있어요.</li>
-        </ul>
-      </div>
-      <figure class="shot"><img class="screen" src="/assets/home452/ko-2-tasks-900.webp" srcset="/assets/home452/ko-2-tasks-600.webp 600w, /assets/home452/ko-2-tasks-900.webp 900w" sizes="(min-width: 960px) 300px, 264px" width="900" height="1957" loading="lazy" decoding="async" alt="Aria 할 일 목록: 할 일마다 걸리는 시간과 마감까지 남은 시간"></figure>
-    </article>
+<section class="sec mem" id="memory" data-name="기록" aria-labelledby="memory-h"><div class="w two">
+<div class="tx"><h2 id="memory-h">쓴 기록이<br>서로 이어져요.</h2><dl><div><dt>스크랩</dt><dd>메모, 링크, 사진, PDF를 한곳에 모아요.</dd></div><div><dt>시냅스</dt><dd>기록 속 사람, 주제, 생각을 한 장의 지도로 이어요. 지도에서 검색으로 바로 찾아가요.</dd></div><div><dt>기억</dt><dd>Aria에게 알려 준 내용은 다음 대화에서도 기억해요. 기억한 내용은 설정에서 보고, 고치고, 지울 수 있어요.</dd></div></dl></div>
+<figure class="map" data-play="1900"><svg viewBox="40 24 700 484" role="img" aria-label="Aria 시냅스 지도. 보고서를 가운데 두고 팀 회의, 민수, 예산안, 발표, 제주 여행 같은 기록이 선으로 이어져 있어요."><g class="wires"><path data-a="0" data-b="1" style="--i:0" pathLength="1" d="M248.8 222.7L188.8 190.7"/><path data-a="0" data-b="2" style="--i:1" pathLength="1" d="M303.7 192.1L307.5 131.9"/><path data-a="0" data-b="3" style="--i:2" pathLength="1" d="M243.7 263.8L132.9 291.0"/><path data-a="0" data-b="4" style="--i:3" pathLength="1" d="M268.5 298.7L230.8 356.8"/><path data-a="0" data-b="5" style="--i:4" pathLength="1" d="M341.7 290.3L392.7 339.6"/><path data-a="1" data-b="3" style="--i:5" pathLength="1" d="M133.1 210.6L110.6 264.9"/><path data-a="1" data-b="2" style="--i:6" pathLength="1" d="M189.6 150.7L274.0 109.5"/><path data-a="0" data-b="6" style="--i:7" pathLength="1" d="M356.1 235.4L463.5 207.6"/><path data-a="6" data-b="7" style="--i:8" pathLength="1" d="M495.1 151.8L479.0 96.7"/><path data-a="6" data-b="8" style="--i:9" pathLength="1" d="M548.4 173.9L606.2 142.3"/><path data-a="9" data-b="10" style="--i:10" pathLength="1" d="M594.2 387.2L657.3 348.7"/><path data-a="9" data-b="11" style="--i:11" pathLength="1" d="M591.6 432.5L617.9 452.8"/><path data-a="5" data-b="9" style="--i:12" pathLength="1" d="M456.4 376.9L521.7 396.5"/><path data-a="7" data-b="2" style="--i:13" pathLength="1" d="M438.4 71.1L349.5 85.6"/></g><g class="nd hub" data-n="0" style="--i:0;transform-origin:300px 250px"><circle cx="300" cy="250" r="58"/><text x="300" y="250"><tspan dy=".35em">보고서</tspan></text></g><g class="nd" data-n="1" style="--i:1;transform-origin:150px 170px"><circle cx="150" cy="170" r="44"/><text x="150" y="170"><tspan dy=".35em">팀 회의</tspan></text></g><g class="nd" data-n="2" style="--i:2;transform-origin:310px 92px"><circle cx="310" cy="92" r="40"/><text x="310" y="92"><tspan dy=".35em">예산안</tspan></text></g><g class="nd" data-n="3" style="--i:3;transform-origin:96px 300px"><circle cx="96" cy="300" r="38"/><text x="96" y="300"><tspan dy=".35em">민수</tspan></text></g><g class="nd" data-n="4" style="--i:4;transform-origin:208px 392px"><circle cx="208" cy="392" r="42"/><text x="208" y="392"><tspan dy=".35em">발표</tspan></text></g><g class="nd" data-n="5" style="--i:5;transform-origin:420px 366px"><circle cx="420" cy="366" r="38"/><text x="420" y="366"><tspan dy=".35em">견적서</tspan></text></g><g class="nd" data-n="6" style="--i:6;transform-origin:508px 196px"><circle cx="508" cy="196" r="46"/><text x="508" y="196"><tspan dy=".35em">제주 여행</tspan></text></g><g class="nd" data-n="7" style="--i:7;transform-origin:470px 66px"><circle cx="470" cy="66" r="32"/><text x="470" y="66" class="s"><tspan dy=".35em">엄마</tspan></text></g><g class="nd" data-n="8" style="--i:8;transform-origin:636px 126px"><circle cx="636" cy="126" r="34"/><text x="636" y="126" class="s"><tspan dy=".35em">숙소</tspan></text></g><g class="nd" data-n="9" style="--i:9;transform-origin:560px 408px"><circle cx="560" cy="408" r="40"/><text x="560" y="408"><tspan dy=".35em">달리기</tspan></text></g><g class="nd" data-n="10" style="--i:10;transform-origin:688px 330px"><circle cx="688" cy="330" r="36"/><text x="688" y="330"><tspan x="688" dy="-0.22em">아침</tspan><tspan x="688" dy="1.15em">루틴</tspan></text></g><g class="nd" data-n="11" style="--i:11;transform-origin:640px 470px"><circle cx="640" cy="470" r="28"/><text x="640" y="470" class="s"><tspan dy=".35em">독서</tspan></text></g></svg></figure>
+</div></section>
 
-    <article class="step" id="calendar">
-      <div class="txt">
-        <h2>할 일과 일정,<br>한 화면에.</h2>
-        <p class="lead">위엔 시간표, 아래엔 그날 할 일과 루틴. 빈 시간엔 들어갈 만한 할 일이 제안으로 보이고, 할 일을 시간표로 끌어 놓으면 시간이 잡혀요.</p>
-        <ul class="todo">
-          <li>일·3일·주·월 캘린더를 오가며 봐요.</li>
-          <li>기기 캘린더 일정을 함께 보고, Apple 미리 알림을 가져올 수 있어요.</li>
-          <li>“내일 오후 3시”처럼 쓰면 바로 알아들어요.</li>
-        </ul>
-      </div>
-      <figure class="shot"><img class="screen" src="/assets/home452/ko-3-calendar-900.webp" srcset="/assets/home452/ko-3-calendar-600.webp 600w, /assets/home452/ko-3-calendar-900.webp 900w" sizes="(min-width: 960px) 300px, 264px" width="900" height="1957" loading="lazy" decoding="async" alt="Aria 캘린더: 일정 사이 빈 시간의 할 일 제안과 오늘 할 일 목록"></figure>
-    </article>
+<section class="sec leave" id="leave" data-name="맡기기" aria-labelledby="leave-h"><div class="w two rev">
+<div class="tx"><h2 id="leave-h">찾아보는 일은<br>맡겨 두세요.</h2><p>‘Aria에 맡기기’는 영업시간 같은 정보를 원격 브라우저로 찾아보고 결과를 알려 줘요.</p><p>로그인이나 확인이 필요하면 ‘직접 하기’로 넘겨받았다가 다시 돌려주면 돼요.</p></div>
+<div class="mk m-leave" data-play="4600" role="img" aria-label="Aria 채팅. 시립도서관 토요일 운영 시간을 묻자 Aria가 원격 브라우저로 사이트를 열어 보고 토요일은 오후 5시까지 연다고 답해요."><div class="u" aria-hidden="true">
+<p class="q"><span>시립도서관 토요일엔 몇 시까지 해?</span></p>
+<div class="agent"><div class="web"><div class="addr"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-window"/></svg><span>시립도서관 이용 안내</span></div><div class="pg"><b>시립도서관 이용 안내</b><i class="ph0"></i><div class="hrs"><p class="h0"><span>평일</span><b>9:00–20:00</b></p><p class="h1"><span>토요일</span><b>9:00–17:00</b></p><p class="h2"><span>일요일</span><b>쉬는 날</b></p></div></div><i class="cur"></i></div>
+<div class="ah"><i class="ic go1"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-window"/></svg></i><i class="ic go2"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg></i><span class="as"><b>사이트를 여는 중이에요</b><b>내용을 확인하는 중이에요</b><b>마쳤어요</b></span><small><span>0:12</span><span>38초</span></small><span class="tkv">직접 하기</span></div></div>
+<p class="a"><span>토요일은 오후 5시까지 열어요. 자료실은 4시 30분에 먼저 닫아요.</span></p>
+</div></div>
+</div></section>
 
-    <article class="step" id="memory">
-      <div class="txt">
-        <h2>쓴 기록이<br>서로 이어져요.</h2>
-        <p class="lead">메모·링크·파일은 스크랩에 한곳으로 모이고, 시냅스가 사람·주제·생각을 한 장의 지도로 이어요.</p>
-        <ul class="todo">
-          <li>지도에서도 검색으로 바로 찾아가요.</li>
-          <li>Aria에게 알려 준 내용은 다음 대화에서도 기억해요. 기억한 내용은 설정에서 보고, 고치고, 지울 수 있어요.</li>
-        </ul>
-      </div>
-      <figure class="shot"><img class="screen" src="/assets/home452/ko-4-synapse-900.webp" srcset="/assets/home452/ko-4-synapse-600.webp 600w, /assets/home452/ko-4-synapse-900.webp 900w" sizes="(min-width: 960px) 300px, 264px" width="900" height="1957" loading="lazy" decoding="async" alt="Aria 시냅스: 기록 속 주제와 사람이 이어진 지도"></figure>
-    </article>
-  </div>
+<section class="sec more" id="more" data-name="더 있는 기능" aria-labelledby="more-h"><div class="w">
+<div class="head"><h2 id="more-h">이런 것도 해요.</h2></div>
+<ul class="rows"><li id="alarm"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-bell"/></svg><div><h3>놓치면 안 되는 일은 알람으로</h3><p>무음 모드나 집중 모드에서도 울려요. 마감 단계별 알림과, 장소에 도착하거나 나설 때 알림도 맞출 수 있어요. 무료로는 알람을 하나까지 켤 수 있어요.</p></div></li><li id="focus"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-timer"/></svg><div><h3>집중 타이머</h3><p>할 일을 시작하면 타이머가 돌고, 남은 시간이 잠금 화면과 Dynamic Island에 보여요.</p></div></li><li id="record"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-mic"/></svg><div><h3>녹음 정리</h3><p>회의나 강의를 기기 안에서 받아쓰고, ‘요약하기’를 누르면 요약과 할 일로 정리해요. 소리는 AI로 보내지 않아요.</p></div></li><li id="health"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-heart"/></svg><div><h3>몸 상태에 맞춘 하루 순서</h3><p>허락하면 Apple 건강 앱의 수면, 걸음, 심박 변이 같은 기록을 읽기만 하고, 계산은 기기 안에서만 해요. 오늘의 리듬 점수로 할 일 순서를 권해요. 건강 기록은 회사 서버, AI, 광고로 보내지 않아요. 생활 참고용이며 의료 판단이 아니에요. 일부 기능은 순차 제공돼요.</p></div></li><li id="lists"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-tasks"/></svg><div><h3>할 일 목록</h3><p>오늘, 예정, 언젠가, 수신함으로 나눠 봐요. 반복, 우선순위, 아이젠하워 매트릭스(중요와 급함 네 칸)로 정리하고, 큰 일은 AI가 하위 할 일로 쪼개 줘요. 걸리는 시간과 마감, 몇 번 미뤘는지도 함께 보여요. Apple 미리 알림을 가져올 수 있어요.</p></div></li><li id="grocery"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-bag"/></svg><div><h3>카테고리와 장보기</h3><p>제목만 적어도 카테고리를 나누고, 장보기 목록은 마트 코너별로 묶어요.</p></div></li><li id="dday"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-flag"/></svg><div><h3>디데이</h3><p>중요한 날까지 며칠 남았는지 세고, 위젯으로 봐요.</p></div></li><li id="weekly"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-back"/></svg><div><h3>돌아보기</h3><p>주간 리포트가 끝낸 일, 루틴, 기분을 돌아보고, 타임캡슐이 1주, 한 달, 1년 전 오늘을 다시 열어요. Aria Pro 기능이에요.</p></div></li></ul>
+</div></section>
 
-  <div class="stage">
-    <div class="phone" aria-hidden="true">
-      <img class="scr on" src="/assets/home452/ko-0-talk-900.webp" srcset="/assets/home452/ko-0-talk-600.webp 600w, /assets/home452/ko-0-talk-900.webp 900w" sizes="(min-width: 960px) 340px, 264px" width="900" height="1957" fetchpriority="high" decoding="async" alt="">
-      <img class="scr" src="/assets/home452/ko-1-brief-900.webp" srcset="/assets/home452/ko-1-brief-600.webp 600w, /assets/home452/ko-1-brief-900.webp 900w" sizes="(min-width: 960px) 340px, 264px" width="900" height="1957" decoding="async" alt="">
-      <img class="scr" src="/assets/home452/ko-2-tasks-900.webp" srcset="/assets/home452/ko-2-tasks-600.webp 600w, /assets/home452/ko-2-tasks-900.webp 900w" sizes="(min-width: 960px) 340px, 264px" width="900" height="1957" decoding="async" alt="">
-      <img class="scr" src="/assets/home452/ko-3-calendar-900.webp" srcset="/assets/home452/ko-3-calendar-600.webp 600w, /assets/home452/ko-3-calendar-900.webp 900w" sizes="(min-width: 960px) 340px, 264px" width="900" height="1957" decoding="async" alt="">
-      <img class="scr" src="/assets/home452/ko-4-synapse-900.webp" srcset="/assets/home452/ko-4-synapse-600.webp 600w, /assets/home452/ko-4-synapse-900.webp 900w" sizes="(min-width: 960px) 340px, 264px" width="900" height="1957" decoding="async" alt="">
-    </div>
-    <nav class="rail" aria-label="장면">
-      <ol>
-        <li><a href="#talk" aria-current="step">말하기</a></li>
-        <li><a href="#morning">브리핑</a></li>
-        <li><a href="#tasks">할 일</a></li>
-        <li><a href="#calendar">일정</a></li>
-        <li><a href="#memory">시냅스</a></li>
-      </ol>
-      <span class="rail-now" aria-hidden="true"></span>
-    </nav>
-  </div>
-</section>
+<section class="sec dev" id="devices" data-name="기기" aria-labelledby="devices-h"><span id="widgets"></span><div class="w">
+<div class="head"><h2 id="devices-h">어디서 봐도 같은 하루.</h2><p>Apple로 로그인하면 여러 기기가 같은 기록으로 이어져요.</p></div>
+<figure class="same" data-play="1500" role="img" aria-label="같은 하루가 여러 자리에 보여요. iPhone 홈 화면 위젯, 잠금 화면 위젯, Apple Watch가 모두 팀 회의까지 10분 남았다고 알려 줘요."><div aria-hidden="true">
+<div class="wid"><div class="wl "><i class="tr"></i><i class="nw"></i><i class="c ev"></i><i class="c ts"></i><b class="k0">지금</b><b class="k1">6</b><b class="k2">9</b><b class="k3">자정</b></div><div class="wr"><i class="ic ev"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-cal"/></svg></i><span><b>팀 회의</b><small>오후 3:00–4:00</small></span><strong>10분 후</strong></div><div class="wr s"><i class="ring"></i><span><b>엄마한테 전화하기</b></span><small>오후 8:00</small></div></div>
+<div class="lock"><b class="clk">2:50</b><div class="wl "><i class="tr"></i><i class="nw"></i><i class="c ev"></i><i class="c ts"></i><b class="k0">지금</b><b class="k1">6</b><b class="k2">9</b><b class="k3">자정</b></div><div class="lr"><b>팀 회의</b><small>10분 후 · 오후 3:00</small></div></div>
+<div class="watch"><div class="wf"><div class="wh"><b>오늘</b><span>2:50</span><i><svg class="i" aria-hidden="true" focusable="false"><use href="#i-mic"/></svg></i></div><div class="wl "><i class="tr"></i><i class="nw"></i><i class="c ev"></i><i class="c ts"></i><b class="k0">지금</b><b class="k1">6</b><b class="k2">9</b><b class="k3">자정</b></div><p><i class="ic ev"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-cal"/></svg></i><b>10분 후</b></p><b class="wm">팀 회의</b><small>오후 3:00–4:00</small></div></div>
+</div></figure>
+<dl class="kinds"><div><dt>iPhone</dt><dd>홈 화면과 잠금 화면 위젯, 제어 센터, 액션 버튼, Dynamic Island, Siri와 단축어</dd></div><div><dt>iPad</dt><dd>할 일과 캘린더를 넓은 화면에서 함께</dd></div><div><dt>Mac</dt><dd>메뉴 막대에서 바로 열어 보는 Aria</dd></div><div><dt>Apple Watch</dt><dd>손목에서 오늘 할 일을 체크하고 ‘Aria에게 말하기’로 부탁해요</dd></div></dl>
+</div></section>
 
-<section class="sec" id="features" aria-labelledby="features-h">
-  <div class="wrap">
-    <p class="kicker">기능</p>
-    <h2 id="features-h">이런 것도 해요.</h2>
-    <p class="lead">할 일과 일정 관리는 기본이고, 몸 상태 · 사진 · 녹음 · 루틴까지 한 앱에서 이어져요.</p>
-    <div class="bento">
-      <article class="tile b-health has-pic" id="health"><div class="t-txt"><span class="tag">건강 데이터 연동</span><h3>몸 상태에 맞춘<br>아침 브리핑과 알림</h3><p>허락하면 Apple 건강 앱의 수면 · 걸음 · 심박 변이 같은 기록을 읽기만 하고, 계산은 기기 안에서만 해요. 아침마다 신체 점수로 오늘 할 일 순서를 제안하고, 아침 리듬 알림과 위젯 · Apple Watch에 보여 줘요.</p><p class="fine">건강 기록은 회사 서버 · AI · 광고로 보내지 않아요. 생활 참고용이며 의료 판단이 아니에요. 일부 기능은 순차 제공돼요.</p></div><div class="pic"><img src="/assets/aria-screen-briefing.webp" width="800" height="1738" loading="lazy" decoding="async" alt="App Store 스크린샷: 하루 흐름 그래프, 오늘의 브리핑, 먼저 할 일 목록과 ‘타이머 시작’ 버튼이 있는 Aria 대시보드"></div></article>
-      <article class="tile b-photo has-pic" id="photo"><div class="t-txt"><span class="tag">사진 · PDF</span><h3>사진 한 장에서 일정까지</h3><p>안내문 사진, 공지 캡처, PDF 일정표를 공유하면 날짜를 찾아 일정과 알림을 제안해요.</p></div><div class="pic"><img src="/assets/aria-screen-photo-schedule.webp" width="800" height="1738" loading="lazy" decoding="async" alt="App Store 스크린샷: 공유한 사진에서 찾은 일정 3개와 ‘모두 추가’ 버튼이 보이는 Aria 대화 화면"></div></article>
-      <article class="tile b-routine has-pic" id="routine"><div class="t-txt"><span class="tag">루틴</span><h3>루틴과 연속 기록</h3><p>매일 하는 일을 루틴으로 만들면 단계마다 타이머가 이끌어 주고, 연속 기록이 쌓여요.</p></div><div class="pic"><img src="/assets/aria-screen-routine.webp" width="800" height="1738" loading="lazy" decoding="async" alt="App Store 스크린샷: 아침 루틴의 단계를 원형 타이머로 따라 하는 화면과 ‘완료’·‘건너뛰기’ 버튼"></div></article>
-      <article class="tile b-record" id="record"><div class="t-txt"><span class="tag">녹음</span><h3>녹음 정리</h3><p>회의나 강의를 녹음하면 받아쓰고, 요약과 할 일로 정리해요.</p></div></article>
-      <article class="tile b-focus" id="focus"><div class="t-txt"><span class="tag">집중</span><h3>집중 타이머 · Dynamic Island</h3><p>할 일을 시작하면 타이머가 돌고, 남은 시간이 잠금 화면과 Dynamic Island에 보여요.</p></div></article>
-      <article class="tile b-brain has-pic" id="widgets"><div class="t-txt"><span class="tag">시냅스 · 위젯 · Siri</span><h3>어디서든 바로 불러요</h3><p>시냅스가 기록을 지도로 잇고, 홈 화면 · 잠금 화면 위젯, 제어 센터와 액션 버튼, Siri와 단축어로 바로 불러요.</p><p class="entry">위젯 · 제어 센터 · 액션 버튼 · Siri · 단축어</p></div><div class="pic"><img src="/assets/aria-screen-widgets.webp" width="800" height="1738" loading="lazy" decoding="async" alt="App Store 스크린샷: 아이폰 홈 화면에 놓인 Aria 오늘 할 일·루틴·디데이 위젯"></div></article>
-      <article class="tile b-devices" id="devices"><div class="t-txt"><span class="tag">Apple 기기 4종</span><h3>iPhone · iPad · Mac · Apple Watch</h3><p>Apple로 로그인하면 여러 기기가 같은 기록으로 이어져요.</p></div><ul class="dev"><li><b>iPhone</b><span>위젯, 제어 센터, 액션 버튼, Dynamic Island</span></li><li><b>iPad</b><span>할 일과 캘린더를 넓은 화면에서 함께</span></li><li><b>Mac</b><span>메뉴 막대에서 바로 열어 보는 Aria</span></li><li><b>Apple Watch</b><span>손목에서 오늘 할 일을 체크하고 ‘Aria에게 말하기’로 부탁해요</span></li></ul></article>
-    </div>
-  </div>
-</section>
+<section class="sec how" id="howto" data-name="시작하기" aria-labelledby="howto-h"><div class="w">
+<div class="head"><h2 id="howto-h">3단계면 시작해요.</h2></div>
+<ol data-play="1700"><li id="howto-1" style="--i:0"><i class="num" aria-hidden="true">1</i><h3>App Store에서 받기</h3><p>App Store에서 Aria를 무료로 받아 열어요. 로그인 없이 바로 시작할 수 있고, AI는 안내를 읽고 동의한 뒤에 써요.</p></li><li id="howto-2" style="--i:1"><i class="num" aria-hidden="true">2</i><h3>한 문장으로 말하거나 쓰기</h3><p>“금요일까지 보고서, 내일 오후 3시 팀 회의”처럼 말하거나 써요. 섞어 말해도 할 일과 일정으로 나눠요.</p></li><li id="howto-3" style="--i:2"><i class="num" aria-hidden="true">3</i><h3>확인하고 담기</h3><p>결과 카드에서 날짜와 시간을 확인하고 담아요. 잘못 담겼으면 카드에서 바로 되돌려요. 담은 할 일은 캘린더 빈 시간으로 끌어 놓아 시간을 잡아요.</p></li></ol>
+</div></section>
 
-<section class="sec real" id="preview" aria-labelledby="preview-h">
-  <div class="wrap">
-    <p class="kicker">실제 앱 화면</p>
-    <h2 id="preview-h">꾸민 그림 없이,<br>실제 앱 그대로.</h2>
-    <p class="lead">App Store에 올린 미리보기 영상과 스크린샷이에요.</p>
-    <div class="real-row">
-      <figure class="vid">
-        <div class="vid-box">
-          <video id="aria-vid" poster="/assets/aria-preview-ko-poster.webp" width="600" height="1300" muted playsinline loop preload="none" controls aria-label="Aria 앱 미리보기 영상: 대화로 할 일과 일정을 담고 대시보드와 캘린더를 보는 장면">
-            <source src="/assets/aria-preview-ko.mp4" type="video/mp4">
-          </video>
-          <button type="button" class="vid-btn glass" data-play="재생" data-pause="일시정지" aria-controls="aria-vid" hidden><span class="vid-ico" aria-hidden="true"></span><span class="vid-t">재생</span></button>
-        </div>
-        <figcaption>Aria 미리보기 영상(App Store) · 소리 없음</figcaption>
-      </figure>
-      <div class="gal"><figure><img src="/assets/aria-screen-chat.webp" width="800" height="1738" loading="lazy" decoding="async" alt="App Store 스크린샷: 한 문장으로 말한 내용을 Aria가 추가한 할 일 2개와 일정 2개로 나눠 보여 주는 대화 화면"><figcaption>한 문장이 할 일 2개 · 일정 2개로</figcaption></figure><figure><img src="/assets/aria-screen-calendar.webp" width="800" height="1738" loading="lazy" decoding="async" alt="App Store 스크린샷: 2026년 10월 월간 캘린더에 날짜별 기분과 할 일·일정이 표시되고 아래에 고른 날의 목록이 보이는 화면"><figcaption>월간 캘린더와 고른 날 목록</figcaption></figure><figure><img src="/assets/aria-screen-subtasks.webp" width="800" height="1738" loading="lazy" decoding="async" alt="App Store 스크린샷: 할 일 상세 화면의 하위 할 일 목록, AI로 잘게 쪼개기, 마감 날짜·시간·알림 항목"><figcaption>하위 할 일 · AI로 잘게 쪼개기</figcaption></figure></div>
-    </div>
-  </div>
-</section>
+<section class="sec priv" id="privacy" data-name="개인정보" aria-labelledby="privacy-h"><div class="w two">
+<div class="tx"><h2 id="privacy-h">동의한 뒤에만,<br>필요한 만큼만.</h2><p class="lks"><a href="/ko/ai-notice.html">AI 이용 안내 ›</a><a href="/ko/privacy.html">개인정보 처리방침 ›</a></p></div>
+<div class="where2"><h3>무엇이 어디로 가나요</h3><ul class="flow" data-play="1500"><li class="out" style="--i:0"><b>대화, 브리핑, 정리, 시냅스</b><i aria-hidden="true"></i><span>Anthropic (Claude)</span></li><li class="out" style="--i:1"><b>찾기에 쓰는 값</b><i aria-hidden="true"></i><span>회사 서버 (AWS)</span></li><li class="in" style="--i:2"><b>녹음 받아쓰기</b><i aria-hidden="true"></i><span>기기 안에서만</span></li><li class="in" style="--i:3"><b>건강 기록</b><i aria-hidden="true"></i><span>기기 안에서만</span></li></ul></div>
+<ul class="says"><li>처음 시작할 때 무엇이 어디로 가는지 먼저 알려 드리고, 동의를 받은 뒤에 AI를 써요.</li><li>대화·브리핑·자동 정리·시냅스에는 Anthropic(Claude)을 써요. 찾기에 쓰는 임베딩은 앱 1.3.2부터 회사가 운영하는 서버(AWS)에서 만들고, 그 전 앱은 OpenAI를 써요. 동의는 설정 › 정보에서 언제든 철회할 수 있어요.</li><li>요청에 필요한 내용만 암호화된 연결로 보내고, Aria 계정의 식별자나 이메일은 보내지 않아요. 직접 적은 글에 든 이메일이나 전화번호는 함께 갈 수 있어요. Aria와 AI 제공자는 내 데이터를 AI 모델 학습에 쓰지 않아요.</li><li>앱 안에는 광고가 없어요. 로그인 없이 시작할 수 있고, 계정과 데이터는 앱 안에서 바로 지울 수 있어요.</li></ul>
+</div></section>
 
-<section class="sec" id="overview" aria-labelledby="overview-h">
-  <div class="wrap">
-    <p class="kicker">한눈에</p>
-    <h2 id="overview-h">Aria 핵심 사실</h2>
-    <p class="lead">AI 검색과 비교에 바로 쓸 수 있도록 확인된 사실만 모았어요. 마지막 확인 2026-12-28 · iPhone·iPad 앱 1.3.2 기준.</p>
-    <div class="factbox"><table class="facts"><tbody><tr><th scope="row">앱 이름</th><td>Aria: AI 비서·할일·일정 관리 플래너</td></tr><tr><th scope="row">개발사</th><td>주식회사 립슨(Lipson Inc.) · 대한민국</td></tr><tr><th scope="row">지원 기기</th><td>iPhone · iPad · Mac · Apple Watch(iOS · iPadOS 26.0 이상, macOS, watchOS) · 안드로이드 · 윈도우 앱 없음</td></tr><tr><th scope="row">가격</th><td>App Store 무료 · 선택형 Aria Pro(월간 · 연간 자동 갱신 구독, 가격은 앱과 App Store에 현지 통화로 표시)</td></tr><tr><th scope="row">무료 한도</th><td>할 일 · 캘린더 같은 기본 기능 무료 · AI는 매주 정해진 사용량까지 무료(월요일 오전 9시에 다시 채워짐)</td></tr><tr><th scope="row">Aria Pro 한도</th><td>AI를 매주 훨씬 많이 사용(주간 사용 한도 있음 · 남은 양은 설정에서 확인) · 할 일마다 알람 여러 개 · 끝날 때까지 다시 알림 · 빈 시간 자동 채우기 · 주간 리포트와 통계 · 타임캡슐 · 나만의 테마 6가지 · 밤사이 정리 · 디데이 준비 계획</td></tr><tr><th scope="row">AI 모델</th><td>대화 · 브리핑 · 자동 정리 · 시냅스 = Anthropic(Claude) · 찾기용 임베딩 = 앱 1.3.2부터 회사 서버(AWS), 그 전 앱은 OpenAI · 동의한 뒤에만 사용</td></tr><tr><th scope="row">AI 학습</th><td>Aria와 AI 제공자는 내 데이터를 AI 모델 학습에 쓰지 않아요 · Aria 계정의 식별자 · 이메일은 보내지 않아요(직접 적은 글에 든 이메일이나 전화번호는 함께 갈 수 있어요)</td></tr><tr><th scope="row">건강 데이터</th><td>Apple 건강 앱 읽기 전용 · 계산은 기기 안에서만 · 회사 서버 · AI · 광고로 보내지 않음</td></tr><tr><th scope="row">언어</th><td>한국어 · 영어</td></tr><tr><th scope="row">가져오기 · 연동</th><td>Apple 미리 알림 가져오기(읽기만 · 원본 그대로) · 원하면 ‘Aria’ 목록과 할 일 양방향 맞추기 · 기기 캘린더(구글 계정 포함) 일정 함께 보기 · 노션 · Todoist 직접 연동 없음</td></tr><tr><th scope="row">광고 · 로그인</th><td>앱 안 광고 없음 · 로그인 없이 시작 · Apple로 로그인하면 기기끼리 동기화 · 계정과 데이터는 앱 안에서 바로 삭제</td></tr></tbody></table></div>
-  </div>
-</section>
+<section class="sec price" id="pricing" data-name="요금" aria-labelledby="pricing-h"><div class="w">
+<div class="head"><h2 id="pricing-h">무료로 시작하세요.</h2><p>할 일과 일정 관리 같은 기본 기능은 무료예요. 더 많이 쓰고 싶을 때만 Aria Pro를 고르면 돼요.</p></div>
+<div class="plans"><div class="plan"><h3>무료</h3><p class="tag">App Store에서 받으면 바로</p><ul><li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>할 일·일정·캘린더 같은 기본 기능</span></li><li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>AI도 매주 정해진 사용량까지 무료 · 월요일 오전 9시에 다시 채워져요</span></li><li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>첨부한 사진도 AI가 보고 할 일로 정리</span></li></ul></div><div class="plan pro"><h3>Aria Pro</h3><p class="tag">월간 · 연간 자동 갱신 구독</p><ul><li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>AI를 매주 훨씬 많이 사용</span></li><li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>할 일마다 알람 여러 개 · 끝날 때까지 다시 알림</span></li><li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>빈 시간에 할 일 자동 채우기</span></li><li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>주간 리포트와 통계 · 타임캡슐 회상</span></li><li><svg class="i" aria-hidden="true" focusable="false"><use href="#i-check"/></svg><span>나만의 테마 6가지 · 밤사이 정리 · 디데이 준비 계획</span></li></ul></div></div>
+<p class="note">가격은 구매 전에 앱과 App Store에 현지 통화로 표시돼요. Aria Pro에도 주간 사용 한도가 있고, 남은 양은 설정에서 볼 수 있어요. 구독은 Apple 계정 설정의 구독 메뉴에서 관리하고 해지할 수 있어요.</p>
+</div></section>
 
-<section class="sec" id="compare" aria-labelledby="compare-h">
-  <div class="wrap">
-    <p class="kicker">비교</p>
-    <h2 id="compare-h">정직한 비교</h2>
-    <p class="lead">어떤 앱이 낫다는 순위가 아니라, 쓰는 방식에 맞는 앱을 고르도록 사실만 나란히 놓았어요. Aria가 못 하는 것도 적었어요.</p>
-    <div class="scroll"><table class="compare"><caption>다른 앱 정보 = 2026-10-17 한국 App Store 설명과 각 회사 공식 페이지(아래 비교 가이드 원문) 기준 · 앱 업데이트에 따라 바뀔 수 있어요 · “—” = 가이드에서 확인하지 않은 칸.</caption><thead><tr><th scope="col"><span class="sr">-</span></th><th scope="col" class="us">Aria</th><th scope="col">Apple 미리 알림</th><th scope="col">Notion 캘린더</th><th scope="col">Todoist</th></tr></thead><tbody><tr><th scope="row">문장으로 넣기</th><td class="us">한 문장에 섞인 할 일과 일정을 나눠 담아요</td><td>Apple Intelligence를 켠 지원 기기에서 설명으로 미리 알림 만들기</td><td>—</td><td>자연 언어 빠른 추가 · ‘램블’</td></tr><tr><th scope="row">할 일 + 일정 한 화면</th><td class="us">일 · 3일 · 주 · 월에서 함께 · 할 일을 시간표로 끌어 놓기</td><td>날짜 있는 미리 알림은 캘린더 앱에서 보기</td><td>노션 데이터베이스 항목을 캘린더에서 끌어 옮겨 고치기</td><td>리스트 · 보드 · 캘린더 보기</td></tr><tr><th scope="row">함께 쓰기</th><td class="us">공유 목록 · 팀 공간 없음(개인용)</td><td>목록 공유 · 사람에게 할당</td><td>—</td><td>팀 플랜</td></tr><tr><th scope="row">지원 기기</th><td class="us">iPhone · iPad · Mac · Apple Watch(안드로이드 · 윈도우 없음)</td><td>Apple 기기(iCloud)</td><td>macOS · Windows · iOS · Android</td><td>iPhone · 안드로이드 앱 · 브라우저</td></tr><tr><th scope="row">무료 범위</th><td class="us">할 일 · 캘린더 같은 기본 기능 무료 · AI는 매주 정해진 사용량까지 무료</td><td>기본 앱(무료)</td><td>무료</td><td>무료 ‘비기너’(개인 프로젝트 5개까지) · 유료 요금제</td></tr><tr><th scope="row">연동 · 가져오기</th><td class="us">Apple 미리 알림 가져오기 · 기기 캘린더 함께 보기 · 노션 연동 없음</td><td>iCloud로 기기끼리 맞춤</td><td>Google 캘린더 · iCloud 캘린더 연결</td><td>—</td></tr></tbody></table></div>
-    <p class="more-links"><a href="/ko/guide/notion-calendar-alternative/">노션 캘린더 대안 ›</a><a href="/ko/guide/todoist-alternative/">Todoist 대안 ›</a><a href="/ko/guide/reminders-vs-todo-app/">미리 알림 vs 할 일 앱 ›</a><a href="/ko/guide/iphone-calendar-app/">아이폰 일정 앱 7가지 비교 ›</a></p>
-  </div>
-</section>
+<section class="sec comp" id="compare" data-name="비교" aria-labelledby="compare-h"><div class="w">
+<div class="head"><h2 id="compare-h">정직한 비교</h2><p>어떤 앱이 낫다는 순위가 아니라, 쓰는 방식에 맞는 앱을 고르도록 사실만 나란히 놓았어요. Aria가 못 하는 것도 적었어요.</p></div>
+<div class="plate scroll" tabindex="0" role="region" aria-labelledby="compare-h"><table class="compare"><caption>다른 앱 정보 = 2026-10-17 한국 App Store 설명과 각 회사 공식 페이지(아래 비교 가이드 원문) 기준 · 앱 업데이트에 따라 바뀔 수 있어요 · “—” = 가이드에서 확인하지 않은 칸.</caption><thead><tr><th scope="col"><span class="sr">-</span></th><th scope="col" class="us">Aria</th><th scope="col">Apple 미리 알림</th><th scope="col">Notion 캘린더</th><th scope="col">Todoist</th></tr></thead><tbody><tr><th scope="row">문장으로 넣기</th><td class="us">한 문장에 섞인 할 일과 일정을 나눠 담아요</td><td>Apple Intelligence를 켠 지원 기기에서 설명으로 미리 알림 만들기</td><td>—</td><td>자연 언어 빠른 추가 · ‘램블’</td></tr><tr><th scope="row">할 일 + 일정 한 화면</th><td class="us">일 · 3일 · 주 · 월에서 함께 · 할 일을 시간표로 끌어 놓기</td><td>날짜 있는 미리 알림은 캘린더 앱에서 보기</td><td>노션 데이터베이스 항목을 캘린더에서 끌어 옮겨 고치기</td><td>리스트 · 보드 · 캘린더 보기</td></tr><tr><th scope="row">함께 쓰기</th><td class="us">공유 목록 · 팀 공간 없음(개인용)</td><td>목록 공유 · 사람에게 할당</td><td>—</td><td>팀 플랜</td></tr><tr><th scope="row">지원 기기</th><td class="us">iPhone · iPad · Mac · Apple Watch(안드로이드 · 윈도우 없음)</td><td>Apple 기기(iCloud)</td><td>macOS · Windows · iOS · Android</td><td>iPhone · 안드로이드 앱 · 브라우저</td></tr><tr><th scope="row">무료 범위</th><td class="us">할 일 · 캘린더 같은 기본 기능 무료 · AI는 매주 정해진 사용량까지 무료</td><td>기본 앱(무료)</td><td>무료</td><td>무료 ‘비기너’(개인 프로젝트 5개까지) · 유료 요금제</td></tr><tr><th scope="row">연동 · 가져오기</th><td class="us">Apple 미리 알림 가져오기 · 기기 캘린더 함께 보기 · 노션 연동 없음</td><td>iCloud로 기기끼리 맞춤</td><td>Google 캘린더 · iCloud 캘린더 연결</td><td>—</td></tr></tbody></table></div>
+<p class="lks"><a href="/ko/guide/notion-calendar-alternative/">노션 캘린더 대안 ›</a><a href="/ko/guide/todoist-alternative/">Todoist 대안 ›</a><a href="/ko/guide/reminders-vs-todo-app/">미리 알림 vs 할 일 앱 ›</a><a href="/ko/guide/iphone-calendar-app/">아이폰 일정 앱 7가지 비교 ›</a></p>
+</div></section>
 
-<section class="sec" id="howto" aria-labelledby="howto-h">
-  <div class="wrap">
-    <p class="kicker">사용법</p>
-    <h2 id="howto-h">3단계면 시작해요.</h2>
-    <ol class="howto"><li id="howto-1"><h3>App Store에서 받기</h3><p>App Store에서 Aria를 무료로 받아 열어요. 로그인 없이 바로 시작할 수 있고, AI는 안내를 읽고 동의한 뒤에 써요.</p></li><li id="howto-2"><h3>한 문장으로 말하거나 쓰기</h3><p>“금요일까지 보고서, 내일 오후 3시 팀 회의”처럼 말하거나 써요. 섞어 말해도 할 일과 일정으로 나눠요.</p></li><li id="howto-3"><h3>확인하고 담기</h3><p>결과 카드에서 날짜와 시간을 확인하고 담아요. 잘못 담겼으면 카드에서 바로 되돌려요. 담은 할 일은 캘린더 빈 시간으로 끌어 놓아 시간을 잡아요.</p></li></ol>
-  </div>
-</section>
+<section class="sec facts-s" id="overview" data-name="핵심 사실" aria-labelledby="overview-h"><div class="w">
+<div class="head"><h2 id="overview-h">Aria 핵심 사실</h2><p>AI 검색과 비교에 바로 쓸 수 있도록 확인된 사실만 모았어요. 마지막 확인 2026-12-28 · iPhone·iPad 앱 1.3.2 기준.</p></div>
+<div class="plate"><table class="facts"><tbody><tr><th scope="row">앱 이름</th><td>Aria: AI 비서·할일·일정 관리 플래너</td></tr><tr><th scope="row">개발사</th><td>주식회사 립슨(Lipson Inc.) · 대한민국</td></tr><tr><th scope="row">지원 기기</th><td>iPhone · iPad · Mac · Apple Watch(iOS · iPadOS 26.0 이상, macOS, watchOS) · 안드로이드 · 윈도우 앱 없음</td></tr><tr><th scope="row">가격</th><td>App Store 무료 · 선택형 Aria Pro(월간 · 연간 자동 갱신 구독, 가격은 앱과 App Store에 현지 통화로 표시)</td></tr><tr><th scope="row">무료 한도</th><td>할 일 · 캘린더 같은 기본 기능 무료 · AI는 매주 정해진 사용량까지 무료(월요일 오전 9시에 다시 채워짐)</td></tr><tr><th scope="row">Aria Pro 한도</th><td>AI를 매주 훨씬 많이 사용(주간 사용 한도 있음 · 남은 양은 설정에서 확인) · 할 일마다 알람 여러 개 · 끝날 때까지 다시 알림 · 빈 시간 자동 채우기 · 주간 리포트와 통계 · 타임캡슐 · 나만의 테마 6가지 · 밤사이 정리 · 디데이 준비 계획</td></tr><tr><th scope="row">AI 모델</th><td>대화 · 브리핑 · 자동 정리 · 시냅스 = Anthropic(Claude) · 찾기용 임베딩 = 앱 1.3.2부터 회사 서버(AWS), 그 전 앱은 OpenAI · 동의한 뒤에만 사용</td></tr><tr><th scope="row">AI 학습</th><td>Aria와 AI 제공자는 내 데이터를 AI 모델 학습에 쓰지 않아요 · Aria 계정의 식별자 · 이메일은 보내지 않아요(직접 적은 글에 든 이메일이나 전화번호는 함께 갈 수 있어요)</td></tr><tr><th scope="row">건강 데이터</th><td>Apple 건강 앱 읽기 전용 · 계산은 기기 안에서만 · 회사 서버 · AI · 광고로 보내지 않음</td></tr><tr><th scope="row">언어</th><td>한국어 · 영어</td></tr><tr><th scope="row">가져오기 · 연동</th><td>Apple 미리 알림 가져오기(읽기만 · 원본 그대로) · 원하면 ‘Aria’ 목록과 할 일 양방향 맞추기 · 기기 캘린더(구글 계정 포함) 일정 함께 보기 · 노션 · Todoist 직접 연동 없음</td></tr><tr><th scope="row">광고 · 로그인</th><td>앱 안 광고 없음 · 로그인 없이 시작 · Apple로 로그인하면 기기끼리 동기화 · 계정과 데이터는 앱 안에서 바로 삭제</td></tr></tbody></table></div>
+</div></section>
 
-<section class="sec band" id="privacy">
-  <div class="wrap">
-    <h2>동의한 뒤에만,<br>필요한 만큼만.</h2>
-    <ul class="todo">
-      <li>처음 시작할 때 무엇이 어디로 가는지 먼저 알려 드리고, 동의를 받은 뒤에 AI를 써요.</li>
-      <li>대화·브리핑·자동 정리·시냅스에는 Anthropic(Claude)을 써요. 찾기에 쓰는 임베딩은 앱 1.3.2부터 회사가 운영하는 서버(AWS)에서 만들고, 그 전 앱은 OpenAI를 써요. 동의는 설정 › 정보에서 언제든 철회할 수 있어요.</li>
-      <li>요청에 필요한 내용만 암호화된 연결로 보내고, Aria 계정의 식별자나 이메일은 보내지 않아요. 직접 적은 글에 든 이메일이나 전화번호는 함께 갈 수 있어요. Aria와 AI 제공자는 내 데이터를 AI 모델 학습에 쓰지 않아요.</li>
-      <li>앱 안에는 광고가 없어요. 로그인 없이 시작할 수 있고, 계정과 데이터는 앱 안에서 바로 지울 수 있어요.</li>
-    </ul>
-    <p class="links"><a href="/ko/ai-notice.html">AI 이용 안내 ›</a><a href="/ko/privacy.html">개인정보 처리방침 ›</a></p>
-  </div>
-</section>
+<section class="sec faqs" id="faq" data-name="질문" aria-labelledby="faq-h"><div class="w two">
+<div class="tx"><h2 id="faq-h">자주 묻는 질문</h2></div>
+<div class="qa"><details open><summary><span>Aria는 어떤 앱인가요?</span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><p>말하거나 쓴 한 문장을 할 일과 일정으로 나눠 담는 할 일·일정 관리 AI 비서 앱이에요. 주식회사 립슨이 만들었고, iPhone·iPad·Mac·Apple Watch에서 쓸 수 있어요. 아침 브리핑, 할 일과 캘린더 한 화면, 빈 시간 제안, 루틴, 위젯을 함께 담았어요.</p></details><details><summary><span>정말 무료로 쓸 수 있나요?</span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><p>네. App Store에서 무료로 받을 수 있고, 할 일과 일정 관리 같은 기본 기능은 무료예요. AI도 매주 정해진 사용량까지 무료로 쓸 수 있고, 월요일 오전 9시에 다시 채워져요.</p></details><details><summary><span>무료와 Aria Pro는 무엇이 다른가요?</span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><p>Aria Pro는 월간·연간 자동 갱신 구독이에요. AI를 매주 훨씬 많이 쓸 수 있고, 할 일마다 알람 여러 개, 끝날 때까지 다시 알림, 빈 시간 자동 채우기, 주간 리포트와 통계, 타임캡슐, 나만의 테마 6가지, 밤사이 정리, 디데이 준비 계획이 더해져요. 주간 사용 한도가 있고, 남은 양은 설정에서 볼 수 있어요. 가격은 구매 전에 앱과 App Store에 현지 통화로 표시돼요.</p></details><details><summary><span>로그인해야 쓸 수 있나요?</span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><p>로그인 없이 바로 시작할 수 있어요. Apple로 로그인하면 여러 기기가 같은 기록으로 이어져요.</p></details><details><summary><span>내 기록이 AI 학습에 쓰이나요?</span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><p>아니요. Aria와 AI 제공자는 내 데이터를 AI 모델 학습에 쓰지 않아요. 대화·브리핑에는 Anthropic(Claude)을 써요. 찾기에 쓰는 임베딩은 앱 1.3.2부터 회사가 운영하는 서버(AWS)에서 만들고, 그 전 앱은 OpenAI를 써요. 동의한 뒤에만 요청에 필요한 내용을 보내요. 자세한 내용은 AI 이용 안내에 있어요.</p></details><details><summary><span>건강 데이터는 어디로 가나요?</span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><p>허락한 경우에만 Apple 건강 앱의 기록을 읽기만 하고, 계산은 기기 안에서만 해요. 건강 기록은 회사 서버·AI·광고로 보내지 않고 건강 앱에 쓰지도 않아요. 설정에서 건강 데이터 연결을 끄면 더 읽지 않아요.</p></details><details><summary><span>쓰던 캘린더와 미리 알림은 어떻게 하나요?</span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><p>기기 캘린더 일정을 Aria에서 함께 보고, Apple 미리 알림 목록을 가져올 수 있어요. 가져오기는 읽기만 해서 원래 미리 알림을 지우거나 바꾸지 않아요. 노션·Todoist와는 직접 연동되지 않지만, 진행 중인 할 일을 대화창에 붙여 넣으면 할 일 제안으로 나뉘어요.</p></details><details><summary><span>안드로이드나 윈도우에서도 쓸 수 있나요?</span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary><p>아니요. Aria는 iPhone·iPad·Mac·Apple Watch용이라 안드로이드 폰이나 윈도우 PC에서는 쓸 수 없어요. 한국어와 영어를 지원해요.</p></details></div>
+</div></section>
 
-<section class="sec" id="pricing">
-  <div class="wrap">
-    <h2>무료로 시작하세요.</h2>
-    <p class="lead">할 일과 일정 관리 같은 기본 기능은 무료예요. 더 많이 쓰고 싶을 때만 Aria Pro를 고르면 돼요.</p>
-    <div class="plans">
-      <div class="plan">
-        <h3>무료</h3>
-        <p class="tag">App Store에서 받으면 바로</p>
-        <ul class="todo">
-          <li>할 일·일정·캘린더 같은 기본 기능</li>
-          <li>AI도 매주 정해진 사용량까지 무료 · 월요일 오전 9시에 다시 채워져요</li>
-          <li>첨부한 사진도 AI가 보고 할 일로 정리</li>
-        </ul>
-      </div>
-      <div class="plan pro">
-        <h3>Aria Pro</h3>
-        <p class="tag">월간 · 연간 자동 갱신 구독</p>
-        <ul class="todo">
-          <li>AI를 매주 훨씬 많이 사용</li>
-          <li>할 일마다 알람 여러 개 · 끝날 때까지 다시 알림</li>
-          <li>빈 시간에 할 일 자동 채우기</li>
-          <li>주간 리포트와 통계 · 타임캡슐 회상</li>
-          <li>나만의 테마 6가지 · 밤사이 정리 · 디데이 준비 계획</li>
-        </ul>
-      </div>
-    </div>
-    <p class="fine">가격은 구매 전에 앱과 App Store에 현지 통화로 표시돼요. Aria Pro에도 주간 사용 한도가 있고, 남은 양은 설정에서 볼 수 있어요. 구독은 Apple 계정 설정의 구독 메뉴에서 관리하고 해지할 수 있어요.</p>
-  </div>
-</section>
+<section class="sec gds" id="guides" data-name="가이드" aria-labelledby="guides-h"><div class="w">
+<div class="head"><h2 id="guides-h">더 깊이 알아보기</h2><p>자주 찾는 주제를 가이드로 정리했어요.</p></div>
+<ul class="guides"><li><a href="/ko/guide/iphone-calendar-app/"><b>아이폰 일정 관리 앱 추천 7가지 비교 (2026년 10월)</b><span>아이폰 기본 캘린더·미리 알림부터 Fantastical, TickTick, Todoist, Things 3, Aria까지 한국 App Store 정보로 비교했…</span></a></li><li><a href="/ko/guide/ai-schedule-assistant/"><b>AI 일정 관리 앱, Aria는 이렇게 정리해요</b><span>“금요일까지 보고서, 내일 오후 3시 회의”처럼 말하면 할 일과 일정으로 나눠 담는 AI 비서 앱 Aria.</span></a></li><li><a href="/ko/guide/todo-list-app/"><b>아이폰 할 일 앱으로 Aria 쓰기 — 투두리스트 기능 정리</b><span>오늘·예정·언젠가·수신함 목록, 반복과 하위 할 일, 카테고리, 장보기 목록까지.</span></a></li><li><a href="/ko/guide/calendar-planner-app/"><b>할 일 캘린더 앱 — Aria에서 할 일과 일정을 한 화면에</b><span>일·3일·주·월 캘린더에서 할 일과 일정을 함께 보고, 할 일을 시간표로 끌어 놓아 시간을 잡는 아이폰 플래너 앱 Aria의 캘린더 기능을 정리했어요.</span></a></li><li><a href="/ko/guide/routine-habit-app/"><b>루틴·습관 앱으로 Aria 쓰기 — 연속 기록과 따라 하기</b><span>매일 하는 일을 루틴으로 만들고 연속 기록으로 이어 가세요.</span></a></li><li><a href="/ko/guide/photo-to-schedule/"><b>사진·캡처·PDF로 일정 등록하기</b><span>안내문 사진, 공지 캡처, PDF 일정표를 Aria에 공유하면 날짜를 찾아 일정과 알림을 제안해요.</span></a></li><li><a href="/ko/guide/meeting-recording-summary/"><b>회의·강의 녹음 요약, Aria로 받아쓰고 할 일까지</b><span>‘녹음 시작’ 한 번으로 회의·강의를 받아쓰고 요약과 할 일로 정리해요.</span></a></li><li><a href="/ko/guide/reminders-vs-todo-app/"><b>아이폰 미리 알림 vs 할 일 앱 — 기본 앱으로 충분할 때, 바꿔야 할 때</b><span>아이폰 미리 알림만으로 충분한 경우와 전용 할 일 앱이 편해지는 순간을 상황별로 나눴어요.</span></a></li></ul>
+<details class="all-guides"><summary><span>가이드 전체 보기 (46)</span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-plus"/></svg></summary>
+<div class="gfilter" hidden><label class="sr" for="g-q">가이드 찾기</label><input id="g-q" type="search" placeholder="예: 알림, 위젯, 노션"></div>
+<ul class="glist"><li><a href="/ko/guide/add-tasks-by-voice/">말로 할 일·일정 추가하는 법</a></li><li><a href="/ko/guide/adhd-todo/">ADHD 할 일 관리 — 잊지 않고 시작하게 돕는 앱 설정법</a></li><li><a href="/ko/guide/ai-assistant-app/">AI 비서 앱 비교 — 범용 챗봇·기기 비서·일정 비서, 무엇이 다른가</a></li><li><a href="/ko/guide/ai-schedule-assistant/">AI 일정 관리 앱, Aria는 이렇게 정리해요</a></li><li><a href="/ko/guide/apple-watch-aria/">애플워치에서 Aria 쓰는 법 — 할 일 체크·말하기·루틴·컴플리케이션</a></li><li><a href="/ko/guide/apple-watch-reminders/">애플워치로 할 일 관리하는 법 — 미리 알림·Siri·컴플리케이션</a></li><li><a href="/ko/guide/apple-watch-todo-app/">애플워치 할 일 앱 추천·비교 (2026년 10월)</a></li><li><a href="/ko/guide/calendar-not-showing/">아이폰 캘린더 일정이 Aria에 안 보일 때</a></li><li><a href="/ko/guide/calendar-planner-app/">할 일 캘린더 앱 — Aria에서 할 일과 일정을 한 화면에</a></li><li><a href="/ko/guide/college-student-planner/">대학생 플래너 앱 활용법 — 과제 마감·강의·시험을 한 곳에</a></li><li><a href="/ko/guide/eisenhower-matrix/">아이젠하워 매트릭스 사용법 — 긴급·중요 4칸 예시와 할 일 앱에 옮기기</a></li><li><a href="/ko/guide/faq/">Aria 자주 묻는 질문</a></li><li><a href="/ko/guide/google-calendar-iphone/">구글 캘린더 아이폰 연동하는 법 — 기본 캘린더에 추가하고 안 될 때 점검</a></li><li><a href="/ko/guide/grocery-list-app/">장보기 리스트 앱으로 쓰는 법 — 카테고리 자동 묶기와 마트 도착 알림</a></li><li><a href="/ko/guide/gtd-method/">GTD 방법 — 수집·명확화·정리·검토·실행 5단계를 할 일 앱으로</a></li><li><a href="/ko/guide/import-apple-reminders/">Apple 미리 알림에서 Aria로 할 일 옮겨 오는 법</a></li><li><a href="/ko/guide/ipad-planner-app/">아이패드 플래너 앱 추천 — 손글씨형 vs 할 일·캘린더형</a></li><li><a href="/ko/guide/iphone-calendar-app/">아이폰 일정 관리 앱 추천 7가지 비교 (2026년 10월)</a></li><li><a href="/ko/guide/iphone-calendar-share/">아이폰 캘린더 공유하는 법 — 가족·연인·갤럭시 사용자와 일정 같이 보기</a></li><li><a href="/ko/guide/iphone-dday-widget/">아이폰 디데이 위젯 만드는 법 — 시험·기념일·마감 D-day</a></li><li><a href="/ko/guide/iphone-reminders-guide/">아이폰 미리 알림 사용법 — 깃발·태그·스마트 목록·위치 알림까지</a></li><li><a href="/ko/guide/iphone-todo-alarm/">아이폰 할 일 알림, Aria로 놓치지 않게 맞추기</a></li><li><a href="/ko/guide/iphone-todo-widget/">아이폰 홈 화면·잠금 화면에 할 일 위젯 추가하는 법</a></li><li><a href="/ko/guide/mac-todo-app/">맥 할 일 앱 추천 — 맥북 메뉴 막대·위젯으로 쓰는 투두리스트</a></li><li><a href="/ko/guide/meeting-recording-summary/">회의·강의 녹음 요약, Aria로 받아쓰고 할 일까지</a></li><li><a href="/ko/guide/morning-routine/">아침 루틴 만들기 — 작게 시작해 끊기지 않게 이어 가는 법</a></li><li><a href="/ko/guide/notifications-not-working/">Aria 알림이 안 올 때 해결 방법</a></li><li><a href="/ko/guide/notion-calendar-alternative/">노션 캘린더 대안 — 노션 없이 할 일과 일정을 한 화면에</a></li><li><a href="/ko/guide/office-worker-schedule/">직장인 일정 관리법 — 회의·업무·개인 일을 한 화면에서</a></li><li><a href="/ko/guide/parenting-schedule/">육아 일정 관리 — 알림장·가정통신문·예방접종을 놓치지 않는 법</a></li><li><a href="/ko/guide/photo-to-schedule/">사진·캡처·PDF로 일정 등록하기</a></li><li><a href="/ko/guide/pomodoro-technique/">뽀모도로 기법 하는 법 — 25분 집중·5분 휴식을 아이폰으로</a></li><li><a href="/ko/guide/prioritize-tasks/">할 일 우선순위 정하는 법 — 다 중요해 보일 때 쓰는 기준 4가지</a></li><li><a href="/ko/guide/reminders-vs-todo-app/">아이폰 미리 알림 vs 할 일 앱 — 기본 앱으로 충분할 때, 바꿔야 할 때</a></li><li><a href="/ko/guide/routine-habit-app/">루틴·습관 앱으로 Aria 쓰기 — 연속 기록과 따라 하기</a></li><li><a href="/ko/guide/stop-procrastinating/">할 일 미루는 습관 고치는 법 — 시작이 안 될 때 쓰는 5가지 장치</a></li><li><a href="/ko/guide/study-planner/">시험 공부 계획 세우기 — 스터디 플래너 앱으로 D-day까지</a></li><li><a href="/ko/guide/sync-not-working/">아이폰·아이패드·맥에서 Aria 동기화가 안 될 때</a></li><li><a href="/ko/guide/ticktick-alternative/">틱틱(TickTick) 대안 — 떠나는 이유별로 고르는 할 일 앱</a></li><li><a href="/ko/guide/time-blocking/">시간 블로킹(타임 블로킹) 방법 — 하루를 블록으로 나누는 5단계와 예시</a></li><li><a href="/ko/guide/todo-app-recommend/">할 일 앱 추천 — 무료 투두리스트 앱 7가지, 기기·목적별로 고르기</a></li><li><a href="/ko/guide/todo-list-app/">아이폰 할 일 앱으로 Aria 쓰기 — 투두리스트 기능 정리</a></li><li><a href="/ko/guide/todo-list-writing/">투두리스트 작성법 — 끝까지 지우게 되는 할 일 목록 쓰는 규칙</a></li><li><a href="/ko/guide/todoist-alternative/">투두이스트(Todoist) 대안 — 내 쓰는 방식에 맞는 할 일 앱 찾기</a></li><li><a href="/ko/guide/travel-checklist/">여행 준비물 체크리스트 — 예약 확인서부터 출발 알림까지 앱으로</a></li><li><a href="/ko/guide/weekly-planning/">주간 계획 세우는 법 — 일요일 30분 돌아보기와 주간 계획표 예시</a></li></ul>
+<p><a href="/ko/guide/">가이드 전체 보기 ›</a></p></details>
+</div></section>
 
-<section class="sec" id="faq" aria-labelledby="faq-h">
-  <div class="wrap">
-    <h2 id="faq-h">자주 묻는 질문</h2>
-    <div class="faq"><details open><summary>Aria는 어떤 앱인가요?</summary><p>말하거나 쓴 한 문장을 할 일과 일정으로 나눠 담는 할 일·일정 관리 AI 비서 앱이에요. 주식회사 립슨이 만들었고, iPhone·iPad·Mac·Apple Watch에서 쓸 수 있어요. 아침 브리핑, 할 일과 캘린더 한 화면, 빈 시간 제안, 루틴, 위젯을 함께 담았어요.</p></details><details><summary>정말 무료로 쓸 수 있나요?</summary><p>네. App Store에서 무료로 받을 수 있고, 할 일과 일정 관리 같은 기본 기능은 무료예요. AI도 매주 정해진 사용량까지 무료로 쓸 수 있고, 월요일 오전 9시에 다시 채워져요.</p></details><details><summary>무료와 Aria Pro는 무엇이 다른가요?</summary><p>Aria Pro는 월간·연간 자동 갱신 구독이에요. AI를 매주 훨씬 많이 쓸 수 있고, 할 일마다 알람 여러 개, 끝날 때까지 다시 알림, 빈 시간 자동 채우기, 주간 리포트와 통계, 타임캡슐, 나만의 테마 6가지, 밤사이 정리, 디데이 준비 계획이 더해져요. 주간 사용 한도가 있고, 남은 양은 설정에서 볼 수 있어요. 가격은 구매 전에 앱과 App Store에 현지 통화로 표시돼요.</p></details><details><summary>로그인해야 쓸 수 있나요?</summary><p>로그인 없이 바로 시작할 수 있어요. Apple로 로그인하면 여러 기기가 같은 기록으로 이어져요.</p></details><details><summary>내 기록이 AI 학습에 쓰이나요?</summary><p>아니요. Aria와 AI 제공자는 내 데이터를 AI 모델 학습에 쓰지 않아요. 대화·브리핑에는 Anthropic(Claude)을 써요. 찾기에 쓰는 임베딩은 앱 1.3.2부터 회사가 운영하는 서버(AWS)에서 만들고, 그 전 앱은 OpenAI를 써요. 동의한 뒤에만 요청에 필요한 내용을 보내요. 자세한 내용은 AI 이용 안내에 있어요.</p></details><details><summary>건강 데이터는 어디로 가나요?</summary><p>허락한 경우에만 Apple 건강 앱의 기록을 읽기만 하고, 계산은 기기 안에서만 해요. 건강 기록은 회사 서버·AI·광고로 보내지 않고 건강 앱에 쓰지도 않아요. 설정에서 건강 데이터 연결을 끄면 더 읽지 않아요.</p></details><details><summary>쓰던 캘린더와 미리 알림은 어떻게 하나요?</summary><p>기기 캘린더 일정을 Aria에서 함께 보고, Apple 미리 알림 목록을 가져올 수 있어요. 가져오기는 읽기만 해서 원래 미리 알림을 지우거나 바꾸지 않아요. 노션·Todoist와는 직접 연동되지 않지만, 진행 중인 할 일을 대화창에 붙여 넣으면 할 일 제안으로 나뉘어요.</p></details><details><summary>안드로이드나 윈도우에서도 쓸 수 있나요?</summary><p>아니요. Aria는 iPhone·iPad·Mac·Apple Watch용이라 안드로이드 폰이나 윈도우 PC에서는 쓸 수 없어요. 한국어와 영어를 지원해요.</p></details></div>
-  </div>
-</section>
-
-<section class="sec" id="guides" aria-labelledby="guides-h">
-  <div class="wrap">
-    <p class="kicker">가이드</p>
-    <h2 id="guides-h">더 깊이 알아보기</h2>
-    <p class="lead">자주 찾는 주제를 가이드로 정리했어요.</p>
-    <ul class="guides"><li><a href="/ko/guide/iphone-calendar-app/"><b>아이폰 일정 관리 앱 추천 7가지 비교 (2026년 10월)</b><span>아이폰 기본 캘린더·미리 알림부터 Fantastical, TickTick, Todoist, Things 3, Aria까지 한국 App Store 정보로 비교했…</span></a></li><li><a href="/ko/guide/ai-schedule-assistant/"><b>AI 일정 관리 앱, Aria는 이렇게 정리해요</b><span>“금요일까지 보고서, 내일 오후 3시 회의”처럼 말하면 할 일과 일정으로 나눠 담는 AI 비서 앱 Aria.</span></a></li><li><a href="/ko/guide/todo-list-app/"><b>아이폰 할 일 앱으로 Aria 쓰기 — 투두리스트 기능 정리</b><span>오늘·예정·언젠가·수신함 목록, 반복과 하위 할 일, 카테고리, 장보기 목록까지.</span></a></li><li><a href="/ko/guide/calendar-planner-app/"><b>할 일 캘린더 앱 — Aria에서 할 일과 일정을 한 화면에</b><span>일·3일·주·월 캘린더에서 할 일과 일정을 함께 보고, 할 일을 시간표로 끌어 놓아 시간을 잡는 아이폰 플래너 앱 Aria의 캘린더 기능을 정리했어요.</span></a></li><li><a href="/ko/guide/routine-habit-app/"><b>루틴·습관 앱으로 Aria 쓰기 — 연속 기록과 따라 하기</b><span>매일 하는 일을 루틴으로 만들고 연속 기록으로 이어 가세요.</span></a></li><li><a href="/ko/guide/photo-to-schedule/"><b>사진·캡처·PDF로 일정 등록하기</b><span>안내문 사진, 공지 캡처, PDF 일정표를 Aria에 공유하면 날짜를 찾아 일정과 알림을 제안해요.</span></a></li><li><a href="/ko/guide/meeting-recording-summary/"><b>회의·강의 녹음 요약, Aria로 받아쓰고 할 일까지</b><span>‘녹음 시작’ 한 번으로 회의·강의를 받아쓰고 요약과 할 일로 정리해요.</span></a></li><li><a href="/ko/guide/reminders-vs-todo-app/"><b>아이폰 미리 알림 vs 할 일 앱 — 기본 앱으로 충분할 때, 바꿔야 할 때</b><span>아이폰 미리 알림만으로 충분한 경우와 전용 할 일 앱이 편해지는 순간을 상황별로 나눴어요.</span></a></li></ul>
-    <details class="all-guides">
-      <summary>가이드 전체 보기 (46)</summary>
-      <div class="gfilter" hidden><label class="sr" for="g-q">가이드 찾기</label><input id="g-q" type="search" placeholder="예: 알림, 위젯, 노션"></div>
-      <ul class="glist"><li><a href="/ko/guide/add-tasks-by-voice/">말로 할 일·일정 추가하는 법</a></li><li><a href="/ko/guide/adhd-todo/">ADHD 할 일 관리 — 잊지 않고 시작하게 돕는 앱 설정법</a></li><li><a href="/ko/guide/ai-assistant-app/">AI 비서 앱 비교 — 범용 챗봇·기기 비서·일정 비서, 무엇이 다른가</a></li><li><a href="/ko/guide/ai-schedule-assistant/">AI 일정 관리 앱, Aria는 이렇게 정리해요</a></li><li><a href="/ko/guide/apple-watch-aria/">애플워치에서 Aria 쓰는 법 — 할 일 체크·말하기·루틴·컴플리케이션</a></li><li><a href="/ko/guide/apple-watch-reminders/">애플워치로 할 일 관리하는 법 — 미리 알림·Siri·컴플리케이션</a></li><li><a href="/ko/guide/apple-watch-todo-app/">애플워치 할 일 앱 추천·비교 (2026년 10월)</a></li><li><a href="/ko/guide/calendar-not-showing/">아이폰 캘린더 일정이 Aria에 안 보일 때</a></li><li><a href="/ko/guide/calendar-planner-app/">할 일 캘린더 앱 — Aria에서 할 일과 일정을 한 화면에</a></li><li><a href="/ko/guide/college-student-planner/">대학생 플래너 앱 활용법 — 과제 마감·강의·시험을 한 곳에</a></li><li><a href="/ko/guide/eisenhower-matrix/">아이젠하워 매트릭스 사용법 — 긴급·중요 4칸 예시와 할 일 앱에 옮기기</a></li><li><a href="/ko/guide/faq/">Aria 자주 묻는 질문</a></li><li><a href="/ko/guide/google-calendar-iphone/">구글 캘린더 아이폰 연동하는 법 — 기본 캘린더에 추가하고 안 될 때 점검</a></li><li><a href="/ko/guide/grocery-list-app/">장보기 리스트 앱으로 쓰는 법 — 카테고리 자동 묶기와 마트 도착 알림</a></li><li><a href="/ko/guide/gtd-method/">GTD 방법 — 수집·명확화·정리·검토·실행 5단계를 할 일 앱으로</a></li><li><a href="/ko/guide/import-apple-reminders/">Apple 미리 알림에서 Aria로 할 일 옮겨 오는 법</a></li><li><a href="/ko/guide/ipad-planner-app/">아이패드 플래너 앱 추천 — 손글씨형 vs 할 일·캘린더형</a></li><li><a href="/ko/guide/iphone-calendar-app/">아이폰 일정 관리 앱 추천 7가지 비교 (2026년 10월)</a></li><li><a href="/ko/guide/iphone-calendar-share/">아이폰 캘린더 공유하는 법 — 가족·연인·갤럭시 사용자와 일정 같이 보기</a></li><li><a href="/ko/guide/iphone-dday-widget/">아이폰 디데이 위젯 만드는 법 — 시험·기념일·마감 D-day</a></li><li><a href="/ko/guide/iphone-reminders-guide/">아이폰 미리 알림 사용법 — 깃발·태그·스마트 목록·위치 알림까지</a></li><li><a href="/ko/guide/iphone-todo-alarm/">아이폰 할 일 알림, Aria로 놓치지 않게 맞추기</a></li><li><a href="/ko/guide/iphone-todo-widget/">아이폰 홈 화면·잠금 화면에 할 일 위젯 추가하는 법</a></li><li><a href="/ko/guide/mac-todo-app/">맥 할 일 앱 추천 — 맥북 메뉴 막대·위젯으로 쓰는 투두리스트</a></li><li><a href="/ko/guide/meeting-recording-summary/">회의·강의 녹음 요약, Aria로 받아쓰고 할 일까지</a></li><li><a href="/ko/guide/morning-routine/">아침 루틴 만들기 — 작게 시작해 끊기지 않게 이어 가는 법</a></li><li><a href="/ko/guide/notifications-not-working/">Aria 알림이 안 올 때 해결 방법</a></li><li><a href="/ko/guide/notion-calendar-alternative/">노션 캘린더 대안 — 노션 없이 할 일과 일정을 한 화면에</a></li><li><a href="/ko/guide/office-worker-schedule/">직장인 일정 관리법 — 회의·업무·개인 일을 한 화면에서</a></li><li><a href="/ko/guide/parenting-schedule/">육아 일정 관리 — 알림장·가정통신문·예방접종을 놓치지 않는 법</a></li><li><a href="/ko/guide/photo-to-schedule/">사진·캡처·PDF로 일정 등록하기</a></li><li><a href="/ko/guide/pomodoro-technique/">뽀모도로 기법 하는 법 — 25분 집중·5분 휴식을 아이폰으로</a></li><li><a href="/ko/guide/prioritize-tasks/">할 일 우선순위 정하는 법 — 다 중요해 보일 때 쓰는 기준 4가지</a></li><li><a href="/ko/guide/reminders-vs-todo-app/">아이폰 미리 알림 vs 할 일 앱 — 기본 앱으로 충분할 때, 바꿔야 할 때</a></li><li><a href="/ko/guide/routine-habit-app/">루틴·습관 앱으로 Aria 쓰기 — 연속 기록과 따라 하기</a></li><li><a href="/ko/guide/stop-procrastinating/">할 일 미루는 습관 고치는 법 — 시작이 안 될 때 쓰는 5가지 장치</a></li><li><a href="/ko/guide/study-planner/">시험 공부 계획 세우기 — 스터디 플래너 앱으로 D-day까지</a></li><li><a href="/ko/guide/sync-not-working/">아이폰·아이패드·맥에서 Aria 동기화가 안 될 때</a></li><li><a href="/ko/guide/ticktick-alternative/">틱틱(TickTick) 대안 — 떠나는 이유별로 고르는 할 일 앱</a></li><li><a href="/ko/guide/time-blocking/">시간 블로킹(타임 블로킹) 방법 — 하루를 블록으로 나누는 5단계와 예시</a></li><li><a href="/ko/guide/todo-app-recommend/">할 일 앱 추천 — 무료 투두리스트 앱 7가지, 기기·목적별로 고르기</a></li><li><a href="/ko/guide/todo-list-app/">아이폰 할 일 앱으로 Aria 쓰기 — 투두리스트 기능 정리</a></li><li><a href="/ko/guide/todo-list-writing/">투두리스트 작성법 — 끝까지 지우게 되는 할 일 목록 쓰는 규칙</a></li><li><a href="/ko/guide/todoist-alternative/">투두이스트(Todoist) 대안 — 내 쓰는 방식에 맞는 할 일 앱 찾기</a></li><li><a href="/ko/guide/travel-checklist/">여행 준비물 체크리스트 — 예약 확인서부터 출발 알림까지 앱으로</a></li><li><a href="/ko/guide/weekly-planning/">주간 계획 세우는 법 — 일요일 30분 돌아보기와 주간 계획표 예시</a></li></ul>
-      <p><a href="/ko/guide/">가이드 전체 보기 ›</a></p>
-    </details>
-  </div>
-</section>
-
-<section class="end" id="start">
-  <div class="wrap">
-    <svg class="mascot" viewBox="0 0 240 240" width="92" height="92" aria-hidden="true" focusable="false">
-      <defs><linearGradient id="aria-skin" gradientUnits="userSpaceOnUse" x1="0" y1="46" x2="0" y2="198.56"><stop offset="0" style="stop-color:var(--m1)"/><stop offset="0.55" style="stop-color:var(--m2)"/><stop offset="1" style="stop-color:var(--m3)"/></linearGradient></defs>
-      <path d="M79.91 63.82A54 54 0 0 1 160.09 63.82A170 170 0 0 1 195.62 125.37A54 54 0 0 1 155.54 194.81A170 170 0 0 1 84.46 194.81A54 54 0 0 1 44.38 125.37A170 170 0 0 1 79.91 63.82Z" fill="url(#aria-skin)"/>
-      <ellipse class="eye" cx="101" cy="132" rx="7.6" ry="12.3" style="fill:var(--m-eye)"/>
-      <ellipse class="eye" cx="139" cy="132" rx="7.6" ry="12.3" style="fill:var(--m-eye)"/>
-    </svg>
-    <h2>오늘 할 일,<br>말로 시작해 보세요.</h2>
-    <div class="cta">
-      <a class="badge" href="https://apps.apple.com/kr/app/id6776524212"><img src="/assets/home452/appstore-badge-ko.svg" width="156" height="48" loading="lazy" alt="App Store에서 다운로드하기"></a>
-      <p class="cta-note">무료로 시작하세요.</p>
-    </div>
-  </div>
+<section class="end" id="start" data-name="시작하기" aria-labelledby="start-h">
+<div class="face" data-play="1900"><svg viewBox="34 46 172 160" aria-hidden="true" focusable="false"><path d="M79.91 63.82A54 54 0 0 1 160.09 63.82A170 170 0 0 1 195.62 125.37A54 54 0 0 1 155.54 194.81A170 170 0 0 1 84.46 194.81A54 54 0 0 1 44.38 125.37A170 170 0 0 1 79.91 63.82Z"/><ellipse class="eye" cx="101" cy="132" rx="7.6" ry="12.3"/><ellipse class="eye" cx="139" cy="132" rx="7.6" ry="12.3"/></svg></div>
+<h2 id="start-h">오늘 할 일,<br>말로 시작해 보세요.</h2>
+<div class="cta"><a class="badge" href="https://apps.apple.com/kr/app/id6776524212"><img src="/assets/home452/appstore-badge-ko.svg" width="156" height="48" loading="lazy" alt="App Store에서 다운로드하기"></a><p class="free">무료로 시작하세요.</p></div>
 </section>
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <nav aria-label="바닥글">
+<footer class="foot"><div class="w"><p class="redrawn">이 페이지의 앱 화면은 iPhone 앱 1.3.2를 보고 다시 그린 것이에요. 보이는 일정과 이름은 예시예요.</p><nav aria-label="바닥글">
       <a href="/ko/guide/">가이드</a>
       <a href="/ko/support.html">고객 지원</a>
       <a href="/ko/privacy.html">개인정보 처리방침</a>
       <a href="/ko/terms.html">이용약관</a>
       <a href="/ko/ai-notice.html">AI 이용 안내</a>
       <a href="/en/" hreflang="en" lang="en" data-lang="en">English</a>
-    </nav>
-    <p>문의 <a href="mailto:support@letsaria.com">support@letsaria.com</a></p>
-    <p>주식회사 립슨 · 대표 김현기 · 사업자등록번호 259-86-00120 · 통신판매업 신고 2015-서울강남-01818호 · (06048) 서울특별시 강남구 언주로147길 16 (논현동) 3층</p>
-    <p>© 2026 주식회사 립슨</p>
-  </div>
-</footer>
+    </nav><p>문의 <a href="mailto:support@letsaria.com">support@letsaria.com</a></p>
+<p>주식회사 립슨 · 대표 김현기 · 사업자등록번호 259-86-00120 · 통신판매업 신고 2015-서울강남-01818호 · (06048) 서울특별시 강남구 언주로147길 16 (논현동) 3층</p>
+<p>© 2026 주식회사 립슨</p></div></footer>
 </body>
 </html>
