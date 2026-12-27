@@ -8,7 +8,8 @@
   var clamp = function (v) { return v < 0 ? 0 : v > 1 ? 1 : v; };
   var mix = function (a, b, t) { return a + (b - a) * t; };
   var ease = function (t) { return t * t * (3 - 2 * t); };
-  var motion = root.classList.contains('mo');
+  // 움직임을 쓰는지, 무대를 화면에 붙여 두는지(글이 넘치면 붙이지 않고 쌓음)
+  var pinned = root.classList.contains('mo'), motion = pinned || root.classList.contains('flat');
 
   /* ---------- 머리: 테마 · 메뉴 ---------- */
   var themes = $('.themes');
@@ -34,7 +35,9 @@
   var stage = $('.stage'), pin = $('.pin'), steps = $$('.step'), band = $('.band'), tape = $('.tape'), nowm = $('.nowm'), nowb = $('.nowm b'), hero = $('.hero'), h1 = $('h1'), D = window.__dots;
   // 무대의 눈금(화면 높이 단위): 첫 화면이 일어서는 길이, 걸음마다 바뀌는 자리
   var RISE = 0.86, AT = [0.5, 1.5, 2.42, 3.34, 4.26], END = 5.3, HOURS = [0, 8, 10, 14.8333, 21];
-  var G = {}, cur = -1, wasT = 0, seeds = [];
+  // 화면이 낮은 휴대폰에서 앱의 속이 굴러 올라가는 것: 보여야 할 곳의 아랫변(pt), 굴리는 길이(pt), 굴리는 때(없으면 처음부터)
+  var NEED = [546, 530, 530, 526, 614], LIFT = [128, 170, 170, 144, 160], WHEN = [0.94, 1.76, 0, 3.6, 0];
+  var G = {}, cur = -1, wasT = 0, seeds = [], slides = steps.map(function (s) { return $('.sl', s) || $('.dock', s); });
   function measure() {
     var vh = pin.clientHeight, W = pin.clientWidth, wide = W >= 900, ph = $('.ph', steps[0]), bh = band.offsetHeight, sayEnd = 0;
     var heroEnd = hero.offsetTop + hero.offsetHeight;
@@ -46,12 +49,21 @@
       top0: heroEnd + (wide ? 40 : 26) - dip, top1: wide ? Math.max(84, (vh - bh - ph.offsetHeight) / 2 + 40) : sayEnd + 22,
       cx: wide ? W * 0.665 : W / 2, k0: W / (wide ? 18.6 : 19), o0: 6.2, k1: wide ? 150 : 84
     };
+    var pt = ph.offsetWidth / 426, seen = (vh - bh - G.top1) / pt - 12;
+    G.lift = LIFT.map(function (l, k) { return !wide && NEED[k] - seen > 8 ? l * pt : 0; });
+    stage.classList.toggle('short', G.lift.some(Boolean));
     if (D && !D.busy) D.size();
   }
   function phonePose(e) {
     var x = mix(G.W / 2, G.cx, e) - G.W / 2, y = mix(G.top0, G.top1, e), a = mix(20, 0, e), s = mix(G.wide ? 0.98 : 1.04, 1, e);
     var t = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0)' + (a > 0.05 ? ' perspective(1500px) rotateX(' + a.toFixed(2) + 'deg) scale(' + s.toFixed(4) + ')' : '');
     steps.forEach(function (s) { $('.ph', s).style.transform = t; });
+  }
+  function slideAt(u) {
+    slides.forEach(function (n, k) {
+      var y = G.lift[k] * (WHEN[k] ? ease(clamp((u - WHEN[k]) / 0.34)) : 1), t = y ? 'translate3d(0,' + (-y).toFixed(1) + 'px,0)' : '';
+      if (n._t !== t) n.style.transform = n._t = t;
+    });
   }
   function clock(h) {
     var m = Math.round(h * 12) * 5, H = Math.floor(m / 60), M = m % 60, ap = nowb.dataset[H < 12 ? 'am' : 'pm'], t = ((H + 11) % 12 + 1) + ':' + (M < 10 ? '0' : '') + M;
@@ -129,9 +141,26 @@
     stage.dataset.day = n < 1 ? 'tomorrow' : 'today';
     cur = n; act(n, from);
   }
-  var lastE = -1, fell = -1;
+  // 붙은 무대를 풀 때: 손댄 자리를 모두 되돌려 쌓인 판으로
+  function unpin() {
+    clearTimeout(acting); clearTimeout(wasT); cur = -1;
+    steps.forEach(function (s) { s.classList.remove('on', 'was', 'press'); $('.ph', s).style.transform = ''; });
+    slides.forEach(function (n) { n.style.transform = n._t = ''; });
+    did(2, true);
+    [hero, h1, $('.sub', hero), $('.cta', hero), tape, nowm].forEach(function (n) { n.removeAttribute('style'); });
+    ['sky', 'day', 'seed', 'put'].forEach(function (k) { delete stage.dataset[k]; });
+    stage.classList.remove('short', 'told'); tape._k = 0;
+    if (D) { D.on = 0; D.x.setTransform(1, 0, 0, 1, 0, 0); D.x.clearRect(0, 0, D.cv.width, D.cv.height); }
+  }
+  function refit() {
+    var was = pinned;
+    root.classList.add('mo'); pinned = window.__fits();
+    root.classList.toggle('mo', pinned); root.classList.toggle('flat', !pinned);
+    if (was && !pinned) unpin();
+  }
+  var lastE = -1, fell = -1, f = 1;
   function drawStage() {
-    var u = Math.max(0, (scrollY - G.y0) / G.vh), e = ease(clamp(u / RISE)), n = 0, i, f, t;
+    var u = Math.max(0, (scrollY - G.y0) / G.vh), e = ease(clamp(u / RISE)), n = 0, i, t;
     if (u > END + 1.1 && cur === 4) return;
     if (e !== lastE) {
       phonePose(e); lastE = e;
@@ -144,8 +173,8 @@
     for (i = 1; i < AT.length; i++) if (u >= AT[i]) n = i;
     setStep(n);
     stage.classList.toggle('told', u > AT[0]);
-    tapeAt(u);
-    if (!D) { stage.dataset.seed = 1; return; }
+    tapeAt(u); slideAt(u);
+    if (!D) { stage.dataset.seed = 1; h1.style.opacity = f; return; }
     if (D.busy) return;
     t = clamp((u - 0.015) / 0.8);
     if (t !== fell) {
@@ -162,21 +191,22 @@
   function here() {
     var y = scrollY + innerHeight * 0.4, n = '', i;
     for (i = 0; i < secs.length; i++) if (secs[i].y <= y) n = secs[i].n;
-    if (motion && cur >= 0 && scrollY < G.y0 + stage.offsetHeight - G.vh * 0.6) n = steps[cur].dataset.name;
+    if (pinned && cur >= 0 && scrollY < G.y0 + stage.offsetHeight - G.vh * 0.6) n = steps[cur].dataset.name;
     if (where.textContent !== n) where.textContent = n;
     mini.style.transform = 'translate3d(' + (clamp(scrollY / doc) * (mini.parentNode.offsetWidth - 3)).toFixed(1) + 'px,0,0)';
   }
-  function frame() { tick = 0; if (motion) drawStage(); here(); }
+  function frame() { tick = 0; if (pinned) drawStage(); here(); }
   function ask() { if (!tick) tick = requestAnimationFrame(frame); }
   function layout() {
-    if (motion) { measure(); seeds = []; lastE = fell = -1; tape._k = 0; }
-    secs = $$('[data-name]').filter(function (s) { return !motion || !s.classList.contains('step'); }).map(function (s) { return { y: s.getBoundingClientRect().top + scrollY, n: s.dataset.name }; });
+    if (motion) refit();
+    if (pinned) { measure(); seeds = []; lastE = fell = -1; tape._k = 0; }
+    secs = $$('[data-name]').filter(function (s) { return !pinned || !s.classList.contains('step'); }).map(function (s) { return { y: s.getBoundingClientRect().top + scrollY, n: s.dataset.name }; });
     doc = Math.max(1, root.scrollHeight - innerHeight);
     ask();
   }
   // 무대 안의 자리로 가는 주소(#morning 등)
   function toStep(id) {
-    for (var i = 0; i < steps.length; i++) if (steps[i].id === id) { scrollTo(0, G.y0 + (i ? AT[i] + 0.36 : 0.9) * G.vh); return true; }
+    if (pinned) for (var i = 0; i < steps.length; i++) if (steps[i].id === id) { scrollTo(0, G.y0 + (i ? AT[i] + 0.36 : 0.9) * G.vh); return true; }
   }
 
   /* ---------- 보일 때 한 번씩, 한 번에 하나만 움직임 ---------- */
@@ -273,7 +303,7 @@
   addEventListener('resize', function () {
     clearTimeout(rt); rt = setTimeout(function () {
       layout();
-      if (D && innerWidth !== rw) { rw = innerWidth; hero.style.transform = ''; h1.style.opacity = ''; D.read(); lastE = -1; ask(); }
+      if (D && pinned && innerWidth !== rw) { rw = innerWidth; hero.style.transform = ''; h1.style.opacity = ''; D.size(); D.read(); lastE = -1; ask(); }
     }, 120);
   });
 })();
@@ -428,7 +458,7 @@
       if (t.cap) t.cap.classList.toggle('on', t.on);
       said.textContent = t.on ? T.put(f) : T.off;
     });
-    li.appendChild(put(p, [em, el('span', '', f), b]));
+    li.appendChild(put(p, [em, el('span', '', dayName(a.day) + ' ' + span(a.s, a.e).replace(/ /g, '\u00a0').replace('–', '–\u2060')), b]));
     return li;
   }
   // 하루 줄: 고른 날의 일정과 권한 시간
@@ -477,7 +507,7 @@
   function press(b) { chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === b)); }); }
   chips.forEach(function (b) { b.addEventListener('click', function () { input.value = b.dataset.text; press(b); hear(input.value); show(input.value, true); }); });
   input.addEventListener('input', function () { press(null); hear(input.value); });
-  input.addEventListener('focus', function f() { input.removeEventListener('focus', f); setTimeout(function () { input.select(); }, 0); });
+  input.addEventListener('focus', function f() { input.removeEventListener('focus', f); setTimeout(function () { if (document.activeElement === input) input.select(); }, 0); });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (!input.value.trim()) return;
@@ -490,7 +520,12 @@
 
   /* 가이드 거르기. 검색 엔진의 사이트 검색 주소(?q=)도 받음 */
   var box = $('.gfilter'), q = $('input', box), items = $$('.glist li'), ask = /[?&]q=([^&#]*)/.exec(location.search);
-  function sift() { var v = q.value.trim().toLowerCase(); items.forEach(function (n) { n.hidden = !!v && n.textContent.toLowerCase().indexOf(v) < 0; }); }
+  function sift() {
+    var v = q.value.trim().toLowerCase(), left = 0;
+    items.forEach(function (n) { n.hidden = !!v && n.textContent.toLowerCase().indexOf(v) < 0; if (!n.hidden) left++; });
+    $$('.gg').forEach(function (g) { g.hidden = !$('li:not([hidden])', g); });
+    $('.gnone').textContent = left ? '' : $('#guides').dataset.none;
+  }
   box.hidden = false;
   q.addEventListener('input', sift);
   if (ask) {
