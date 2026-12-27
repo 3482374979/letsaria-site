@@ -386,7 +386,7 @@ A. 네, 무료로 시작할 수 있어요. 할 일과 캘린더 같은 기본 �
 
 
 **Q. Aria Pro에서는 무엇이 달라지나요?**  
-A. AI를 매주 훨씬 많이 쓸 수 있어요. 주간 사용 한도가 있고, 남은 양은 설정에서 볼 수 있어요. 할 일마다 알람 여러 개, 지난 대화 전체에서 찾기(무료는 최근 7일)도 쓸 수 있어요.
+A. AI를 매주 훨씬 많이 쓸 수 있어요. 주간 사용 한도가 있고, 남은 양은 설정에서 볼 수 있어요. 할 일마다 알람 여러 개, 끝날 때까지 다시 알림, 빈 시간 자동 채우기, 주간 리포트와 통계, 타임캡슐, 나만의 테마 6가지, 밤사이 정리, 디데이 준비 계획도 쓸 수 있어요.
 
 
 **Q. 구독은 어떻게 해지하나요?**  
@@ -402,7 +402,7 @@ A. 지금은 App Store에서 받는 iPhone·iPad·Mac·Apple Watch 앱만 있어
 
 
 **Q. 로그인 없이 쓸 수 있나요?**  
-A. 네, 로그인 없이 시작할 수 있어요. 이때 기록은 그 기기에만 저장되고, Apple로 로그인하면 다른 기기와 같은 기록으로 이어져요.
+A. 네, 로그인 없이 시작할 수 있어요. 이때 기록은 그 기기에서만 볼 수 있고, Apple로 로그인하면 다른 기기와 같은 기록으로 이어져요.
 
 
 **Q. 여러 기기에서 같은 기록을 보려면?**  
@@ -422,7 +422,7 @@ A. 아니요. Aria와 AI 제공자는 내 데이터를 AI 모델 학습에 쓰�
 
 
 **Q. AI를 끄고 쓸 수 있나요?**  
-A. Aria는 생성형 AI 기반 비서라 AI 기능만 따로 끄는 설정은 없어요. 대신 설정 › 정보 › ‘AI 동의 철회’에서 언제든 동의를 철회할 수 있고, 할 일·스크랩·대화 같은 기록은 지워지지 않아요.
+A. 앱 1.3.2부터는 AI 이용에 동의하지 않아도 할 일과 일정은 그대로 쓸 수 있어요. 설정 › 정보 › ‘AI 동의 철회’에서 언제든 동의를 철회할 수 있고, 할 일·스크랩·대화 같은 기록은 지워지지 않아요.
 
 
 **Q. AI가 기억한 내용을 보거나 지우려면?**  
@@ -1452,7 +1452,7 @@ A. Yes, you can start free. Basics like tasks and calendar are free, and AI is f
 
 
 **Q. What does Aria Pro add?**  
-A. Much more AI use each week, multiple alarms per task, and search across your entire past conversations (free covers the last 7 days). A weekly usage limit applies, and you can see what’s left in Settings.
+A. Much more AI use each week, multiple alarms per task, reminders until it’s done, auto-fill for free time, a weekly report and stats, Time Capsule, 6 personal themes, an overnight recap and D-day prep plans. A weekly usage limit applies, and you can see what’s left in Settings.
 
 
 **Q. How do I cancel my subscription?**  
@@ -1468,7 +1468,7 @@ A. Not right now. Aria is available only as an iPhone, iPad, Mac and Apple Watch
 
 
 **Q. Can I use Aria without signing in?**  
-A. Yes, you can start without signing in. Your records stay on that device, and signing in with Apple links them across your other devices.
+A. Yes, you can start without signing in. You can see your records only on that device, and signing in with Apple links them across your other devices.
 
 
 **Q. How do I see the same records on several devices?**  
@@ -1488,7 +1488,7 @@ A. No. Aria and its AI providers do not use your data to train AI models. Only w
 
 
 **Q. Can I use Aria with AI turned off?**  
-A. Aria is a generative-AI assistant, so there is no setting that turns off only the AI features. You can withdraw your consent at any time in Settings › Info › Withdraw AI Consent, and your tasks, scraps and chats are not deleted.
+A. From app version 1.3.2, tasks and events keep working even if you don’t agree to AI use. You can withdraw your consent at any time in Settings › Info › Withdraw AI Consent, and your tasks, scraps and chats are not deleted.
 
 
 **Q. How do I see or delete what the AI remembers?**  
