@@ -118,6 +118,16 @@
 - [영업시간 확인처럼 찾아보는 일을 앱에 맡길 수 있나요?](https://letsaria.com/ko/guide/leave-it-to-aria/): 웹에서 찾으면 끝나는 확인은 앱에 맡길 수 있어요. 맡기기 좋은 일과 직접 할 일을 나눈 표, 맡길 말 적는 법, 로그인 화면이 나왔을 때 할 일을 정리했어요.
 - [링크, 메모, 사진, PDF를 저장만 하고 못 찾을 때는 어떻게 해요?](https://letsaria.com/ko/guide/save-links-notes-photos/): 저장할 때 이유 한 줄을 적는 법과 예시, iPhone의 메모·사진·파일·Safari에서 종류별로 다시 찾는 법을 정리했어요. Aria의 스크랩과 시냅스로 모으는 법과 안 되는 것도 적었어요.
 - [미래의 나에게 편지를 남기려면 어떻게 해요?](https://letsaria.com/ko/guide/letter-to-future-self/): 무엇을 쓸지 막막할 때 답할 질문 10개와 짧은 예문, 종이와 iPhone 캘린더로 정한 날에 여는 법을 담았어요. 예약 메일, FutureMe, Aria 타임캡슐이 어떻게 다른지도 비교했어요.
+- [할 일 앱마다 무엇이 달라요? 12개를 한 표에 담았어요](https://letsaria.com/ko/guide/todo-apps-at-a-glance/): 미리 알림, 구글 태스크, Todoist, TickTick, Things, 투두메이트, Aria 등 할 일 앱 12개를 한 표에 담았어요. 되는 기기, 잘 맞는 사람, 잘하는 것, 못 찾은 것을 2026년 12월 28일 공식 페이지에서 확인했어요.
+- [어떤 할 일은 알람으로, 어떤 일은 알림으로 해야 해요?](https://letsaria.com/ko/guide/alarm-or-notification/): 놓치면 되돌릴 수 없는 일은 알람, 잊으면 손해인 일은 두 번 알림, 나머지는 조용한 알림이에요. 할 일 12가지를 나눈 표와 미리 알림, Todoist, TickTick, Due, GoodTask, Aria의 알람 조건을 정리했어요.
+- [「3개월마다」와 「끝낸 날부터 3개월」, 반복을 무엇으로 정해요?](https://letsaria.com/ko/guide/repeat-after-completion/): 집안일 열다섯 가지를 정한 날짜로 반복할 일과 끝낸 날부터 셀 일로 나눴어요. 5일 늦게 했을 때 다음 날짜가 어떻게 달라지는지, Todoist와 Things, 미리 알림, 구글 태스크에서는 무엇을 고르는지 표로 보여 드려요.
+- [시작 시간, 마감, 알림 시각은 어떻게 다르게 적어요?](https://letsaria.com/ko/guide/due-date-vs-start-date/): 마감은 늦으면 곤란한 마지막 때, 시작 시간은 내가 할 때, 알림은 떠올릴 때예요. 여권, 세금, 선물, 과제에 세 시각을 붙인 표와 앱마다 다른 칸 이름, 날짜 칸이 하나뿐일 때 적는 법을 정리했어요.
+- [할 일 앱 구독을 끊으면 내 목록은 어떻게 돼요?](https://letsaria.com/ko/guide/cancel-todo-app-subscription/): Todoist, TickTick, Any.do, Structured, Things, Aria의 공식 안내에서 구독을 끊은 뒤 남는 것과 막히는 것을 확인했어요. 결제 전에 볼 다섯 가지와 해지 전 10분 순서도 있어요.
+- [일정을 짜 준다는 AI 앱, 아이폰에서 한국어로도 되나요?](https://letsaria.com/ko/guide/ai-planner-apps-iphone/): 일정을 짜 준다는 AI 앱 아홉 개가 아이폰에서 되는지, 한국어를 지원하는지, 어느 캘린더를 읽는지 공식 페이지에서 확인했어요. 직접 넣어 볼 한국어 문장 다섯 개도 있어요.
+- [아이폰에서 할 일에 걸리는 시간까지 잡으려면 무엇을 써요?](https://letsaria.com/ko/guide/block-time-for-tasks-iphone/): 약 사기 15분, 빨래 40분처럼 할 일에 걸리는 시간까지 아이폰에 적는 법이에요. 기본 캘린더와 미리 알림, 구글, Outlook, Aria에서 되는 것과 안 되는 것을 한 표로 비교했어요.
+- [구글 태스크와 Aria 중 나에게 맞는 것은?](https://letsaria.com/ko/guide/google-tasks-vs-aria/): 안드로이드나 PC를 함께 쓰고 Gmail을 늘 연다면 구글 태스크가 맞아요. 아이폰 중심이라면 캘린더, 반복, 알림, 루틴을 항목별로 비교하고 직장인의 한 주 예시로 골라 보세요.
+- [Structured와 Aria는 하루를 짜는 방식이 어떻게 달라요?](https://letsaria.com/ko/guide/structured-vs-aria/): Structured는 하루를 한 줄 시간표로 그리고, Aria는 말이나 글을 할 일과 일정으로 나눠 담아요. 같은 화요일을 두 번 짜 보고, 회의가 늦어질 때의 차이와 무료 범위, 맞는 사람을 정리했어요.
+- [Things와 Aria, 애플 기기만 쓴다면 무엇이 달라요?](https://letsaria.com/ko/guide/things-vs-aria/): Things는 프로젝트를 또렷하게 정리하고 끝낸 날부터 세는 반복이 돼요. Aria는 할 일을 일정, 루틴과 함께 봐요. 세미나 준비 예시, 반복 날짜 계산, Mac에서의 차이와 맞는 사람을 정리했어요.
 - [가이드 전체](https://letsaria.com/ko/guide/): 모든 가이드 글 목록
 
 ## Guide (English)
@@ -177,6 +187,16 @@
 - [Can an App Look Things Up for a Task on My To-Do List?](https://letsaria.com/en/guide/leave-it-to-aria/): Yes, if the answer is on a public web page. See which errands to hand off and which to do yourself, how to word the request, and what happens when a site asks you to sign in.
 - [How do I keep links, notes, photos and PDFs where I can find them again?](https://letsaria.com/en/guide/save-links-notes-photos/): Write one line about why you saved it. Examples for links, notes, photos and PDFs, where to search on iPhone, and what Aria’s Scrap and Synapse can and can’t do.
 - [How do I write a letter to my future self on my iPhone?](https://letsaria.com/en/guide/letter-to-future-self/): Ten prompts, a short sample letter, and a free way to do it with Notes and Calendar. Plus how paper, scheduled email, FutureMe and Aria’s Time Capsule compare.
+- [How Do the Main To-Do Apps Differ? 11 iPhone Apps in One Table](https://letsaria.com/en/guide/todo-apps-at-a-glance/): Reminders, Google Tasks, Todoist, TickTick, Things, Any.do, Aria and more in one table: where each app runs, who it suits, what it does well and what we could not find. Checked on official pages, December 28, 2026.
+- [Which Tasks Need an Alarm, and Which Just Need a Notification?](https://letsaria.com/en/guide/alarm-or-notification/): Use an alarm when missing the time cannot be undone, two notifications when forgetting would cost you, and one quiet alert for the rest. 12 tasks sorted, plus what Reminders, Todoist, TickTick, Due, GoodTask and Aria can do.
+- [Should a chore repeat on a fixed date or after I finish it?](https://letsaria.com/en/guide/repeat-after-completion/): Fifteen chores sorted into fixed-date and after-completion repeats, what changes when you are five days late, and which to-do apps let you choose.
+- [Due date, start time or reminder: which one do I set?](https://letsaria.com/en/guide/due-date-vs-start-date/): A due date is the last moment that works, a start time is when you do it, a reminder is the nudge. See four worked examples and what each app calls these fields.
+- [What happens to my tasks if I stop paying for a to-do app?](https://letsaria.com/en/guide/cancel-todo-app-subscription/): Several apps say your tasks stay, but some lists can turn view-only and paid reminders can stop. What seven apps say in writing, and what to do before you cancel.
+- [Which AI planners work on just an iPhone, for a life without back-to-back meetings?](https://letsaria.com/en/guide/ai-planner-apps-iphone/): Nine AI planners checked against their official pages: which run on an iPhone alone, what they plan for you, and how a Saturday of errands would work.
+- [How do I block time for a task on iPhone?](https://letsaria.com/en/guide/block-time-for-tasks-iphone/): Give an errand a start and an end on your iPhone. See what Calendar, Reminders, Google, Outlook and Aria can do, what they cannot, and why a 40-minute wash needs only 15.
+- [Google Tasks or Aria: which one fits me?](https://letsaria.com/en/guide/google-tasks-vs-aria/): Google Tasks fits people who use Android, a PC or Gmail all day. Aria fits iPhone-first planning with alarms and routines. See both compared, with five real to-dos.
+- [Structured or Aria: how do they plan a day differently?](https://letsaria.com/en/guide/structured-vs-aria/): Structured draws your day as a timeline. Aria sorts what you say into tasks and events. See the same Thursday planned both ways, what breaks when you run late, and what is free.
+- [Things or Aria: what is different if I only use Apple devices?](https://letsaria.com/en/guide/things-vs-aria/): Things is stronger for long projects, Mac work and repeats that count from the day you finish. Aria puts tasks, events and routines together. See examples of both.
 - [All English guides](https://letsaria.com/en/guide/): every English guide
 
 ## 정책·지원
