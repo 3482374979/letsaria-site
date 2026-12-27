@@ -20,7 +20,7 @@
 - **지원 기기**: iPhone · iPad · Mac · Apple Watch(iOS · iPadOS 26.0 이상, macOS, watchOS) · 안드로이드 · 윈도우 앱 없음
 - **가격**: App Store 무료 · 선택형 Aria Pro(월간 · 연간 자동 갱신 구독, 가격은 앱과 App Store에 현지 통화로 표시)
 - **무료 한도**: 할 일 · 캘린더 같은 기본 기능 무료 · AI는 매주 정해진 사용량까지 무료(월요일 오전 9시에 다시 채워짐)
-- **Aria Pro 한도**: AI를 매주 훨씬 많이 사용(주간 사용 한도 있음 · 남은 양은 설정에서 확인) · 할 일마다 알람 여러 개 · 끝날 때까지 다시 알림 · 빈 시간 자동 채우기 · 주간 리포트와 통계 · 타임캡슐 · 나만의 테마 6가지 · 밤사이 정리 · 디데이 준비 계획
+- **Aria Pro 한도**: AI를 매주 훨씬 많이 사용(주간 사용 한도 있음 · 남은 양은 설정에서 확인) · 할 일마다 알람 여러 개 · 끝날 때까지 다시 알림 · 빈 시간 자동 채우기 · 주간 리포트와 통계 · 타임캡슐 · 색 테마 다섯 가지 더 · 밤사이 정리 · 디데이 준비 계획
 - **AI 모델**: 대화 · 브리핑 · 자동 정리 · 시냅스 = Anthropic(Claude) · 찾기용 임베딩 = 앱 1.3.2부터 회사 서버(AWS), 그 전 앱은 OpenAI · 동의한 뒤에만 사용
 - **AI 학습**: Aria와 AI 제공자는 내 데이터를 AI 모델 학습에 쓰지 않아요 · Aria 계정의 식별자 · 이메일은 보내지 않아요(직접 적은 글에 든 이메일이나 전화번호는 함께 갈 수 있어요)
 - **건강 데이터**: Apple 건강 앱 읽기 전용 · 계산은 기기 안에서만 · 회사 서버 · AI · 광고로 보내지 않음
@@ -141,7 +141,7 @@ Apple로 로그인하면 여러 기기가 같은 기록으로 이어져요.
 - 할 일마다 알람 여러 개 · 끝날 때까지 다시 알림
 - 빈 시간에 할 일 자동 채우기
 - 주간 리포트와 통계 · 타임캡슐 회상
-- 나만의 테마 6가지
+- 색 테마 다섯 가지 더
 
 
 가격은 구매 전에 앱과 App Store에 현지 통화로 표시돼요. Aria Pro에도 주간 사용 한도가 있고, 남은 양은 설정에서 볼 수 있어요. 구독은 Apple 계정 설정의 구독 메뉴에서 관리하고 해지할 수 있어요.
@@ -170,7 +170,7 @@ Apple로 로그인하면 여러 기기가 같은 기록으로 이어져요.
 
 ### 무료와 Aria Pro는 무엇이 다른가요?
 
-Aria Pro는 월간·연간 자동 갱신 구독이에요. AI를 매주 훨씬 많이 쓸 수 있고, 할 일마다 알람 여러 개, 끝날 때까지 다시 알림, 빈 시간 자동 채우기, 주간 리포트와 통계, 타임캡슐, 나만의 테마 6가지, 밤사이 정리, 디데이 준비 계획이 더해져요. 주간 사용 한도가 있고, 남은 양은 설정에서 볼 수 있어요. 가격은 구매 전에 앱과 App Store에 현지 통화로 표시돼요.
+Aria Pro는 월간·연간 자동 갱신 구독이에요. AI를 매주 훨씬 많이 쓸 수 있고, 할 일마다 알람 여러 개, 끝날 때까지 다시 알림, 빈 시간 자동 채우기, 주간 리포트와 통계, 타임캡슐, 색 테마 다섯 가지 더, 밤사이 정리, 디데이 준비 계획이 더해져요. 주간 사용 한도가 있고, 남은 양은 설정에서 볼 수 있어요. 가격은 구매 전에 앱과 App Store에 현지 통화로 표시돼요.
 
 
 ### 로그인해야 쓸 수 있나요?
@@ -204,10 +204,10 @@ Aria Pro는 월간·연간 자동 갱신 구독이에요. AI를 매주 훨씬 �
 ### 말로 할 일·일정 추가하는 법
 
 - URL: https://letsaria.com/ko/guide/add-tasks-by-voice/
-- 마지막 확인 2026-12-23 · Aria 1.1.6 기준 · 립슨 작성
+- 마지막 확인 2026-12-28 · Aria 1.3.2(iPhone, iPad) 기준 · 립슨 작성
 
 
-핵심 답 Aria 대화창에 한 문장으로 말하거나 쓰면 AI가 할 일과 일정으로 나눠 담아요. 예를 들어 “금요일까지 보고서, 내일 오후 3시 팀 회의”는 할 일 하나와 일정 하나가 돼요. 담긴 결과는 카드에서 바로 확인하고 되돌릴 수 있어요.
+핵심 답 Aria 대화창의 마이크를 누르고 할 일을 말하면 말하는 동안 한 줄씩 생기고, 골라서 담으면 돼요. 할 일과 일정을 함께 넣을 때는 “금요일까지 보고서, 내일 오후 3시 팀 회의”처럼 글로 보내면 AI가 할 일 하나와 일정 하나로 나눠 담아요.
 
 
 ### ADHD 할 일 관리 — 잊지 않고 시작하게 돕는 앱 설정법
@@ -386,7 +386,7 @@ A. 네, 무료로 시작할 수 있어요. 할 일과 캘린더 같은 기본 �
 
 
 **Q. Aria Pro에서는 무엇이 달라지나요?**  
-A. AI를 매주 훨씬 많이 쓸 수 있어요. 주간 사용 한도가 있고, 남은 양은 설정에서 볼 수 있어요. 할 일마다 알람 여러 개, 끝날 때까지 다시 알림, 빈 시간 자동 채우기, 주간 리포트와 통계, 타임캡슐, 나만의 테마 6가지, 밤사이 정리, 디데이 준비 계획도 쓸 수 있어요.
+A. AI를 매주 훨씬 많이 쓸 수 있어요. 주간 사용 한도가 있고, 남은 양은 설정에서 볼 수 있어요. 할 일마다 알람 여러 개, 끝날 때까지 다시 알림, 빈 시간 자동 채우기, 주간 리포트와 통계, 타임캡슐, 색 테마 다섯 가지 더, 밤사이 정리, 디데이 준비 계획도 쓸 수 있어요.
 
 
 **Q. 구독은 어떻게 해지하나요?**  
@@ -446,7 +446,7 @@ A. 네. 설정 › 일반 › 가져오기에서 ‘Apple 미리 알림 가져�
 
 
 **Q. 무음 모드에서도 알림이 울리나요?**  
-A. ‘꼭 알람’으로 맞춘 할 일은 무음·집중 모드에서도 알람처럼 울려요. 무료로는 할 일 하나에 꼭 알람 1개를 쓸 수 있어요. 자세한 내용은 아이폰 할 일 알림에 있어요.
+A. ‘꼭 울리는 알람’으로 맞춘 할 일은 무음·집중 모드에서도 알람처럼 울려요. 무료로는 모든 할 일을 통틀어 한 번에 하나만 켜 둘 수 있어요. 자세한 내용은 아이폰 할 일 알림에 있어요.
 
 
 **Q. 사진이나 PDF에서 일정을 만들 수 있나요?**  
@@ -632,7 +632,7 @@ A. 네. 날짜가 있는 미리 알림은 캘린더 앱에서도 보고 만들�
 - 마지막 확인 2026-10-22 · Aria 1.1.6 기준 · 립슨 작성
 
 
-핵심 답 Aria는 마감에 맞춰 단계별로 알려 주고, 꼭 해야 하는 할 일은 ‘꼭 알람’으로 무음·집중 모드에서도 알람처럼 울려요. 장소에 도착하거나 떠날 때 알려 주는 위치 알림도 쓸 수 있어요.
+핵심 답 Aria는 마감에 맞춰 단계별로 알려 주고, 꼭 해야 하는 할 일은 ‘꼭 울리는 알람’으로 무음·집중 모드에서도 알람처럼 울려요. 장소에 도착하거나 떠날 때 알려 주는 위치 알림도 쓸 수 있어요.
 
 
 ### 아이폰 홈 화면·잠금 화면에 할 일 위젯 추가하는 법
@@ -1055,6 +1055,252 @@ A. 계획을 꽉 채우지 않는 게 요령이에요. 쓸 수 있는 시간의 
 A. 위 예시처럼 요일 × 고정 일정·꼭 할 일·루틴 세 칸이면 충분해서 노트에 직접 그려도 돼요. 캘린더 앱의 주 보기를 그대로 계획표로 쓰면 회사·학교 일정이 저절로 들어와 옮겨 적을 필요가 없어요.
 
 
+### Aria는 어떤 앱이고, 나에게 맞을까요?
+
+- URL: https://letsaria.com/ko/guide/what-is-aria/
+- 마지막 확인 2026-12-28 · Aria 1.3.2(iPhone, iPad) 기준 · 립슨 작성
+
+
+핵심 답 Aria는 할 일과 일정을 한곳에서 보고, 한 문장으로 적으면 할 일과 일정으로 나눠 담아 주는 플래너 앱이에요. iPhone, iPad, Mac, Apple Watch에서 내 하루를 혼자 정리하는 사람에게 맞고, 안드로이드나 윈도우를 쓰거나 목록을 여럿이 함께 고쳐야 한다면 다른 앱이 더 맞아요.
+
+
+**Q. Aria는 챗GPT 같은 앱이에요?**  
+A. 채팅이 있지만 중심은 내 할 일과 일정이에요. 채팅에 적은 말을 할 일과 일정으로 담고, 최신 정보를 물으면 웹을 찾아 출처와 함께 답해요. 긴 글을 쓰거나 폭넓은 주제로 오래 이야기하는 데는 범용 챗봇이 더 맞아요.
+
+
+**Q. 쓰던 할 일을 옮길 수 있어요?**  
+A. Apple 미리 알림은 목록을 골라 가져올 수 있고, 원래 목록은 그대로 남아요. Todoist, TickTick, 노션에서 바로 가져오는 기능은 없어서, 남은 할 일을 채팅에 붙여 넣어 할 일로 나눠야 해요.
+
+
+**Q. 식당 예약이나 주문도 대신 해 줘요?**  
+A. 아니요. ‘Aria에 맡기기’는 찾아보고 알려 주는 일만 해요. 신청, 예약, 주문, 결제는 하지 않아요.
+
+
+### Aria는 무료로 어디까지 쓰고, 언제 Pro가 필요해요?
+
+- URL: https://letsaria.com/ko/guide/aria-free-vs-pro/
+- 마지막 확인 2026-12-28 · Aria 1.3.2(iPhone, iPad) 기준 · 립슨 작성
+
+
+핵심 답 할 일, 캘린더, 루틴, 디데이, 스크랩은 무료로 쓰고, AI도 매주 정해진 만큼 무료예요. 무음에서도 울리는 알람을 둘 이상 함께 켜 두거나, 매주 AI 한도를 다 쓰거나, 주간 리포트를 끝까지 보고 싶을 때 Aria Pro가 필요해요.
+
+
+**Q. 무료 AI는 언제 다시 채워져요?**  
+A. 매주 월요일 오전 9시(한국 시각)에 다시 채워져요.
+
+
+**Q. Pro를 끊으면 할 일을 못 보게 돼요?**  
+A. 아니요. 할 일과 캘린더는 무료 기능이라 계속 써요. 이미 켜 둔 알람은 그대로 울리고, 무료 한도를 넘겨 새로 더하는 것만 막혀요. Pro 테마를 쓰고 있었다면 블루로 돌아가요.
+
+
+**Q. 앱에서 계정을 지우면 구독도 끝나요?**  
+A. 아니요. 계정 삭제와 구독 해지는 따로예요. 구독은 iPhone 설정의 구독 메뉴에서 직접 취소해야 해요.
+
+
+### AI에 동의하지 않아도 Aria를 쓸 수 있나요?
+
+- URL: https://letsaria.com/ko/guide/use-aria-without-ai/
+- 마지막 확인 2026-12-28 · Aria 1.3.2(iPhone, iPad) 기준 · 립슨 작성
+
+
+핵심 답 네. iPhone과 iPad의 Aria 1.3.2부터는 AI에 동의하지 않아도 할 일과 일정을 쓸 수 있어요. 처음 켤 때 ‘대화 예시 보기’ 다음 화면에서 ‘동의하고 계속하기’ 대신 오른쪽 위의 ‘나중에’를 누르면 돼요. 채팅, AI가 쓰는 브리핑, 사진에서 날짜 찾기 같은 AI 기능은 쓸 수 없어요.
+
+
+**Q. 나중에 AI를 켤 수 있어요?**  
+A. 네. Aria의 설정 › 정보에서 ‘AI 대화 켜기’를 누르고, 안내를 읽은 뒤 ‘동의하고 켜기’를 누르면 돼요.
+
+
+**Q. 동의하지 않고 채팅에 글을 보내면 어떻게 돼요?**  
+A. 보내지지 않고 동의 화면이 먼저 나와요. 적던 글은 입력칸에 그대로 남아요.
+
+
+**Q. AI를 안 쓰면 전부 무료예요?**  
+A. 할 일과 캘린더 같은 기본 기능은 무료예요. 다만 꼭 울리는 알람을 여러 개 켜거나 타임캡슐에 새 편지를 남기는 일은 AI가 아닌데도 Aria Pro가 필요해요. 무료와 Pro를 나눈 표에서 더 볼 수 있어요.
+
+
+**Q. Mac에서도 AI 없이 쓸 수 있어요?**  
+A. 아직은 아니에요. 2026년 12월 28일에 확인한 Mac App Store의 Aria는 1.1.11이고, AI 없이 쓰기는 1.3.2부터예요. 같은 계정으로 Mac도 쓰고 있다면, iPhone에서 동의를 거둔 뒤 Mac의 Aria가 동의 화면으로 돌아갈 수 있어요.
+
+
+### 머릿속에 엉킨 일을 쏟아 적고 할 일로 나누려면?
+
+- URL: https://letsaria.com/ko/guide/brain-dump-to-do-list/
+- 마지막 확인 2026-12-28 · Aria 1.3.2(iPhone, iPad) 기준 · 립슨 작성
+
+
+핵심 답 먼저 2분 동안 떠오르는 대로 모두 적고, 그다음 3분 동안 한 줄씩 할 일, 일정, 언젠가, 버릴 것으로 나누세요. 적으면서 고르지 않는 것이 요령이에요. 종이만 있어도 되고, 앱은 나눈 것에 날짜와 알림을 붙일 때 쓰면 돼요.
+
+
+**Q. 얼마나 자주 하면 좋아요?**  
+A. 정해진 횟수는 없어요. 다른 일이 자꾸 떠올라 하던 일에 집중이 안 될 때나, 한 주를 시작하기 전에 해 보세요.
+
+
+**Q. 걱정이나 감정도 적어요?**  
+A. 네. 적을 때는 가리지 마세요. 나눌 때 할 수 있는 행동이 있으면 할 일로 바꾸고, 없으면 지우거나 일기로 옮기면 돼요.
+
+
+**Q. 줄이 서른 개가 넘으면 어떻게 해요?**  
+A. 오늘 할 세 가지만 먼저 고르고 멈춰도 돼요.
+
+
+**Q. AI에 동의하지 않아도 여러 개를 나눠 넣을 수 있어요?**  
+A. 네. 할 일 칸에 쉼표로 이어 적거나 마이크로 말해서 넣는 방법은 AI에 보내지 않아요. AI 없이 되는 다른 기능은 AI 없이 Aria 쓰기에 모았어요.
+
+
+### 아침마다 오늘 일정과 먼저 할 일을 짧게 듣고 시작하려면?
+
+- URL: https://letsaria.com/ko/guide/morning-briefing/
+- 마지막 확인 2026-12-28 · Aria 1.3.2(iPhone, iPad) 기준 · 립슨 작성
+
+
+핵심 답 아이폰에서 「Siri야, 오늘 날씨가 어때?」, 「오늘 일정이 어떻게 돼?」 하고 차례로 물으면 앱을 더 깔지 않고도 들을 수 있어요. 먼저 할 일까지 두세 문장으로 묶어 듣고 싶다면, 캘린더와 할 일을 함께 읽는 앱의 아침 브리핑이 편해요.
+
+
+**Q. 아침 브리핑과 아침 루틴은 무엇이 달라요?**  
+A. 브리핑은 오늘 무엇이 있는지 듣는 일이고, 루틴은 물 마시기나 스트레칭처럼 날마다 되풀이하는 일이에요. 루틴을 만들고 싶다면 아침 루틴 만들기를 보세요.
+
+
+**Q. Aria의 아침 브리핑은 무료예요?**  
+A. 무료로 쓸 수 있어요. AI 기능이라 매주 정해진 무료 사용량 안에서 쓰고, 월요일 오전 9시에 다시 채워져요.
+
+
+**Q. AI에 동의하지 않으면 어떻게 돼요?**  
+A. AI가 쓰는 브리핑은 만들지 않아요. 할 일과 일정은 그대로 쓸 수 있어요.
+
+
+**Q. 저녁에 듣는 편이 나을까요?**  
+A. 첫 약속이 이르거나 준비물이 많은 날은 전날 저녁이 나아요. 아침에 알면 늦는 것은 저녁에, 날씨처럼 바뀌는 것은 아침에 확인하세요.
+
+
+### 일정 사이에 비는 시간에 무슨 일을 넣으면 좋을까요?
+
+- URL: https://letsaria.com/ko/guide/free-time-between-events/
+- 마지막 확인 2026-12-28 · Aria 1.3.2(iPhone, iPad) 기준 · 립슨 작성
+
+
+핵심 답 빈 시간에서 이동과 다음 일정 준비에 드는 시간을 먼저 빼고, 남은 시간 안에 끝나는 일 하나만 넣으세요. 45분이 비면 실제로 쓰는 시간은 35분쯤이라, 신청서 한 건이나 초안 한 쪽처럼 끝이 보이는 일이 잘 맞아요.
+
+
+**Q. 시간 블로킹과는 무엇이 달라요?**  
+A. 시간 블로킹은 하루를 시작하기 전에 일할 시간을 미리 정하는 방법이에요. 이 글은 일정이 다 찬 뒤에 남은 틈을 쓰는 방법이에요. 틈이 하루에 두 시간 넘게 생긴다면 시간 블로킹으로 미리 잡는 편이 나아요.
+
+
+**Q. 회의가 갑자기 취소되면 무엇부터 해요?**  
+A. 틈새 목록에서 시간에 맞는 일 하나를 고르세요. 목록이 없다면 오늘 마감인 일의 첫 행동 하나를 하면 돼요. 취소된 시간 전체를 새로 계획하느라 다 쓰지 않는 것이 중요해요.
+
+
+**Q. 45분에 운동해도 될까요?**  
+A. 옷을 갈아입고 씻는 시간까지 세어 보세요. 그 시간을 빼고 20분이 안 남으면 걷기나 스트레칭이 맞아요.
+
+
+**Q. 틈에 메일을 확인해도 돼요?**  
+A. 한 통에 답하는 것은 좋지만, 받은 편지함 전체를 열면 틈이 끝나도 못 멈추기 쉬워요. 「지난주 견적 메일에 답하기」처럼 볼 메일을 정하고 여세요.
+
+
+### 떠오른 할 일을 아이폰에서 가장 빨리 적으려면?
+
+- URL: https://letsaria.com/ko/guide/quick-capture-iphone/
+- 마지막 확인 2026-12-28 · Aria 1.3.2(iPhone, iPad) 기준 · 립슨 작성
+
+
+핵심 답 동작 버튼이 있는 아이폰이라면 거기에 할 일 추가를 넣어 두세요. 어느 화면에 있든 한 번 길게 누르면 바로 적을 수 있어요. 동작 버튼이 없으면 제어 센터에 넣어 두고, 쓸어내린 뒤 한 번 누르면 돼요. 기본 앱인 미리 알림만으로도 둘 다 할 수 있어요.
+
+
+**Q. 동작 버튼이 없는 아이폰은 어떻게 해요?**  
+A. 제어 센터에 넣어 두세요. 쓸어내리고 한 번 누르면 되고, 쓰던 앱 위에서도 열려요. 늘 같은 홈 화면에서 시작한다면 미리 알림 위젯도 좋아요.
+
+
+**Q. Aria를 열지 않고 할 일만 넣을 수 있어요?**  
+A. 네. Siri나 단축어의 ‘할 일 추가’는 앱을 열지 않고 할 일 하나를 넣어요. 다른 사람이 넣지 못하도록 잠금을 먼저 풀어야 해요.
+
+
+**Q. AI에 동의하지 않아도 빨리 적을 수 있어요?**  
+A. 네. ‘할 일 넣기’와 Siri의 ‘할 일 추가’는 AI 없이 돼요. 채팅에서 할 일로 나누거나 공유한 사진을 읽는 일은 AI 기능이라 동의가 필요하고, 매주 정해진 만큼 무료로 써요.
+
+
+**Q. 사진이나 캡처도 할 일로 만들 수 있어요?**  
+A. 안내문 사진이나 화면 캡처, PDF를 Aria에 공유하면 날짜를 찾아 할 일과 일정으로 제안해요. 넣기 전에 날짜가 맞는지 한 번 보세요.
+
+
+### 영업시간 확인처럼 찾아보는 일을 앱에 맡길 수 있나요?
+
+- URL: https://letsaria.com/ko/guide/leave-it-to-aria/
+- 마지막 확인 2026-12-28 · Aria 1.3.2(iPhone, iPad) 기준 · 립슨 작성
+
+
+핵심 답 네, 웹에 답이 있는 확인이라면 맡길 수 있어요. Aria에서는 할 일을 열고 ‘Aria에 맡기기’를 누르면 원격 브라우저로 찾아보고 결과를 알려 줘요. 신청, 예약, 주문, 결제는 하지 않아요. 결과는 공식 홈페이지에서 한 번 더 확인하고 쓰세요.
+
+
+**Q. 찾은 김에 예약까지 해 주나요?**  
+A. 아니요. 찾아보고 알려 주는 데까지만 해요. 신청, 예약, 주문, 결제는 직접 해야 해요.
+
+
+**Q. 채팅에서 물어보는 것과 무엇이 달라요?**  
+A. 채팅에서 최신 정보를 물으면 웹을 찾아 출처와 함께 답해요. ‘Aria에 맡기기’는 목록에 적어 둔 할 일에서 시작하고, 결과도 그 할 일에 남아요. 가볍게 궁금한 것은 채팅이, 나중에 쓸 확인은 맡기기가 맞아요.
+
+
+**Q. 얼마나 걸리고, 몇 번이나 맡길 수 있어요?**  
+A. 걸리는 시간은 볼 곳에 따라 달라요. 맡길 때마다 매주 쓸 수 있는 AI 사용량에서 줄어들고, 하루에 맡길 수 있는 횟수에도 상한이 있어요. 상한은 바뀔 수 있으니 고객지원의 안내를 봐 주세요.
+
+
+**Q. 안드로이드나 윈도우에서도 돼요?**  
+A. 아니요. Aria는 안드로이드와 윈도우 앱이 없어요. 이 글의 내용은 iPhone과 iPad의 1.3.2 기준이에요.
+
+
+### 링크, 메모, 사진, PDF를 저장만 하고 못 찾을 때는 어떻게 해요?
+
+- URL: https://letsaria.com/ko/guide/save-links-notes-photos/
+- 마지막 확인 2026-12-28 · Aria 1.3.2(iPhone, iPad) 기준 · 립슨 작성
+
+
+핵심 답 저장할 때 이유 한 줄을 함께 적어 두면 훨씬 찾기 쉬워요. 왜 남기는지, 언제 다시 볼지, 나중에 떠올릴 낱말 두세 개면 돼요. 그리고 저장하는 곳을 한두 군데로 줄이면 어디부터 찾을지 고민하지 않아도 돼요.
+
+
+**Q. 벌써 수백 개가 쌓였어요. 전부 다시 정리해야 해요?**  
+A. 아니요. 오늘 저장하는 것부터 한 줄을 적으세요. 옛것은 찾을 일이 생겨서 찾아냈을 때, 그때 한 줄을 더하면 돼요.
+
+
+**Q. 폴더로 나누는 것이 낫나요, 한 줄을 적는 것이 낫나요?**  
+A. 한 줄이 먼저예요. 폴더는 하나만 고를 수 있지만 낱말은 여럿 적을 수 있어요. 폴더는 “집”, “회사”처럼 서너 개만 두세요.
+
+
+**Q. 링크만 저장해도 페이지가 사라지면 못 보나요?**  
+A. 네, 링크는 주소일 뿐이라 페이지가 없어지면 못 볼 수 있어요. 꼭 필요한 내용은 몇 줄 옮겨 적거나 PDF로 저장해 두세요.
+
+
+**Q. Aria에 사진이나 PDF를 넣으면 일정도 찾아 주나요?**  
+A. 사진, 캡처, PDF에 적힌 날짜는 찾아서 일정으로 만들 수 있어요. 넣는 법은 사진으로 일정 등록하기에 있어요. 웹 링크 속 날짜까지 읽어 주지는 않아요.
+
+
+**Q. Aria에서 스크랩을 실수로 지웠어요.**  
+A. 지운 스크랩은 스크랩 탭의 ‘최근 삭제됨’에 30일 동안 있어요. 그 안에 되살리면 돼요.
+
+
+### 미래의 나에게 편지를 남기려면 어떻게 해요?
+
+- URL: https://letsaria.com/ko/guide/letter-to-future-self/
+- 마지막 확인 2026-12-28 · Aria 1.3.2(iPhone, iPad) 기준 · 립슨 작성
+
+
+핵심 답 편지를 쓰고, 열 날을 정하고, 그날 편지를 떠올리게 할 알림을 하나 걸면 돼요. 종이 봉투와 캘린더 알림만으로도 충분해요. 그날 메일로 받고 싶으면 예약 메일이나 FutureMe를, 휴대폰 안에 가려 두고 싶으면 Aria의 타임캡슐을 쓸 수 있어요.
+
+
+**Q. 편지는 얼마나 길어야 해요?**  
+A. 길이는 상관없어요. 세 문장이어도 돼요. 언제 어디서 썼는지, 요즘 어떤지, 묻고 싶은 것 하나가 있으면 나중에 읽을 때 그때가 떠올라요.
+
+
+**Q. 그날 알림을 놓치면 편지가 사라져요?**  
+A. 종이와 메모는 둔 자리에 그대로 있어요. Aria에서는 알림을 놓쳐도 도착한 편지가 스크랩 탭의 타임캡슐에 남아 있어요.
+
+
+**Q. Aria Pro를 그만두면 봉인한 편지를 못 열어요?**  
+A. 열 수 있어요. 이미 봉인한 편지를 받아 여는 데에는 Pro가 필요하지 않아요. 새로 봉인할 때만 Pro가 필요해요.
+
+
+**Q. 해마다 한 통씩 쓰려면 어떻게 해요?**  
+A. 편지를 읽은 날 바로 다음 편지를 쓰고, 내년 같은 날짜로 캘린더 일정을 하나 더 만들어요. 제목은 “작년 편지 읽고 새 편지 쓰기”면 돼요.
+
+
 ## 정책 · 지원
 
 - https://letsaria.com/ko/support.html
@@ -1074,7 +1320,7 @@ A. 위 예시처럼 요일 × 고정 일정·꼭 할 일·루틴 세 칸이면 �
 - **Platforms**: iPhone · iPad · Mac · Apple Watch (iOS and iPadOS 26.0 or later, macOS, watchOS) · no Android or Windows app
 - **Price**: Free on the App Store · optional Aria Pro (monthly or yearly auto-renewing subscription, priced in local currency in the app and on the App Store)
 - **Free plan**: Basics like tasks and calendar are free · AI is free up to a weekly usage limit (refilled every Monday at 9 AM Korea time)
-- **Aria Pro**: Much more AI use each week (a weekly usage limit applies; see what’s left in Settings) · multiple alarms per task · Remind until it’s done · auto-fill free time · weekly report and stats · Time Capsule · 6 personal themes · Overnight recap · D-day prep plans
+- **Aria Pro**: Much more AI use each week (a weekly usage limit applies; see what’s left in Settings) · multiple alarms per task · Remind until it’s done · auto-fill free time · weekly report and stats · Time Capsule · five more color themes · Overnight recap · D-day prep plans
 - **AI models**: Chat, briefings, automatic organizing and Synapse = Anthropic (Claude) · embeddings for search = a server we run (on AWS) from app version 1.3.2, OpenAI in earlier versions · used only after you agree
 - **AI training**: Aria and its AI providers do not use your data to train AI models · your Aria account identifier and email are not sent (an email address or phone number in text you write can be)
 - **Health data**: Apple Health read-only · computed on your device only · never sent to our servers, AI or advertising
@@ -1195,7 +1441,7 @@ The basics, like managing tasks and events, are free. Choose Aria Pro only when 
 - Multiple alarms per task, and reminders until it’s done
 - Fill free time with tasks automatically
 - Weekly report and stats, and Time Capsule look-backs
-- 6 personal themes
+- five more color themes
 
 
 Prices are shown in your local currency in the app and on the App Store before you buy. Aria Pro has a weekly usage limit too, and you can see what’s left in Settings. Manage or cancel your subscription in the Subscriptions section of your Apple Account settings.
@@ -1224,7 +1470,7 @@ Yes. You can download it free from the App Store, and the basics, like managing 
 
 ### What does Aria Pro add?
 
-Aria Pro is a monthly or yearly auto-renewing subscription. It gives you much more AI use each week, and adds multiple alarms per task, reminders until it’s done, auto-fill for free time, a weekly report and stats, Time Capsule, 6 personal themes, an overnight recap and D-day prep plans. A weekly usage limit applies, and you can see what’s left in Settings. Prices are shown in your local currency in the app and on the App Store before you buy.
+Aria Pro is a monthly or yearly auto-renewing subscription. It gives you much more AI use each week, and adds multiple alarms per task, reminders until it’s done, auto-fill for free time, a weekly report and stats, Time Capsule, five more color themes, an overnight recap and D-day prep plans. A weekly usage limit applies, and you can see what’s left in Settings. Prices are shown in your local currency in the app and on the App Store before you buy.
 
 
 ### Do I have to sign in?
@@ -1258,7 +1504,7 @@ No. Aria is for iPhone, iPad, Mac and Apple Watch, so it does not run on Android
 ### How to Add Tasks and Events by Voice on iPhone
 
 - URL: https://letsaria.com/en/guide/add-tasks-by-voice/
-- Last checked 2026-12-23 · Based on Aria 1.1.4 · Written by LIPSON, the maker of Aria.
+- Last checked 2026-12-28 · Based on Aria 1.3.2 (iPhone and iPad) · Written by LIPSON, the maker of Aria.
 
 
 Key answer Open the Aria chat and say or type one sentence. The AI splits it into tasks and events. For example, “Report due Friday, team meeting tomorrow at 3 PM” becomes one task and one event. Results appear as cards you can check and undo right away.
@@ -1452,7 +1698,7 @@ A. Yes, you can start free. Basics like tasks and calendar are free, and AI is f
 
 
 **Q. What does Aria Pro add?**  
-A. Much more AI use each week, multiple alarms per task, reminders until it’s done, auto-fill for free time, a weekly report and stats, Time Capsule, 6 personal themes, an overnight recap and D-day prep plans. A weekly usage limit applies, and you can see what’s left in Settings.
+A. Much more AI use each week, multiple alarms per task, reminders until it’s done, auto-fill for free time, a weekly report and stats, Time Capsule, five more color themes, an overnight recap and D-day prep plans. A weekly usage limit applies, and you can see what’s left in Settings.
 
 
 **Q. How do I cancel my subscription?**  
@@ -1512,7 +1758,7 @@ A. Yes. Go to Settings › General › Import and choose Import Apple Reminders.
 
 
 **Q. Will alerts ring in silent mode?**  
-A. A task set to a Must-ring alarm rings like an alarm even in silent mode or a Focus. The free plan gives you one Must-ring alarm per task. Details are in iPhone to-do alarms that actually ring.
+A. A task set to a Can’t-Miss Alarm rings like an alarm even in silent mode or a Focus. On the free plan you can keep one of these alarms on at a time across all your tasks. Details are in iPhone to-do alarms that actually ring.
 
 
 **Q. Can I create events from photos or PDFs?**  
@@ -2155,6 +2401,252 @@ A. Don’t fill the plan completely. Fill about 70% of your available time and l
 
 **Q. Where can I get a weekly planner template?**  
 A. As in the example above, three columns beside the day (fixed events, top-3 blocks, routines) are enough, so you can draw it in a notebook. If you use your calendar app’s week view as the planner, work or school events appear on their own and you don’t have to copy them.
+
+
+### What is the Aria planner app, and who is it for?
+
+- URL: https://letsaria.com/en/guide/what-is-aria/
+- Last checked 2026-12-28 · Based on Aria 1.3.2 (iPhone and iPad) · Written by LIPSON, the maker of Aria
+
+
+Key answer Aria is a planner app that keeps your to-do list and calendar together and turns a plain sentence into tasks and events. It suits people who plan their own days on an iPhone, iPad, Mac or Apple Watch. If you need Android, Windows or a list you share with someone, choose something else.
+
+
+**Q. Is Aria a chatbot like ChatGPT?**  
+A. Not quite. It has a chat, but it is built around your tasks and calendar. What you type can become tasks and events, and if you ask about something current, it searches the web and shows its sources. For long writing or open-ended conversation, a general chatbot is a better fit.
+
+
+**Q. Can I bring in tasks from another app?**  
+A. You can import Apple Reminders lists, and the originals stay where they are. There is no direct import from Todoist, TickTick or Notion. You would paste your open tasks into the chat and let Aria turn them into suggestions.
+
+
+**Q. Can Aria book a table or order something for me?**  
+A. No. Leave It to Aria looks things up and reports back. It does not book, order, submit forms or pay.
+
+
+### What can I do with Aria for free, and when is Pro worth it?
+
+- URL: https://letsaria.com/en/guide/aria-free-vs-pro/
+- Last checked 2026-12-28 · Based on Aria 1.3.2 (iPhone and iPad) · Written by LIPSON, the maker of Aria
+
+
+Key answer Tasks, the calendar, routines, countdowns and saved notes are free in Aria, and AI is free up to a weekly limit. Pro is worth it if you need two or more can’t-miss alarms on at once, run out of AI most weeks, or want the whole Weekly Report.
+
+
+**Q. When does the free AI refill?**  
+A. Every Monday at 9 am Korea time, which is midnight UTC. In winter that is Sunday at 7 pm in New York and 4 pm in Los Angeles.
+
+
+**Q. What happens to my tasks if I cancel Pro?**  
+A. You keep using them, because tasks and the calendar are free features. Alarms you already switched on still ring, and you just can’t add more beyond the free one. If you were using a Pro theme, the app goes back to Blue.
+
+
+**Q. Does deleting my Aria account cancel the subscription?**  
+A. No. They are separate. You have to cancel the subscription yourself in your iPhone’s Settings, under Subscriptions.
+
+
+### Can I use Aria as a plain to-do list without AI?
+
+- URL: https://letsaria.com/en/guide/use-aria-without-ai/
+- Last checked 2026-12-28 · Based on Aria 1.3.2 (iPhone and iPad) · Written by LIPSON, the maker of Aria
+
+
+Key answer Yes. From version 1.3.2 on iPhone and iPad, you can say no to AI and still use tasks and events. When you first open the app, tap See an example, then tap Not Now in the top right corner of the next screen instead of Agree and Continue. You give up the chat, the AI-written briefing and anything that reads a photo for you.
+
+
+**Q. Can I turn AI on later?**  
+A. Yes. In Aria, go to Settings › Info and tap Turn On AI Chat. Read the notice, then tap Agree and Turn On.
+
+
+**Q. What happens if I type in the chat anyway?**  
+A. Your message isn’t sent. The consent screen opens first, and what you typed stays in the text field.
+
+
+**Q. Is everything free if I skip AI?**  
+A. The basics, like tasks and the calendar, are free. A few things that aren’t AI still need Aria Pro, such as having several can’t-miss alarms on or writing a new Time Capsule letter. See what’s free and what’s Pro.
+
+
+**Q. Can I do this on a Mac?**  
+A. Not yet. When we checked on December 28, 2026, the Mac App Store had Aria 1.1.11, and using the app without AI starts with 1.3.2. If you use the same account on a Mac, withdrawing consent on your iPhone may send the Mac app back to its consent screen.
+
+
+### How do I turn a brain dump into a to-do list?
+
+- URL: https://letsaria.com/en/guide/brain-dump-to-do-list/
+- Last checked 2026-12-28 · Based on Aria 1.3.2 (iPhone and iPad) · Written by LIPSON, the maker of Aria
+
+
+Key answer Write down everything on your mind for two minutes, then spend three minutes marking each line as a task, an event, someday or trash. Don’t sort while you write. Paper is enough for all of it, and an app only helps afterward, when tasks need dates and reminders.
+
+
+**Q. How often should I do a brain dump?**  
+A. There’s no set number. Try it when other things keep interrupting what you’re doing, or before the week starts.
+
+
+**Q. Should I write down worries too?**  
+A. Yes, don’t filter while you write. When you sort, turn a worry into a task if there’s something you can do. If there isn’t, cross it out or move it to a journal.
+
+
+**Q. What if I end up with 30 lines?**  
+A. Pick three for today and stop there if you like.
+
+
+**Q. Can I split a list in Aria without AI?**  
+A. Yes. Commas in the add-task field don’t use AI. The rest of what works is in using Aria without AI.
+
+
+### How do I get a short summary of my day every morning on iPhone?
+
+- URL: https://letsaria.com/en/guide/morning-briefing/
+- Last checked 2026-12-28 · Based on Aria 1.3.2 (iPhone and iPad) · Written by LIPSON, the maker of Aria
+
+
+Key answer Ask Siri two questions: “What’s the weather for today?” and “What’s on my calendar for today?” Both work without installing anything, as long as Siri is on. If you want the schedule and your most important task rolled into one short summary, use an app that reads both your calendar and your to-do list.
+
+
+**Q. Is the morning briefing in Aria free?**  
+A. Yes. It’s an AI feature, so it counts toward the free weekly AI limit, which refills every Monday at 9 a.m. Korea time.
+
+
+**Q. What if I don’t want to use AI?**  
+A. Then use the Siri and widget setup above. In Aria, tasks and events still work without AI consent, but the AI-written briefing doesn’t.
+
+
+**Q. Should I check my day at night instead?**  
+A. Do both, for different things. Check anything you’d need to prepare the night before, like a packed lunch or an early start. Leave the weather for morning, since it changes.
+
+
+**Q. Is this the same as a morning routine?**  
+A. No. A summary tells you what today holds. A routine is the set of things you do every day, and we cover that in how to build a morning routine.
+
+
+### What should I do with a 45-minute gap between events?
+
+- URL: https://letsaria.com/en/guide/free-time-between-events/
+- Last checked 2026-12-28 · Based on Aria 1.3.2 (iPhone and iPad) · Written by LIPSON, the maker of Aria
+
+
+Key answer Do one thing you can finish in about 35 minutes: a form, one page of a draft, or an errand in the building. Take off 10 minutes for wrapping up and getting to what’s next, then pick a task with a clear end instead of starting something open-ended.
+
+
+**Q. How is this different from time blocking?**  
+A. Time blocking reserves hours before the day starts. This is about the scraps left over once your calendar is full. If you regularly find two or more free hours, block them in advance instead.
+
+
+**Q. My meeting just got canceled. What should I do first?**  
+A. Take one task from your gap list that fits. No list? Do the first step of whatever is due today. Just don’t spend the whole gap replanning your week.
+
+
+**Q. Is 45 minutes enough for a workout?**  
+A. Count changing and showering first. If that leaves less than 20 minutes, go for a brisk walk or stretch instead.
+
+
+**Q. Should I use gaps to catch up on email?**  
+A. One specific email, yes. The whole inbox, no, because it has no natural stopping point. Decide which message you’re answering before you open the app.
+
+
+### What Is the Fastest Way to Jot Down a Task on iPhone?
+
+- URL: https://letsaria.com/en/guide/quick-capture-iphone/
+- Last checked 2026-12-28 · Based on Aria 1.3.2 (iPhone and iPad) · Written by LIPSON, the maker of Aria
+
+
+Key answer If your iPhone has an Action button, assign a task app to it: one long press from any screen and you’re typing. Without one, put the same control in Control Center, which takes a swipe and a tap. Apple’s own Reminders app does both, so you don’t need to install anything.
+
+
+**Q. What if my iPhone has no Action button?**  
+A. Use Control Center. It’s a swipe and a tap, and it opens over most apps. If you always start from the same Home Screen page, a Reminders widget there works well too.
+
+
+**Q. Can I add a task to Aria without opening the app?**  
+A. Yes. The Add Task action in Siri and Shortcuts saves one task in the background. You have to unlock the iPhone first, so nobody else can add things to your list.
+
+
+**Q. Does quick capture need AI?**  
+A. Not for a plain task. “Add a task” and the Siri action work without it. Splitting a long message in chat or reading a shared photo does use AI, which needs your consent and is free up to a weekly limit.
+
+
+**Q. Can I turn a screenshot into a task?**  
+A. Yes. Share a photo, screenshot or PDF with Aria and it looks for dates and suggests tasks and events. Check the dates before you add them.
+
+
+### Can an App Look Things Up for a Task on My To-Do List?
+
+- URL: https://letsaria.com/en/guide/leave-it-to-aria/
+- Last checked 2026-12-28 · Based on Aria 1.3.2 (iPhone and iPad) · Written by LIPSON, the maker of Aria
+
+
+Key answer Yes, as long as the answer is on the web. In Aria, open the task and tap “Leave It to Aria”: it looks things up in a remote browser and reports back. It does not book, order, submit forms or pay. Check the official page before you act on the result.
+
+
+**Q. Will Aria make the booking once it finds the hours?**  
+A. No. It looks things up and tells you what it found. Booking, ordering, submitting and paying stay with you.
+
+
+**Q. How is this different from asking in the chat?**  
+A. Ask the chat about something current and it searches the web and shows its sources. “Leave It to Aria” starts from a task on your list and keeps the result there. Use the chat for a passing question, and the task for something you’ll need later.
+
+
+**Q. How long does it take, and is there a limit?**  
+A. It depends on the sites. Each handoff uses your weekly AI allowance, and there is a daily cap on how many tasks you can hand off; see the note on our support page, since it can change.
+
+
+**Q. Does it work on Android or Windows?**  
+A. No. Aria has no Android or Windows version. This guide describes version 1.3.2 on iPhone and iPad.
+
+
+### How do I keep links, notes, photos and PDFs where I can find them again?
+
+- URL: https://letsaria.com/en/guide/save-links-notes-photos/
+- Last checked December 28, 2026 · Based on Aria 1.3.2 (iPhone and iPad) · Written by LIPSON, the maker of Aria
+
+
+Key answer When you save something, add one line: what it’s for, when you’ll want it, and two or three words you’d search for. Then keep to one or two places, so you always know where to look first.
+
+
+**Q. I already have hundreds of saved things. Do I have to sort them all?**  
+A. No. Start with what you save today. When you go looking for something old and find it, add the line then.
+
+
+**Q. Are folders better than writing a line?**  
+A. Write the line first. An item sits in one folder, but it can have as many words as you like. Three or four broad folders, such as Home and Work, are plenty.
+
+
+**Q. If I save only the link, what happens when the page is taken down?**  
+A. You may lose it, because a link is only an address. For anything you can’t do without, copy the key lines into your note or save the page as a PDF.
+
+
+**Q. Can Aria find dates in a photo or PDF?**  
+A. Yes. It can find dates in photos, screenshots and PDFs and turn them into events. See how to add events from a photo. It doesn’t read dates from web links.
+
+
+**Q. I deleted a scrap in Aria by mistake. Can I get it back?**  
+A. Yes, for 30 days. Look under Recently Deleted in the Scrap tab.
+
+
+### How do I write a letter to my future self on my iPhone?
+
+- URL: https://letsaria.com/en/guide/letter-to-future-self/
+- Last checked December 28, 2026 · Based on Aria 1.3.2 (iPhone and iPad) · Written by LIPSON, the maker of Aria
+
+
+Key answer Write the letter in Notes, then add a Calendar event with an alert on the day you want to read it. That’s free and uses apps already on your iPhone. If you’d rather get it by email, use a scheduled email or FutureMe. If you want it hidden on your phone until the day, Aria’s Time Capsule can do that.
+
+
+**Q. How long should the letter be?**  
+A. As long as you like. Three sentences will do: where you are, how things are going, and one question for the person who opens it.
+
+
+**Q. What happens if I miss the alert?**  
+A. Nothing is lost. A paper letter or a note stays where you left it. In Aria, a letter that has arrived stays in Time Capsule in the Scrap tab.
+
+
+**Q. If I cancel Aria Pro, can I still open my sealed letters?**  
+A. Yes. You don’t need Pro to receive and open a letter you already sealed. You only need it to seal a new one.
+
+
+**Q. How do I turn this into a yearly habit?**  
+A. On the day you read one letter, write the next, and add a Calendar event for the same date next year. Call it “Read last year’s letter, write a new one.”
 
 
 ## Policies and support

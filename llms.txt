@@ -18,7 +18,7 @@
 - **지원 기기**: iPhone · iPad · Mac · Apple Watch(iOS · iPadOS 26.0 이상, macOS, watchOS) · 안드로이드 · 윈도우 앱 없음
 - **가격**: App Store 무료 · 선택형 Aria Pro(월간 · 연간 자동 갱신 구독, 가격은 앱과 App Store에 현지 통화로 표시)
 - **무료 한도**: 할 일 · 캘린더 같은 기본 기능 무료 · AI는 매주 정해진 사용량까지 무료(월요일 오전 9시에 다시 채워짐)
-- **Aria Pro 한도**: AI를 매주 훨씬 많이 사용(주간 사용 한도 있음 · 남은 양은 설정에서 확인) · 할 일마다 알람 여러 개 · 끝날 때까지 다시 알림 · 빈 시간 자동 채우기 · 주간 리포트와 통계 · 타임캡슐 · 나만의 테마 6가지 · 밤사이 정리 · 디데이 준비 계획
+- **Aria Pro 한도**: AI를 매주 훨씬 많이 사용(주간 사용 한도 있음 · 남은 양은 설정에서 확인) · 할 일마다 알람 여러 개 · 끝날 때까지 다시 알림 · 빈 시간 자동 채우기 · 주간 리포트와 통계 · 타임캡슐 · 색 테마 다섯 가지 더 · 밤사이 정리 · 디데이 준비 계획
 - **AI 모델**: 대화 · 브리핑 · 자동 정리 · 시냅스 = Anthropic(Claude) · 찾기용 임베딩 = 앱 1.3.2부터 회사 서버(AWS), 그 전 앱은 OpenAI · 동의한 뒤에만 사용
 - **AI 학습**: Aria와 AI 제공자는 내 데이터를 AI 모델 학습에 쓰지 않아요 · Aria 계정의 식별자 · 이메일은 보내지 않아요(직접 적은 글에 든 이메일이나 전화번호는 함께 갈 수 있어요)
 - **건강 데이터**: Apple 건강 앱 읽기 전용 · 계산은 기기 안에서만 · 회사 서버 · AI · 광고로 보내지 않음
@@ -53,7 +53,7 @@
 - **Platforms**: iPhone · iPad · Mac · Apple Watch (iOS and iPadOS 26.0 or later, macOS, watchOS) · no Android or Windows app
 - **Price**: Free on the App Store · optional Aria Pro (monthly or yearly auto-renewing subscription, priced in local currency in the app and on the App Store)
 - **Free plan**: Basics like tasks and calendar are free · AI is free up to a weekly usage limit (refilled every Monday at 9 AM Korea time)
-- **Aria Pro**: Much more AI use each week (a weekly usage limit applies; see what’s left in Settings) · multiple alarms per task · Remind until it’s done · auto-fill free time · weekly report and stats · Time Capsule · 6 personal themes · Overnight recap · D-day prep plans
+- **Aria Pro**: Much more AI use each week (a weekly usage limit applies; see what’s left in Settings) · multiple alarms per task · Remind until it’s done · auto-fill free time · weekly report and stats · Time Capsule · five more color themes · Overnight recap · D-day prep plans
 - **AI models**: Chat, briefings, automatic organizing and Synapse = Anthropic (Claude) · embeddings for search = a server we run (on AWS) from app version 1.3.2, OpenAI in earlier versions · used only after you agree
 - **AI training**: Aria and its AI providers do not use your data to train AI models · your Aria account identifier and email are not sent (an email address or phone number in text you write can be)
 - **Health data**: Apple Health read-only · computed on your device only · never sent to our servers, AI or advertising
@@ -67,10 +67,10 @@
 - [아이폰 할 일 앱으로 Aria 쓰기 — 투두리스트 기능 정리](https://letsaria.com/ko/guide/todo-list-app/): 오늘·예정·언젠가·수신함 목록, 반복과 하위 할 일, 카테고리, 장보기 목록까지. 아이폰 투두리스트 앱으로 Aria를 쓰는 법을 기능별로 정리했어요.
 - [할 일 캘린더 앱 — Aria에서 할 일과 일정을 한 화면에](https://letsaria.com/ko/guide/calendar-planner-app/): 일·3일·주·월 캘린더에서 할 일과 일정을 함께 보고, 할 일을 시간표로 끌어 놓아 시간을 잡는 아이폰 플래너 앱 Aria의 캘린더 기능을 정리했어요.
 - [루틴·습관 앱으로 Aria 쓰기 — 연속 기록과 따라 하기](https://letsaria.com/ko/guide/routine-habit-app/): 매일 하는 일을 루틴으로 만들고 연속 기록으로 이어 가세요. 단계별 따라 하기 타이머, 위젯 체크, 주간 브리핑까지 아이폰 습관 앱으로 쓰는 법이에요.
-- [아이폰 할 일 알림, Aria로 놓치지 않게 맞추기](https://letsaria.com/ko/guide/iphone-todo-alarm/): 마감 단계별 알림, 무음·집중 모드에서도 울리는 ‘꼭 알람’, 장소 도착·출발 알림까지 아이폰에서 할 일 알림을 놓치지 않는 법을 정리했어요.
+- [아이폰 할 일 알림, Aria로 놓치지 않게 맞추기](https://letsaria.com/ko/guide/iphone-todo-alarm/): 마감 단계별 알림, 무음·집중 모드에서도 울리는 ‘꼭 울리는 알람’, 장소 도착·출발 알림까지 아이폰에서 할 일 알림을 놓치지 않는 법을 정리했어요.
 - [사진·캡처·PDF로 일정 등록하기](https://letsaria.com/ko/guide/photo-to-schedule/): 안내문 사진, 공지 캡처, PDF 일정표를 Aria에 공유하면 날짜를 찾아 일정과 알림을 제안해요. 아이폰에서 사진으로 일정을 추가하는 법이에요.
 - [회의·강의 녹음 요약, Aria로 받아쓰고 할 일까지](https://letsaria.com/ko/guide/meeting-recording-summary/): ‘녹음 시작’ 한 번으로 회의·강의를 받아쓰고 요약과 할 일로 정리해요. 제어 센터에서 바로 녹음하는 법과 녹음 전에 알아 둘 점을 정리했어요.
-- [말로 할 일·일정 추가하는 법](https://letsaria.com/ko/guide/add-tasks-by-voice/): Aria에 한 문장으로 말하면 할 일과 일정이 나뉘어 담겨요. 음성·글 입력, ‘모두 담기’, 결과 되돌리기, Siri·단축어까지 단계별로 알려 드려요.
+- [말로 할 일·일정 추가하는 법](https://letsaria.com/ko/guide/add-tasks-by-voice/): Aria에 한 문장으로 적으면 할 일과 일정이 나뉘어 담기고, 말하면 할 일이 한 줄씩 생겨요. 글과 음성 입력, 말한 줄 골라 담기, 결과 되돌리기, Siri·단축어까지 단계별로 알려 드려요.
 - [아이폰 홈 화면·잠금 화면에 할 일 위젯 추가하는 법](https://letsaria.com/ko/guide/iphone-todo-widget/): 아이폰 홈 화면과 잠금 화면에 Aria 할 일·루틴·디데이·월간 달력 위젯을 놓는 법을 단계별로 정리했어요. 위젯에서 바로 할 일을 끝낼 수 있어요.
 - [Apple 미리 알림에서 Aria로 할 일 옮겨 오는 법](https://letsaria.com/ko/guide/import-apple-reminders/): 아이폰 미리 알림에 있던 목록을 Aria로 가져오는 법이에요. 미리 알림은 읽기만 하고 지우거나 바꾸지 않아요. 순서와 안 될 때 확인할 것을 정리했어요.
 - [Aria 알림이 안 올 때 해결 방법](https://letsaria.com/ko/guide/notifications-not-working/): 할 일 알림이 안 오거나 무음 모드에서 안 울릴 때 확인할 것을 순서대로 정리했어요. 알림 허용, 집중 모드, 예약 요약, 꼭 알람, 위치 알림까지 점검해요.
@@ -108,6 +108,16 @@
 - [장보기 리스트 앱으로 쓰는 법 — 카테고리 자동 묶기와 마트 도착 알림](https://letsaria.com/ko/guide/grocery-list-app/): 장보기 목록 앱 고르는 기준, 아이폰 미리 알림 식료품 목록과 Aria 장보기 목록·전용 앱 비교, 한 문장으로 여러 품목 넣기, 마트 도착 알림, 가족과 같이 쓰는 법을 정리했어요.
 - [애플워치 할 일 앱 추천·비교 (2026년 10월)](https://letsaria.com/ko/guide/apple-watch-todo-app/): 미리 알림·캘린더·TickTick·Todoist·Things 3·Fantastical·Aria의 Apple Watch 지원을 한국 App Store 정보로 비교했어요.
 - [애플워치에서 Aria 쓰는 법 — 할 일 체크·말하기·루틴·컴플리케이션](https://letsaria.com/ko/guide/apple-watch-aria/): Aria 워치 앱 설치, 오늘 할 일 체크, 말하기, 루틴·집중 타이머, 녹음, 시계 화면 컴플리케이션을 표로 정리했어요.
+- [Aria는 어떤 앱이고, 나에게 맞을까요?](https://letsaria.com/ko/guide/what-is-aria/): Aria는 할 일과 일정을 한곳에서 보는 iPhone, iPad, Mac, Apple Watch용 플래너예요. 아침부터 저녁까지 하루를 따라가며 하는 일을 보여 주고, 맞는 사람과 다른 앱이 더 나은 사람을 표로 나눴어요.
+- [Aria는 무료로 어디까지 쓰고, 언제 Pro가 필요해요?](https://letsaria.com/ko/guide/aria-free-vs-pro/): Aria에서 할 일, 캘린더, 루틴은 무료이고 AI도 매주 정해진 만큼 무료예요. 무료로 충분한 사람, 무료로 먼저 해 볼 방법, 그래도 Aria Pro가 필요한 때를 표로 나눴어요.
+- [AI에 동의하지 않아도 Aria를 쓸 수 있나요?](https://letsaria.com/ko/guide/use-aria-without-ai/): Aria 1.3.2부터는 AI에 동의하지 않아도 할 일과 일정을 쓸 수 있어요. 되는 것과 안 되는 것을 표로 나누고, AI 없이 시작하는 순서와 나중에 동의를 거두는 길을 적었어요.
+- [머릿속에 엉킨 일을 쏟아 적고 할 일로 나누려면?](https://letsaria.com/ko/guide/brain-dump-to-do-list/): 종이와 펜만으로 5분 안에 하는 순서와, 엉킨 글 한 덩이를 할 일, 일정, 언젠가, 버릴 것으로 나눈 표를 담았어요. Aria에 한 번에 넣는 세 가지 길도 있어요.
+- [아침마다 오늘 일정과 먼저 할 일을 짧게 듣고 시작하려면?](https://letsaria.com/ko/guide/morning-briefing/): Siri에게 두 번 묻는 법, 잠금 화면 위젯, 단축어 자동화, 앱의 아침 브리핑을 견줬어요. 앱 없이 전날 저녁에 5분이면 되는 준비 순서와 세 문장 요약 예시도 있어요.
+- [일정 사이에 비는 시간에 무슨 일을 넣으면 좋을까요?](https://letsaria.com/ko/guide/free-time-between-events/): 15분, 30분, 45분, 90분이 비었을 때 맞는 일과 피할 일을 표로 나눴어요. 이동과 준비 시간을 빼는 셈, 미리 만들어 두는 틈새 목록, 하루 예시도 담았어요.
+- [떠오른 할 일을 아이폰에서 가장 빨리 적으려면?](https://letsaria.com/ko/guide/quick-capture-iphone/): 동작 버튼, 제어 센터, 잠금 화면, 위젯, Siri, 공유 시트로 할 일을 적을 때 몇 번 눌러야 하는지 한 표로 비교했어요. 미리 알림으로 하는 법과 설정 순서도 담았어요.
+- [영업시간 확인처럼 찾아보는 일을 앱에 맡길 수 있나요?](https://letsaria.com/ko/guide/leave-it-to-aria/): 웹에서 찾으면 끝나는 확인은 앱에 맡길 수 있어요. 맡기기 좋은 일과 직접 할 일을 나눈 표, 맡길 말 적는 법, 로그인 화면이 나왔을 때 할 일을 정리했어요.
+- [링크, 메모, 사진, PDF를 저장만 하고 못 찾을 때는 어떻게 해요?](https://letsaria.com/ko/guide/save-links-notes-photos/): 저장할 때 이유 한 줄을 적는 법과 예시, iPhone의 메모·사진·파일·Safari에서 종류별로 다시 찾는 법을 정리했어요. Aria의 스크랩과 시냅스로 모으는 법과 안 되는 것도 적었어요.
+- [미래의 나에게 편지를 남기려면 어떻게 해요?](https://letsaria.com/ko/guide/letter-to-future-self/): 무엇을 쓸지 막막할 때 답할 질문 10개와 짧은 예문, 종이와 iPhone 캘린더로 정한 날에 여는 법을 담았어요. 예약 메일, FutureMe, Aria 타임캡슐이 어떻게 다른지도 비교했어요.
 - [가이드 전체](https://letsaria.com/ko/guide/): 모든 가이드 글 목록
 
 ## Guide (English)
@@ -128,7 +138,7 @@
 - [iPhone To-Do Reminders That Actually Ring, Even on Silent](https://letsaria.com/en/guide/iphone-todo-alarm/): Set iPhone task reminders you can’t miss: staged due-date alerts, a must-ring alarm that sounds in silent mode and Focus, and arrive or leave location alerts.
 - [How to Add Events from a Photo, Screenshot or PDF](https://letsaria.com/en/guide/photo-to-schedule/): Share a photo, screenshot or PDF with Aria and it finds the dates and suggests events and reminders. Add them all in one tap. Photo sorting is free.
 - [Meeting and Lecture Recording Summaries: Transcribe and Pull Out To-Dos with Aria](https://letsaria.com/en/guide/meeting-recording-summary/): Record a meeting or lecture in Aria, get a transcript, a summary and the to-dos pulled out. Start from Control Center on the Lock Screen. Get consent first.
-- [How to Add Tasks and Events by Voice on iPhone](https://letsaria.com/en/guide/add-tasks-by-voice/): Say one sentence and Aria splits it into tasks and events. Voice or typed input, Add All, undo, plus Siri, Shortcuts and widgets, step by step.
+- [How to Add Tasks and Events by Voice on iPhone](https://letsaria.com/en/guide/add-tasks-by-voice/): Say one sentence and Aria splits it into tasks and events. Voice or typed input, adding several tasks at once, undo, plus Siri, Shortcuts and widgets, step by step.
 - [How to Add a To-Do Widget to Your iPhone Home Screen and Lock Screen](https://letsaria.com/en/guide/iphone-todo-widget/): Step by step: add Aria's Today tasks, Routine, D-day and monthly calendar widgets to your iPhone Home Screen and Lock Screen, and finish tasks right from the widget.
 - [How to Move Apple Reminders into Aria](https://letsaria.com/en/guide/import-apple-reminders/): Import your iPhone Reminders lists into Aria in four steps. Aria only reads Reminders, so the originals stay put. Includes fixes if the import fails.
 - [How to Manage To-Dos on Apple Watch: Reminders, Siri and Complications](https://letsaria.com/en/guide/apple-watch-reminders/): Four ways to add, view, finish and get alerts for to-dos on Apple Watch: Reminders, Siri, complications, notification settings, and a checklist for missing alerts.
@@ -157,6 +167,16 @@
 - [Travel Checklist: What to Do From Two Weeks Out to Departure Day](https://letsaria.com/en/guide/travel-checklist/): A trip checklist from 2 weeks out to departure day, an international packing table, booking confirmations to events, and a leave-the-house alert.
 - [Best Way to Use a Grocery List App on iPhone: Auto-Sort and Store Arrival Alerts](https://letsaria.com/en/guide/grocery-list-app/): How to choose a grocery list app, Apple Reminders Groceries lists vs the Aria grocery list vs dedicated apps, adding many items in one sentence, and arrival alerts.
 - [Aria FAQ: Pricing, Devices, Privacy, Notifications and Integrations](https://letsaria.com/en/guide/faq/): Is Aria free? Can I use it without signing in? Is my data used to train AI? Answers on pricing, devices, privacy, notifications and calendar integration.
+- [What is the Aria planner app, and who is it for?](https://letsaria.com/en/guide/what-is-aria/): Aria is a to-do list and calendar in one app for iPhone, iPad, Mac and Apple Watch. See a sample day with it, who it suits, and who should pick another app.
+- [What can I do with Aria for free, and when is Pro worth it?](https://letsaria.com/en/guide/aria-free-vs-pro/): Aria’s tasks, calendar and routines are free, and so is AI up to a weekly limit. See what Pro adds, what to try first for free, and what Pro still won’t do.
+- [Can I use Aria as a plain to-do list without AI?](https://letsaria.com/en/guide/use-aria-without-ai/): Yes. From version 1.3.2 you can decline AI and still use tasks and events. See what works without it, how to start that way, and how to turn AI off later.
+- [How do I turn a brain dump into a to-do list?](https://letsaria.com/en/guide/brain-dump-to-do-list/): A five-minute method you can do on paper, a messy brain dump sorted line by line into tasks, events, someday and trash, and three ways to get the result into Aria.
+- [How do I get a short summary of my day every morning on iPhone?](https://letsaria.com/en/guide/morning-briefing/): Four ways to hear your schedule, weather and first task each morning: Siri, a Shortcuts automation, Gemini’s daily brief or a planner app. Plus a five-minute setup for the night before.
+- [What should I do with a 45-minute gap between events?](https://letsaria.com/en/guide/free-time-between-events/): A 45-minute gap gives you about 35 usable minutes. See what fits in 15, 30, 45 and 90 minutes, what to skip, and how to build a short list so you never waste the gap deciding.
+- [What Is the Fastest Way to Jot Down a Task on iPhone?](https://letsaria.com/en/guide/quick-capture-iphone/): Action button, Control Center, Lock Screen, widgets, Siri and the share sheet compared by how many taps each takes, with setup steps that work with Apple Reminders alone.
+- [Can an App Look Things Up for a Task on My To-Do List?](https://letsaria.com/en/guide/leave-it-to-aria/): Yes, if the answer is on a public web page. See which errands to hand off and which to do yourself, how to word the request, and what happens when a site asks you to sign in.
+- [How do I keep links, notes, photos and PDFs where I can find them again?](https://letsaria.com/en/guide/save-links-notes-photos/): Write one line about why you saved it. Examples for links, notes, photos and PDFs, where to search on iPhone, and what Aria’s Scrap and Synapse can and can’t do.
+- [How do I write a letter to my future self on my iPhone?](https://letsaria.com/en/guide/letter-to-future-self/): Ten prompts, a short sample letter, and a free way to do it with Notes and Calendar. Plus how paper, scheduled email, FutureMe and Aria’s Time Capsule compare.
 - [All English guides](https://letsaria.com/en/guide/): every English guide
 
 ## 정책·지원

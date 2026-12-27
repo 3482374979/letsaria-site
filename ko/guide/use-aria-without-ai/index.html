@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>AI 없이 Aria 쓰기: 되는 것과 안 되는 것 | Aria 가이드</title>
+<meta name="description" content="Aria 1.3.2부터는 AI에 동의하지 않아도 할 일과 일정을 쓸 수 있어요. 되는 것과 안 되는 것을 표로 나누고, AI 없이 시작하는 순서와 나중에 동의를 거두는 길을 적었어요.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://letsaria.com/ko/guide/use-aria-without-ai/">
+<link rel="alternate" hreflang="ko" href="https://letsaria.com/ko/guide/use-aria-without-ai/">
+<link rel="alternate" hreflang="en" href="https://letsaria.com/en/guide/use-aria-without-ai/">
+<link rel="alternate" hreflang="x-default" href="https://letsaria.com/ko/guide/use-aria-without-ai/">
+<meta name="apple-itunes-app" content="app-id=6776524212">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/guide.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Aria">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="AI 없이 Aria 쓰기: 되는 것과 안 되는 것 | Aria 가이드">
+<meta property="og:description" content="Aria 1.3.2부터는 AI에 동의하지 않아도 할 일과 일정을 쓸 수 있어요. 되는 것과 안 되는 것을 표로 나누고, AI 없이 시작하는 순서와 나중에 동의를 거두는 길을 적었어요.">
+<meta property="og:url" content="https://letsaria.com/ko/guide/use-aria-without-ai/">
+<meta property="og:image" content="https://letsaria.com/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aria 앱 화면 세 장: 할 일·일정 정리, 아침 브리핑, 월간 캘린더">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 없이 Aria 쓰기: 되는 것과 안 되는 것 | Aria 가이드">
+<meta name="twitter:description" content="Aria 1.3.2부터는 AI에 동의하지 않아도 할 일과 일정을 쓸 수 있어요. 되는 것과 안 되는 것을 표로 나누고, AI 없이 시작하는 순서와 나중에 동의를 거두는 길을 적었어요.">
+<meta name="twitter:image" content="https://letsaria.com/assets/og-guide.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://letsaria.com/#org","name":"주식회사 립슨","alternateName":["립슨","Lipson Inc."],"url":"https://letsaria.com/ko/","logo":"https://letsaria.com/start/aria-icon.png","sameAs":["https://apps.apple.com/kr/developer/id1561579200","https://apps.apple.com/kr/app/id6776524212"]},{"@type":"MobileApplication","@id":"https://letsaria.com/#app","name":"Aria: AI 비서·할일·일정 관리 플래너","alternateName":"Aria","url":"https://letsaria.com/ko/","applicationCategory":"ProductivityApplication","operatingSystem":"iOS 26.0 이상, iPadOS 26.0 이상, macOS 26.0 이상, watchOS 26.0 이상","softwareVersion":"1.3.2","inLanguage":["ko","en"],"installUrl":"https://apps.apple.com/kr/app/id6776524212","downloadUrl":"https://apps.apple.com/kr/app/id6776524212","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@id":"https://letsaria.com/#org"},"author":{"@id":"https://letsaria.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Aria","item":"https://letsaria.com/ko/"},{"@type":"ListItem","position":2,"name":"가이드","item":"https://letsaria.com/ko/guide/"},{"@type":"ListItem","position":3,"name":"AI 없이 쓰기","item":"https://letsaria.com/ko/guide/use-aria-without-ai/"}]},{"@type":"Article","@id":"https://letsaria.com/ko/guide/use-aria-without-ai/#article","headline":"AI에 동의하지 않아도 Aria를 쓸 수 있나요?","description":"Aria 1.3.2부터는 AI에 동의하지 않아도 할 일과 일정을 쓸 수 있어요. 되는 것과 안 되는 것을 표로 나누고, AI 없이 시작하는 순서와 나중에 동의를 거두는 길을 적었어요.","inLanguage":"ko","datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@id":"https://letsaria.com/#org"},"publisher":{"@id":"https://letsaria.com/#org"},"mainEntityOfPage":"https://letsaria.com/ko/guide/use-aria-without-ai/","image":"https://letsaria.com/assets/og-guide.jpg","about":{"@id":"https://letsaria.com/#app"}},{"@type":"HowTo","@id":"https://letsaria.com/ko/guide/use-aria-without-ai/#howto","name":"AI 없이 Aria를 시작하는 순서","inLanguage":"ko","step":[{"@type":"HowToStep","position":1,"name":"첫 화면에서 ‘대화 예시 보기’를 눌러요","text":"‘하루를 말로 정리해요’라고 적힌 화면이에요. 이 단추는 AI에 동의하는 단추가 아니에요.","url":"https://letsaria.com/ko/guide/use-aria-without-ai/#step-1"},{"@type":"HowToStep","position":2,"name":"다음 화면에서 오른쪽 위의 ‘나중에’를 눌러요","text":"아래의 ‘동의하고 계속하기’가 AI 이용에 동의하는 단추예요. ‘나중에’를 누르면 동의하지 않은 채로 다음으로 넘어가요.","url":"https://letsaria.com/ko/guide/use-aria-without-ai/#step-2"},{"@type":"HowToStep","position":3,"name":"이름과 캘린더 연결 같은 설정을 해요","text":"지금 하기 싫은 것은 오른쪽 위의 ‘나중에’로 넘겨도 돼요.","url":"https://letsaria.com/ko/guide/use-aria-without-ai/#step-3"},{"@type":"HowToStep","position":4,"name":"로그인하거나 게스트로 계속해요","text":"로그인 화면 오른쪽 위에 ‘게스트로 계속하기’가 있어요. 여러 기기에서 같은 목록을 보고 싶을 때 Apple로 로그인하세요. 어느 쪽을 골라도 이용약관과 개인정보 처리방침에 동의하게 돼요. Aria Pro 안내가 나오면 ‘건너뛰기’를 누르면 돼요.","url":"https://letsaria.com/ko/guide/use-aria-without-ai/#step-4"}]},{"@type":"HowTo","@id":"https://letsaria.com/ko/guide/use-aria-without-ai/#howto-off","name":"Aria에서 AI 동의를 철회하는 순서","inLanguage":"ko","step":[{"@type":"HowToStep","position":1,"name":"Aria의 설정에서 ‘정보’로 가요","text":"iPhone의 설정 앱이 아니라 Aria 안의 설정이에요.","url":"https://letsaria.com/ko/guide/use-aria-without-ai/#off-1"},{"@type":"HowToStep","position":2,"name":"맨 아래의 ‘AI 동의 철회’를 눌러요","text":"동의한 상태일 때만 보여요.","url":"https://letsaria.com/ko/guide/use-aria-without-ai/#off-2"},{"@type":"HowToStep","position":3,"name":"확인 창에서 ‘동의 철회’를 눌러요","text":"AI 기능이 멈추고, 그 뒤로는 외부 AI로 아무것도 보내지 않아요.","url":"https://letsaria.com/ko/guide/use-aria-without-ai/#off-3"}]},{"@type":"FAQPage","@id":"https://letsaria.com/ko/guide/use-aria-without-ai/#faq","inLanguage":"ko","mainEntity":[{"@type":"Question","name":"나중에 AI를 켤 수 있어요?","acceptedAnswer":{"@type":"Answer","text":"네. Aria의 설정 › 정보에서 ‘AI 대화 켜기’를 누르고, 안내를 읽은 뒤 ‘동의하고 켜기’를 누르면 돼요."}},{"@type":"Question","name":"동의하지 않고 채팅에 글을 보내면 어떻게 돼요?","acceptedAnswer":{"@type":"Answer","text":"보내지지 않고 동의 화면이 먼저 나와요. 적던 글은 입력칸에 그대로 남아요."}},{"@type":"Question","name":"AI를 안 쓰면 전부 무료예요?","acceptedAnswer":{"@type":"Answer","text":"할 일과 캘린더 같은 기본 기능은 무료예요. 다만 꼭 울리는 알람을 여러 개 켜거나 타임캡슐에 새 편지를 남기는 일은 AI가 아닌데도 Aria Pro가 필요해요. 무료와 Pro를 나눈 표에서 더 볼 수 있어요."}},{"@type":"Question","name":"Mac에서도 AI 없이 쓸 수 있어요?","acceptedAnswer":{"@type":"Answer","text":"아직은 아니에요. 2026년 12월 28일에 확인한 Mac App Store의 Aria는 1.1.11이고, AI 없이 쓰기는 1.3.2부터예요. 같은 계정으로 Mac도 쓰고 있다면, iPhone에서 동의를 거둔 뒤 Mac의 Aria가 동의 화면으로 돌아갈 수 있어요."}}]}]}</script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="/ko/">Aria</a>
+<a class="lang" href="https://apps.apple.com/kr/app/id6776524212" rel="noopener">App Store</a>
+<nav aria-label="가이드"><a href="/ko/guide/">가이드</a><a href="/ko/guide/iphone-calendar-app/">앱 추천</a><a href="/ko/guide/faq/">자주 묻는 질문</a><a href="/ko/support.html">고객지원</a><a href="/en/guide/use-aria-without-ai/" hreflang="en" lang="en">English</a></nav>
+</header>
+<main class="doc guide">
+<nav class="crumbs" aria-label="현재 위치"><a href="/ko/">Aria</a> › <a href="/ko/guide/">가이드</a> › <span>AI 없이 쓰기</span></nav>
+<h1>AI에 동의하지 않아도 Aria를 쓸 수 있나요?</h1>
+<p class="meta">마지막 확인 <time datetime="2026-12-28">2026-12-28</time> · Aria 1.3.2(iPhone, iPad) 기준 · 립슨 작성</p>
+<div class="answer"><p><strong>핵심 답</strong> 네. iPhone과 iPad의 Aria 1.3.2부터는 AI에 동의하지 않아도 할 일과 일정을 쓸 수 있어요. 처음 켤 때 ‘대화 예시 보기’ 다음 화면에서 ‘동의하고 계속하기’ 대신 오른쪽 위의 ‘나중에’를 누르면 돼요. 채팅, AI가 쓰는 브리핑, 사진에서 날짜 찾기 같은 AI 기능은 쓸 수 없어요.</p></div>
+<p class="disclose">이 글은 Aria를 만드는 립슨이 썼어요. <time datetime="2026-12-28">2026년 12월 28일</time>, iPhone과 iPad용 1.3.2의 코드와 화면 글을 읽고 AI를 쓰는지 확인한 기능만 적었어요. 확인하지 못한 기능은 표에서 뺐어요. 미리 알림에 대한 내용은 같은 날 애플 공식 안내를 열어 보고 적었어요.</p>
+<h2 id="works">AI 없이 되는 것과 안 되는 것은?</h2>
+<div class="table grid"><table><caption>Aria 1.3.2(iPhone, iPad) 기준 · 2026년 12월 28일 확인</caption><thead><tr><th scope="col">하고 싶은 일</th><th scope="col">AI 없이</th><th scope="col">알아 둘 것</th></tr></thead><tbody>
+<tr><td>할 일 적기, 반복, 하위 할 일, 카테고리, 매트릭스</td><td data-label="AI 없이">돼요</td><td data-label="알아 둘 것">직접 적고 고치는 기능이라 AI와 상관없어요.</td></tr>
+<tr><td>날짜와 시각 알아듣기</td><td data-label="AI 없이">돼요</td><td data-label="알아 둘 것">할 일 칸에 “내일 오후 3시 치과”라고 적으면 날짜와 시각이 붙어요. iPhone 안에서 읽어요.</td></tr>
+<tr><td>한 줄에 여러 개 적기</td><td data-label="AI 없이">돼요</td><td data-label="알아 둘 것">쉼표로 이어 적으면 할 일 여러 개로 나뉘어요.</td></tr>
+<tr><td>카테고리 자동 분류</td><td data-label="AI 없이">돼요</td><td data-label="알아 둘 것">이름 때문에 AI처럼 보이지만 기기 안에서만 분류해요. 만들어 둔 카테고리가 있어야 해요.</td></tr>
+<tr><td>iCloud, Google 캘린더의 일정과 함께 보기</td><td data-label="AI 없이">돼요</td><td data-label="알아 둘 것">iPhone에 그 계정이 연결돼 있어야 하고, Aria에 캘린더 접근을 허용해야 해요.</td></tr>
+<tr><td>알림, 루틴, 디데이</td><td data-label="AI 없이">돼요</td><td data-label="알아 둘 것">다만 디데이 준비 계획처럼 AI가 짜 주는 것은 안 돼요.</td></tr>
+<tr><td>스크랩에 글 남기기</td><td data-label="AI 없이">돼요</td><td data-label="알아 둘 것">적은 그대로 남아요. AI가 정리해 주지는 않아요.</td></tr>
+<tr><td>Apple 미리 알림 가져오기</td><td data-label="AI 없이">돼요</td><td data-label="알아 둘 것">목록을 정리하지 않고 원래 모습 그대로 보여 줘요.</td></tr>
+<tr><td>채팅에서 묻거나 시키기</td><td data-label="AI 없이">안 돼요</td><td data-label="알아 둘 것">한 문장을 할 일과 일정으로 나누는 것도 채팅의 AI가 하는 일이에요. 마이크로 말한 할 일을 골라 목록에 넣는 것은 AI 없이도 돼요.</td></tr>
+<tr><td>AI가 쓰는 아침 브리핑</td><td data-label="AI 없이">안 돼요</td><td data-label="알아 둘 것">오늘 일정과 할 일은 목록과 캘린더에서 직접 보면 돼요.</td></tr>
+<tr><td>사진, 캡처, PDF에서 날짜 찾기</td><td data-label="AI 없이">안 돼요</td><td data-label="알아 둘 것">사진과 문서 내용을 AI가 읽어야 하는 기능이에요.</td></tr>
+<tr><td>‘AI로 잘게 쪼개기’, 녹음 ‘요약하기’</td><td data-label="AI 없이">안 돼요</td><td data-label="알아 둘 것">하위 할 일은 직접 적을 수 있어요.</td></tr>
+<tr><td>웹을 찾아 답하기, ‘Aria에 맡기기’</td><td data-label="AI 없이">안 돼요</td><td data-label="알아 둘 것">둘 다 AI가 웹을 읽고 답을 만들어요.</td></tr>
+</tbody></table></div>
+<h2 id="start">처음부터 AI 없이 시작하려면?</h2>
+<ol class="steps">
+<li id="step-1"><strong>첫 화면에서 ‘대화 예시 보기’를 눌러요</strong> ‘하루를 말로 정리해요’라고 적힌 화면이에요. 이 단추는 AI에 동의하는 단추가 아니에요.</li>
+<li id="step-2"><strong>다음 화면에서 오른쪽 위의 ‘나중에’를 눌러요</strong> 아래의 ‘동의하고 계속하기’가 AI 이용에 동의하는 단추예요. ‘나중에’를 누르면 동의하지 않은 채로 다음으로 넘어가요.</li>
+<li id="step-3"><strong>이름과 캘린더 연결 같은 설정을 해요</strong> 지금 하기 싫은 것은 오른쪽 위의 ‘나중에’로 넘겨도 돼요.</li>
+<li id="step-4"><strong>로그인하거나 게스트로 계속해요</strong> 로그인 화면 오른쪽 위에 ‘게스트로 계속하기’가 있어요. 여러 기기에서 같은 목록을 보고 싶을 때 Apple로 로그인하세요. 어느 쪽을 골라도 이용약관과 개인정보 처리방침에 동의하게 돼요. Aria Pro 안내가 나오면 ‘건너뛰기’를 누르면 돼요.</li>
+</ol>
+<h2 id="withdraw">이미 동의했다면 어떻게 거둬요?</h2>
+<ol class="steps">
+<li id="off-1"><strong>Aria의 설정에서 ‘정보’로 가요</strong> iPhone의 설정 앱이 아니라 Aria 안의 설정이에요.</li>
+<li id="off-2"><strong>맨 아래의 ‘AI 동의 철회’를 눌러요</strong> 동의한 상태일 때만 보여요.</li>
+<li id="off-3"><strong>확인 창에서 ‘동의 철회’를 눌러요</strong> AI 기능이 멈추고, 그 뒤로는 외부 AI로 아무것도 보내지 않아요.</li>
+</ol>
+<p>할 일과 일정은 그대로 쓰고, 스크랩과 지난 대화도 지워지지 않아요. 인터넷이 끊긴 채로 철회하면 그 iPhone은 바로 멈추지만, 우리 서버에는 다시 연결될 때 기록돼요. 이미 서버에 맡긴 AI 일은 그때까지 이어질 수 있어요. 그러니 인터넷이 될 때 하는 편이 확실해요.</p>
+<h2 id="example">AI 없이 적으면 어디까지 알아들어요?</h2>
+<p>월요일인 2026년 12월 28일에 할 일 칸에 아래 한 줄을 적었다고 해 볼게요.</p>
+<p>“우유 사기, 토요일 오전 11시 미용실, 매주 월요일 분리수거”</p>
+<div class="table grid"><table><caption>1.3.2에 들어 있는 날짜 읽기 코드에 이 한 줄을 넣어 얻은 결과</caption><thead><tr><th scope="col">나뉜 할 일</th><th scope="col">붙은 날짜</th></tr></thead><tbody>
+<tr><td>우유 사기</td><td data-label="붙은 날짜">없음</td></tr>
+<tr><td>미용실</td><td data-label="붙은 날짜">1월 2일 토요일 오전 11시</td></tr>
+<tr><td>분리수거</td><td data-label="붙은 날짜">매주 월요일 반복</td></tr>
+</tbody></table></div>
+<p>셋 다 할 일로 들어가요. 미용실처럼 시각이 있는 약속도 캘린더 일정이 되지는 않으니, 일정으로 두고 싶다면 일정을 따로 만드세요. 뜻을 헤아려 할 일과 일정을 갈라 주는 것은 AI가 하는 일이에요.</p>
+<h2 id="data">AI를 안 쓰면 아무것도 기기 밖으로 안 나가요?</h2>
+<p>그건 아니에요. AI로 보내는 것과 기기끼리 맞추려고 저장하는 것은 다른 일이에요.</p>
+<ul>
+<li><strong>외부 AI</strong>: 동의하기 전에는 아무것도 보내지 않아요.</li>
+<li><strong>Aria 서버</strong>: 앱을 처음 켜면 게스트 계정이 만들어지고, 할 일과 루틴, 스크랩을 서버에 저장해 기기끼리 맞춰요. AI에 동의하지 않아도 마찬가지예요.</li>
+<li><strong>iPhone 캘린더의 일정</strong>: Aria 서버로 옮기지 않아요. 기기마다 연결된 캘린더 계정에서 읽어요.</li>
+</ul>
+<p>자세한 항목은 <a href="/ko/privacy.html">개인정보 처리방침</a>과 <a href="/ko/ai-notice.html">AI 이용 안내</a>에 있어요.</p>
+<h2 id="fit">AI를 쓸 생각이 없다면 Aria가 맞을까요?</h2>
+<div class="table grid"><table><caption>미리 알림은 2026년 12월 28일 애플 공식 안내 기준</caption><thead><tr><th scope="col">이런 사람</th><th scope="col">더 맞는 쪽</th><th scope="col">까닭</th></tr></thead><tbody>
+<tr><td>몇 가지만 적고 제때 알림을 받으면 되는 사람</td><td data-label="더 맞는 쪽">미리 알림</td><td data-label="까닭">이미 iPhone에 있어요. <a href="https://support.apple.com/ko-kr/102484" rel="noopener">애플 안내</a>를 보면 시간과 위치 알림, 하위 항목이 있고 캘린더 앱에도 함께 보여요.</td></tr>
+<tr><td>가족과 목록을 나누는 사람</td><td data-label="더 맞는 쪽">미리 알림</td><td data-label="까닭">목록을 공유하고 할 일을 서로 맡길 수 있어요. Aria에는 공유 목록이 없어요.</td></tr>
+<tr><td>안드로이드폰이나 윈도우 PC도 쓰는 사람</td><td data-label="더 맞는 쪽">다른 앱</td><td data-label="까닭">Aria는 Apple 기기에서만 돼요.</td></tr>
+<tr><td>할 일, 캘린더, 루틴, 디데이를 한 앱에서 보고 싶은 사람</td><td data-label="더 맞는 쪽">Aria</td><td data-label="까닭">넷 다 AI 없이, 무료로 써요.</td></tr>
+<tr><td>지금은 싫지만 나중에 AI를 써 볼 수도 있는 사람</td><td data-label="더 맞는 쪽">Aria</td><td data-label="까닭">AI 없이 쓰다가 설정에서 켤 수 있어요.</td></tr>
+</tbody></table></div>
+<p>미리 알림과 더 견주어 보고 싶다면 <a href="/ko/guide/reminders-vs-todo-app/">미리 알림으로 충분한지 따져 본 글</a>을 보세요.</p>
+<h2 id="faq">자주 묻는 질문</h2>
+<h3>나중에 AI를 켤 수 있어요?</h3>
+<p>네. Aria의 설정 › 정보에서 ‘AI 대화 켜기’를 누르고, 안내를 읽은 뒤 ‘동의하고 켜기’를 누르면 돼요.</p>
+<h3>동의하지 않고 채팅에 글을 보내면 어떻게 돼요?</h3>
+<p>보내지지 않고 동의 화면이 먼저 나와요. 적던 글은 입력칸에 그대로 남아요.</p>
+<h3>AI를 안 쓰면 전부 무료예요?</h3>
+<p>할 일과 캘린더 같은 기본 기능은 무료예요. 다만 꼭 울리는 알람을 여러 개 켜거나 타임캡슐에 새 편지를 남기는 일은 AI가 아닌데도 Aria Pro가 필요해요. <a href="/ko/guide/aria-free-vs-pro/">무료와 Pro를 나눈 표</a>에서 더 볼 수 있어요.</p>
+<h3>Mac에서도 AI 없이 쓸 수 있어요?</h3>
+<p>아직은 아니에요. 2026년 12월 28일에 확인한 Mac App Store의 Aria는 1.1.11이고, AI 없이 쓰기는 1.3.2부터예요. 같은 계정으로 Mac도 쓰고 있다면, iPhone에서 동의를 거둔 뒤 Mac의 Aria가 동의 화면으로 돌아갈 수 있어요.</p>
+<div class="cta"><a class="appstore" href="https://apps.apple.com/kr/app/id6776524212" rel="noopener">App Store에서 무료로 받기</a><p>iPhone · iPad · Mac · Apple Watch · iOS 26.0 이상 · 한국어 · 영어</p></div>
+<section class="related"><h2>함께 보면 좋은 글</h2><ul><li><a href="/ko/guide/brain-dump-to-do-list/">머릿속에 엉킨 일을 쏟아 적고 할 일로 나누려면?</a></li><li><a href="/ko/guide/aria-free-vs-pro/">Aria는 무료로 어디까지 쓰고, 언제 Pro가 필요해요?</a></li><li><a href="/ko/guide/what-is-aria/">Aria는 어떤 앱이고, 나에게 맞을까요?</a></li><li><a href="/ko/guide/import-apple-reminders/">Apple 미리 알림에서 Aria로 할 일 옮겨 오는 법</a></li><li><a href="/ko/guide/">가이드 전체 보기</a></li></ul></section>
+</main>
+<footer><p class="biz"><span>© 2026 주식회사 립슨</span><span><a href="/ko/support.html">고객지원</a></span><span><a href="/ko/privacy.html">개인정보 처리방침</a></span><span><a href="/ko/terms.html">이용약관</a></span><span><a href="/ko/ai-notice.html">AI 안내</a></span></p></footer>
+</body>
+</html>

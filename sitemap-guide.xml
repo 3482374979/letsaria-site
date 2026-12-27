@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://letsaria.com/ko/guide/</loc><lastmod>2026-10-22</lastmod></url>
-  <url><loc>https://letsaria.com/ko/guide/add-tasks-by-voice/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://letsaria.com/ko/guide/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://letsaria.com/ko/guide/add-tasks-by-voice/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://letsaria.com/ko/guide/adhd-todo/</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://letsaria.com/ko/guide/ai-assistant-app/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://letsaria.com/ko/guide/ai-schedule-assistant/</loc><lastmod>2026-12-23</lastmod></url>
@@ -10,7 +10,7 @@
   <url><loc>https://letsaria.com/ko/guide/calendar-planner-app/</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://letsaria.com/ko/guide/college-student-planner/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://letsaria.com/ko/guide/eisenhower-matrix/</loc><lastmod>2026-10-22</lastmod></url>
-  <url><loc>https://letsaria.com/ko/guide/faq/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://letsaria.com/ko/guide/faq/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://letsaria.com/ko/guide/google-calendar-iphone/</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://letsaria.com/ko/guide/grocery-list-app/</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://letsaria.com/ko/guide/gtd-method/</loc><lastmod>2026-10-22</lastmod></url>
@@ -20,7 +20,7 @@
   <url><loc>https://letsaria.com/ko/guide/iphone-calendar-share/</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://letsaria.com/ko/guide/iphone-dday-widget/</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://letsaria.com/ko/guide/iphone-reminders-guide/</loc><lastmod>2026-10-22</lastmod></url>
-  <url><loc>https://letsaria.com/ko/guide/iphone-todo-alarm/</loc><lastmod>2026-10-22</lastmod></url>
+  <url><loc>https://letsaria.com/ko/guide/iphone-todo-alarm/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://letsaria.com/ko/guide/iphone-todo-widget/</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://letsaria.com/ko/guide/mac-todo-app/</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://letsaria.com/ko/guide/meeting-recording-summary/</loc><lastmod>2026-10-22</lastmod></url>
@@ -37,22 +37,32 @@
   <url><loc>https://letsaria.com/ko/guide/stop-procrastinating/</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://letsaria.com/ko/guide/study-planner/</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://letsaria.com/ko/guide/sync-not-working/</loc><lastmod>2026-10-22</lastmod></url>
-  <url><loc>https://letsaria.com/ko/guide/ticktick-alternative/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://letsaria.com/ko/guide/ticktick-alternative/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://letsaria.com/ko/guide/time-blocking/</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://letsaria.com/ko/guide/todo-app-recommend/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://letsaria.com/ko/guide/todo-list-app/</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://letsaria.com/ko/guide/todo-list-writing/</loc><lastmod>2026-10-22</lastmod></url>
-  <url><loc>https://letsaria.com/ko/guide/todoist-alternative/</loc><lastmod>2026-10-22</lastmod></url>
+  <url><loc>https://letsaria.com/ko/guide/todoist-alternative/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://letsaria.com/ko/guide/travel-checklist/</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://letsaria.com/ko/guide/weekly-planning/</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://letsaria.com/ko/guide/apple-watch-aria/</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://letsaria.com/ko/guide/apple-watch-todo-app/</loc><lastmod>2026-10-22</lastmod></url>
-  <url><loc>https://letsaria.com/en/guide/</loc><lastmod>2026-10-22</lastmod></url>
+  <url><loc>https://letsaria.com/ko/guide/what-is-aria/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://letsaria.com/ko/guide/aria-free-vs-pro/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://letsaria.com/ko/guide/use-aria-without-ai/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://letsaria.com/ko/guide/brain-dump-to-do-list/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://letsaria.com/ko/guide/morning-briefing/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://letsaria.com/ko/guide/free-time-between-events/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://letsaria.com/ko/guide/quick-capture-iphone/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://letsaria.com/ko/guide/leave-it-to-aria/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://letsaria.com/ko/guide/save-links-notes-photos/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://letsaria.com/ko/guide/letter-to-future-self/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://letsaria.com/en/guide/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://letsaria.com/en/guide/iphone-calendar-app/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://letsaria.com/en/guide/todo-app-recommend/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://letsaria.com/en/guide/reminders-vs-todo-app/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://letsaria.com/en/guide/ticktick-alternative/</loc><lastmod>2026-12-23</lastmod></url>
-  <url><loc>https://letsaria.com/en/guide/todoist-alternative/</loc><lastmod>2026-10-22</lastmod></url>
+  <url><loc>https://letsaria.com/en/guide/ticktick-alternative/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://letsaria.com/en/guide/todoist-alternative/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://letsaria.com/en/guide/notion-calendar-alternative/</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://letsaria.com/en/guide/mac-todo-app/</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://letsaria.com/en/guide/ipad-planner-app/</loc><lastmod>2026-10-22</lastmod></url>
@@ -62,10 +72,10 @@
   <url><loc>https://letsaria.com/en/guide/todo-list-app/</loc><lastmod>2026-12-23</lastmod></url>
   <url><loc>https://letsaria.com/en/guide/calendar-planner-app/</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://letsaria.com/en/guide/routine-habit-app/</loc><lastmod>2026-10-22</lastmod></url>
-  <url><loc>https://letsaria.com/en/guide/iphone-todo-alarm/</loc><lastmod>2026-10-22</lastmod></url>
+  <url><loc>https://letsaria.com/en/guide/iphone-todo-alarm/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://letsaria.com/en/guide/photo-to-schedule/</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://letsaria.com/en/guide/meeting-recording-summary/</loc><lastmod>2026-10-22</lastmod></url>
-  <url><loc>https://letsaria.com/en/guide/add-tasks-by-voice/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://letsaria.com/en/guide/add-tasks-by-voice/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://letsaria.com/en/guide/iphone-todo-widget/</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://letsaria.com/en/guide/import-apple-reminders/</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://letsaria.com/en/guide/apple-watch-reminders/</loc><lastmod>2026-10-22</lastmod></url>
@@ -93,5 +103,15 @@
   <url><loc>https://letsaria.com/en/guide/study-planner/</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://letsaria.com/en/guide/travel-checklist/</loc><lastmod>2026-10-22</lastmod></url>
   <url><loc>https://letsaria.com/en/guide/grocery-list-app/</loc><lastmod>2026-10-22</lastmod></url>
-  <url><loc>https://letsaria.com/en/guide/faq/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://letsaria.com/en/guide/faq/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://letsaria.com/en/guide/what-is-aria/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://letsaria.com/en/guide/aria-free-vs-pro/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://letsaria.com/en/guide/use-aria-without-ai/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://letsaria.com/en/guide/brain-dump-to-do-list/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://letsaria.com/en/guide/morning-briefing/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://letsaria.com/en/guide/free-time-between-events/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://letsaria.com/en/guide/quick-capture-iphone/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://letsaria.com/en/guide/leave-it-to-aria/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://letsaria.com/en/guide/save-links-notes-photos/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://letsaria.com/en/guide/letter-to-future-self/</loc><lastmod>2026-12-28</lastmod></url>
 </urlset>
