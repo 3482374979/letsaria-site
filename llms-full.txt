@@ -442,7 +442,7 @@ A. 네. 캘린더 접근을 허용하면 iCloud·Google 등 아이폰에 연결�
 
 
 **Q. Apple 미리 알림에서 옮겨 올 수 있나요?**  
-A. 네. 설정 › 일반 › 가져오기에서 ‘Apple 미리 알림 가져오기’로 옮겨요. 미리 알림은 읽기만 하고 지우거나 바꾸지 않아요. 순서는 미리 알림 가져오기에 있어요.
+A. 네. 설정 › 연결 › 가져오기에서 ‘Apple 미리 알림 가져오기’로 옮겨요. 미리 알림은 읽기만 하고 지우거나 바꾸지 않아요. 순서는 미리 알림 가져오기에 있어요.
 
 
 **Q. 무음 모드에서도 알림이 울리나요?**  
@@ -530,7 +530,7 @@ A. 빠르게 한곳에 넣을 수 있는지(수집), 할 일을 쪼갤 수 있�
 - 마지막 확인 2026-10-22 · Aria 1.1.6 기준 · 립슨 작성
 
 
-핵심 답 Aria 설정 › 일반 › 가져오기에서 ‘Apple 미리 알림 가져오기’를 누르고 목록을 고르면, AI가 카테고리·마감·반복을 정리해 미리보기로 보여 줘요. 고른 것만 할 일로 가져오고, 미리 알림은 읽기만 해서 지우거나 바꾸지 않아요.
+핵심 답 Aria 설정 › 연결 › 가져오기에서 ‘Apple 미리 알림 가져오기’를 누르고 목록을 고르면, AI가 카테고리·마감·반복을 정리해 미리보기로 보여 줘요. 고른 것만 할 일로 가져오고, 미리 알림은 읽기만 해서 지우거나 바꾸지 않아요.
 
 
 ### 아이패드 플래너 앱 추천 — 손글씨형 vs 할 일·캘린더형
@@ -623,7 +623,7 @@ A. 아이폰 설정 앱 › 사운드 및 햅틱 › ‘미리 알림 경고’�
 
 
 **Q. 미리 알림이 캘린더에 보이나요?**  
-A. 네. 날짜가 있는 미리 알림은 캘린더 앱에서도 보고 만들고 완료할 수 있어요. 캘린더와 할 일을 한 화면에서 시간표로 다루고 싶다면 할 일 앱도 함께 보세요.
+A. 네. 날짜가 있는 미리 알림은 캘린더 앱에서도 보고 만들고 완료할 수 있어요. 켜는 순서와 안 보일 때 볼 곳은 캘린더에서 미리 알림 보기에 있어요. 캘린더와 할 일을 한 화면에서 시간표로 다루고 싶다면 할 일 앱도 함께 보세요.
 
 
 ### 아이폰 할 일 알림, Aria로 놓치지 않게 맞추기
@@ -905,7 +905,7 @@ A. 이 글의 1·3·7일은 많이 쓰는 예시예요. 과목과 시험까지 �
 - 마지막 확인 2026-12-23 · Aria 1.1.6 기준 · 립슨 작성
 
 
-핵심 답 틱틱을 떠나는 이유가 ‘기능이 많아서’라면 단순한 미리 알림·Things 3, ‘입력이 번거로워서’라면 한 문장으로 넣는 AI 비서형, ‘윈도우 PC에서도 써야 해서’라면 Microsoft To Do·Todoist가 후보예요. 뽀모도로·습관 기록·여러 운영체제 지원이 꼭 필요하다면 틱틱을 계속 쓰는 편이 나을 수 있어요.
+핵심 답 틱틱을 떠나는 이유가 ‘기능이 많아서’라면 단순한 미리 알림·Things 3, ‘입력이 번거로워서’라면 한 문장으로 넣는 AI 비서형, ‘윈도우 PC에서도 써야 해서’라면 Todoist가 후보예요. 뽀모도로·습관 기록·여러 운영체제 지원이 꼭 필요하다면 틱틱을 계속 쓰는 편이 나을 수 있어요.
 
 
 **Q. 틱틱 무료와 유료는 무엇이 다른가요?**  
@@ -947,11 +947,11 @@ A. 돼요. 세로 시간 칸이 있는 플래너에 형광펜으로 블록을 �
 - 마지막 확인 2026-12-23 · Aria 1.1.6 기준 · 립슨 작성
 
 
-핵심 답 애플 기기만 쓰고 가볍게 시작하려면 기본 앱인 미리 알림, 윈도우 PC나 안드로이드 폰도 함께 쓰면 Microsoft To Do·Google Tasks·Todoist·TickTick처럼 여러 운영체제에서 되는 앱이 맞아요. 말 한 문장을 할 일과 일정으로 나눠 담길 원하면 Aria 같은 AI 비서형을 보세요. 고를 때는 쓰는 기기, 무료 범위, 넣는 방식 세 가지를 먼저 보면 돼요.
+핵심 답 애플 기기만 쓰고 가볍게 시작하려면 기본 앱인 미리 알림, 윈도우 PC나 안드로이드 폰도 함께 쓰면 Google Tasks·Todoist·TickTick처럼 여러 운영체제에서 되는 앱이 맞아요. 말 한 문장을 할 일과 일정으로 나눠 담길 원하면 Aria 같은 AI 비서형을 보세요. 고를 때는 쓰는 기기, 무료 범위, 넣는 방식 세 가지를 먼저 보면 돼요.
 
 
 **Q. 무료로 쓸 수 있는 투두리스트 앱은 무엇이 있나요?**  
-A. 이 글의 7개 앱은 모두 무료로 받을 수 있어요(미리 알림은 아이폰 기본 앱). Todoist·TickTick·Aria는 무료로 쓰다가 구독으로 기능을 더하는 방식이고, Microsoft To Do는 App Store 설명에 모든 기기에서 무료로 쓸 수 있다고 적혀 있어요(2026년 10월 기준).
+A. 이 글의 7개 앱은 모두 무료로 받을 수 있어요(미리 알림은 아이폰 기본 앱). Todoist·TickTick·Aria는 무료로 쓰다가 구독으로 기능을 더하는 방식이고, Microsoft To Do는 App Store 설명에 모든 기기에서 무료로 쓸 수 있다고 적혀 있어요(2026년 10월 기준). 다만 Microsoft To Do 앱은 2027년 6월 30일에 끝나요.
 
 
 **Q. 할 일 앱과 캘린더 앱은 따로 써야 하나요?**  
@@ -959,7 +959,7 @@ A. 할 일이 적으면 따로 써도 괜찮아요. 시간이 드는 할 일을 
 
 
 **Q. 아이폰과 윈도우 PC에서 같이 쓰려면?**  
-A. 윈도우 앱이 있는 Microsoft To Do·TickTick이나, 브라우저로 쓸 수 있는 Todoist·Google Tasks를 보세요. Aria는 윈도우를 지원하지 않아요.
+A. 윈도우 앱이 있는 TickTick이나, 브라우저로 쓸 수 있는 Todoist·Google Tasks를 보세요. Aria는 윈도우를 지원하지 않아요.
 
 
 ### 아이폰 할 일 앱으로 Aria 쓰기 — 투두리스트 기능 정리
@@ -998,7 +998,7 @@ A. 여러 사람이 진행 상황을 함께 보는 일이라면 표가 편해요
 - 마지막 확인 2026-10-22 · Aria 1.1.6 기준 · 립슨 작성
 
 
-핵심 답 Todoist는 프로젝트·라벨로 일을 쌓아 가는 데 강해서, 개인 할 일을 하루 단위로만 챙기려는 사람에겐 구조가 무겁게 느껴질 수 있어요. 애플 기기만 쓰면 미리 알림·Things 3, 윈도우 PC도 함께 쓰면 Microsoft To Do, 입력부터 줄이고 싶다면 말로 넣는 AI 비서형이 대안이에요. 팀 협업이 중심이라면 Todoist를 계속 쓰는 편이 맞아요.
+핵심 답 Todoist는 프로젝트·라벨로 일을 쌓아 가는 데 강해서, 개인 할 일을 하루 단위로만 챙기려는 사람에겐 구조가 무겁게 느껴질 수 있어요. 애플 기기만 쓰면 미리 알림·Things 3, 윈도우 PC도 함께 쓰면 TickTick, 입력부터 줄이고 싶다면 말로 넣는 AI 비서형이 대안이에요. 팀 협업이 중심이라면 Todoist를 계속 쓰는 편이 맞아요.
 
 
 **Q. Todoist 무료 플랜에서 알림이 되나요?**  
@@ -1140,7 +1140,7 @@ A. 네. 적을 때는 가리지 마세요. 나눌 때 할 수 있는 행동이 �
 
 
 **Q. 줄이 서른 개가 넘으면 어떻게 해요?**  
-A. 오늘 할 세 가지만 먼저 고르고 멈춰도 돼요.
+A. 오늘 할 세 가지만 먼저 고르고 멈춰도 돼요. 예전부터 밀린 일이 대부분이라면 밀린 할 일을 줄이는 순서가 더 맞아요.
 
 
 **Q. AI에 동의하지 않아도 여러 개를 나눠 넣을 수 있어요?**  
@@ -1541,6 +1541,252 @@ A. 바로 가져오는 기능은 없어요. 남은 할 일을 복사해 Aria 채
 
 **Q. Aria는 AI 없이도 써요?**  
 A. 네. 1.3.2부터 AI에 동의하지 않아도 할 일과 일정을 써요. 이때는 말로 나눠 담기 대신 직접 적어요.
+
+
+### 마이크로소프트 투두가 끝나면 내 할 일은 어떻게 옮겨요?
+
+- URL: https://letsaria.com/ko/guide/microsoft-to-do-shutting-down/
+- 마지막 확인 2026-12-28 · Aria 1.3.2(iPhone · iPad) 기준 · 립슨 작성
+
+
+핵심 답 Microsoft To Do 앱은 2027년 6월 30일에 끝나고, 할 일은 저절로 옮겨지지 않아요. 지금은 남길 목록을 고르고 사본을 하나 만든 다음, 새 앱에 목록 하나만 먼저 옮겨 보세요. 마이크로소프트가 약속한 내보내기는 2026년 12월 28일에 아직 방법이 나오지 않았어요.
+
+
+**Q. 2027년 6월 30일이 지나면 할 일이 바로 지워져요?**  
+A. 그날 지운다고 정해진 것은 아니에요. 마이크로소프트는 앱 종료와 자료 보관을 따로 본다고 적었어요. 하지만 앱에서 볼 수 없게 되니, 필요한 목록은 그 전에 꺼내 두는 편이 안전해요.
+
+
+**Q. Outlook의 할 일도 함께 없어져요?**  
+A. 클래식 Outlook의 작업 기능은 별개라서 계속 쓸 수 있고 Exchange와 동기화된다고 안내돼 있어요. Outlook 안에서 열리는 To Do 화면은 이것과 달라요. Microsoft 365의 다른 앱에서 To Do를 여는 메뉴는 앞으로 바뀌고, 자세한 안내는 나중에 나온다고 해요.
+
+
+**Q. 공유 목록은 어떻게 옮겨요?**  
+A. 함께 쓰는 사람을 새 앱에 다시 초대해야 해요. Planner로는 공유 목록의 구성원과 담당이 넘어가지 않고, Todoist 가져오기도 공유 목록을 개인 프로젝트로 바꿔요. 새 앱을 고르기 전에 함께 쓰는 사람과 먼저 정하세요.
+
+
+**Q. 내보내기가 나올 때까지 그냥 기다려도 돼요?**  
+A. 할 일이 몇 개뿐이면 괜찮아요. 반복 할 일이나 목록이 많다면 지금 사본을 만들고 목록 하나를 시험해 두세요. 옮길 때 무엇을 볼지는 할 일 앱 옮기기 점검표에 있어요.
+
+
+### 할 일 앱을 바꾸면 마감, 반복, 하위 할 일이 그대로 옮겨져요?
+
+- URL: https://letsaria.com/ko/guide/switch-todo-apps-checklist/
+- 마지막 확인 2026-12-28 · Aria 1.3.2(iPhone · iPad) 기준 · 립슨 작성
+
+
+핵심 답 전부 그대로 옮겨지는 경우는 드물어요. 제목과 날짜는 대개 넘어오지만 반복, 하위 할 일, 태그, 파일은 어느 앱에서 어느 앱으로 가느냐에 따라 달라요. 시험용 목록 하나를 먼저 옮겨 일곱 가지를 확인하고, 괜찮으면 두 주 동안 두 앱을 겹쳐 쓴 뒤에 완전히 바꾸세요.
+
+
+**Q. 가져오기를 하면 옛 앱의 할 일이 지워져요?**  
+A. 이 글의 두 표에 있는 가져오기는 모두 복사라서 원래 목록이 남아요. 하지만 Things의 미리 알림 수신함처럼 하나씩 가져오면서 원본을 지우는 방식도 있고, 동기화는 한쪽에서 지우면 다른 쪽도 지워질 수 있어요. 자세한 차이는 가져오기와 동기화 비교에 있어요.
+
+
+**Q. 같은 목록을 두 번 가져오면 어떻게 돼요?**  
+A. 앱마다 달라요. Todoist의 To Do 가져오기는 같은 목록을 다시 고르면 할 일을 한 벌 더 만들어요. Aria는 이미 가져온 미리 알림을 빼고 보여 줘요. 다시 가져오기 전에 시험 목록으로 확인하는 편이 안전해요.
+
+
+**Q. 반복 할 일은 왜 자주 깨져요?**  
+A. 앱마다 고를 수 있는 규칙이 달라서예요. ‘매달 둘째 화요일’이나 ‘끝낸 날부터 5일 뒤’를 표현할 칸이 새 앱에 없으면 간단한 규칙이나 한 번짜리로 바뀌어요. 반복 할 일만 따로 세어 두고, 옮긴 뒤에 하나씩 다음 날짜를 보세요.
+
+
+**Q. 몇 개까지는 손으로 옮기는 게 나아요?**  
+A. 정해진 숫자는 없어요. 한자리에 앉아 다 적을 수 있을 만큼이면 손으로 옮기는 편이 오히려 깔끔해요. 옮기면서 이제 안 할 일을 버릴 수 있으니까요.
+
+
+### 가져오기와 동기화는 어떻게 달라요? 한쪽에서 지우면 다른 쪽도 지워져요?
+
+- URL: https://letsaria.com/ko/guide/import-vs-sync/
+- 마지막 확인 2026-12-28 · Aria 1.3.2(iPhone · iPad) 기준 · 립슨 작성
+
+
+핵심 답 가져오기는 그때의 목록을 한 번 베끼는 것이라, 그 뒤에 한쪽에서 지워도 다른 쪽에는 남아요. 동기화는 양쪽을 계속 맞추는 것이라, 한쪽에서 지우면 보통 다른 쪽에서도 지워져요. 다만 가져온 뒤 원본을 지우는 앱도 있으니, 버려도 되는 목록으로 먼저 시험하세요.
+
+
+**Q. 동기화하다가 실수로 지웠어요. 되살릴 수 있나요?**  
+A. 먼저 동기화를 꺼서 더 퍼지지 않게 한 다음, 두 앱의 휴지통을 모두 보세요. Apple 미리 알림은 지운 항목을 30일 안에 「최근 삭제된 항목」에서 되살릴 수 있다고 Apple이 안내해요.
+
+
+**Q. 앱을 지우면 할 일도 지워져요?**  
+A. 앱을 지우는 것과 할 일을 지우는 것은 달라요. 같은 자료를 함께 쓰던 앱이라면 원래 목록은 남아요. 할 일을 기기 안에만 두는 앱은 앱과 함께 없어질 수 있으니, 어디에 저장되는지 먼저 확인하세요.
+
+
+**Q. 가져오기를 두 번 하면 두 개씩 생겨요?**  
+A. 앱마다 달라요. 시험용 목록을 두 번 가져와 보면 바로 알 수 있어요. Aria는 이미 가져온 미리 알림을 빼고 보여 줘요.
+
+
+**Q. 같은 목록을 동기화 앱 두 개에 연결해도 돼요?**  
+A. 권하지 않아요. 두 앱이 서로 고친 것을 다시 주고받으면 같은 할 일이 겹치거나 옛 내용으로 돌아갈 수 있어요. 한 목록에는 하나만 연결하세요.
+
+
+### 밀린 할 일이 수십 개일 때 무엇부터 지우고 무엇을 남겨요?
+
+- URL: https://letsaria.com/ko/guide/overdue-tasks-reset/
+- 마지막 확인 2026-12-28 · Aria 1.3.2(iPhone · iPad) 기준 · 립슨 작성
+
+
+핵심 답 먼저 돈, 건강, 기다리는 사람, 정해진 기한이 걸린 일만 골라 남기세요. 이미 끝났거나 지금이라면 다시 적지 않을 일은 지우고, 나머지는 날짜를 새로 잡거나 날짜 없는 「언젠가」로 보내요. 오늘 할 일은 셋까지만 두면 돼요.
+
+
+**Q. 전부 지우고 새로 시작해도 돼요?**  
+A. 돈, 건강, 기다리는 사람, 정해진 기한이 걸린 일만 먼저 건져 두었다면 괜찮아요. 그래도 불안하면 지우는 대신 「옛 목록」으로 옮기고 한 달 뒤에 지우세요.
+
+
+**Q. 전부 오늘로 옮기면 안 돼요?**  
+A. 오늘 다 할 수 있는 양일 때만 괜찮아요. 그렇지 않으면 내일 같은 목록이 다시 밀려요. 오늘은 셋까지만 두고, 다 끝내면 하나씩 더 꺼내세요.
+
+
+**Q. 몇 번 미루면 지워야 해요?**  
+A. 정해진 숫자는 없어요. 이 글에서는 세 번을 기준으로 삼기를 권해요. 세 번 미뤘다면 날짜를 또 옮기지 말고 더 작게 쪼개거나, 부탁하거나, 지우는 것 중에 하나를 고르세요.
+
+
+**Q. 새 앱으로 바꾸면서 정리하는 게 나아요?**  
+A. 정리를 먼저 하는 편이 나아요. 밀린 일까지 옮기면 새 앱도 첫날부터 빨간 목록이 돼요.
+
+
+### 매월 말일 반복은 어떻게 해요? 31일로 해 두면 2월은요?
+
+- URL: https://letsaria.com/ko/guide/repeat-last-day-of-month/
+- 마지막 확인 2026-12-28 · Aria 1.3.2(iPhone, iPad) 기준 · 립슨 작성
+
+
+핵심 답 아이폰 캘린더와 미리 알림에서는 ‘반복’의 ‘사용자화’로 들어가 ‘마지막’과 ‘날’을 고르면 매달 말일에 반복돼요. 같은 화면에서 숫자 31을 고르면 2월, 4월처럼 31일이 없는 달은 통째로 건너뛰어요.
+
+
+**Q. 윤년 2월에는 며칠에 와요?**  
+A. 29일에 와요. 아이폰 캘린더에서 ‘마지막’ + ‘날’로 만든 반복을 2028년까지 넘겨 보니 2월 29일에 있었어요.
+
+
+**Q. 숫자 29나 30을 골라도 빠지는 달이 있어요?**  
+A. 있어요. 숫자로 고르면 그날이 있는 달에만 와요. 30은 2월마다, 29는 윤년이 아닌 2월에 빠져요.
+
+
+**Q. 말일 하루 전으로도 반복할 수 있어요?**  
+A. 아이폰 캘린더의 ‘조건 지정…’에는 ‘끝에서 두 번째’도 있어요. ‘날’과 함께 고르면 말일 하루 전이 돼요. 1월이면 30일, 4월이면 29일이에요.
+
+
+**Q. 자동이체를 걸어 뒀어도 알림이 필요해요?**  
+A. 통장에 돈이 늘 넉넉하다면 없어도 돼요. 월급날과 말일 사이에 잔액이 자주 줄어든다면 이틀 전 알림 하나가 도움이 돼요.
+
+
+### 앱에 캘린더 접근을 허용하면 무엇을 볼 수 있나요?
+
+- URL: https://letsaria.com/ko/guide/calendar-access-privacy/
+- 마지막 확인 2026-12-28 · Aria 1.3.2(iPhone, iPad) 기준 · 립슨 작성
+
+
+핵심 답 ‘전체 접근’을 허용하면 앱이 아이폰 캘린더의 모든 일정을 읽고, 고치고, 지울 수 있어요. ‘이벤트 추가만’을 고르면 새 일정을 넣을 수만 있고, 이미 있는 일정은 하나도 볼 수 없어요.
+
+
+**Q. 캘린더를 허용하면 미리 알림도 함께 열려요?**  
+A. 아니요. 따로 허용해요. 설정의 ‘개인정보 보호 및 보안’에도 캘린더와 미리 알림이 따로 있어요.
+
+
+**Q. 앱이 언제 캘린더를 봤는지 알 수 있어요?**  
+A. ‘앱 개인정보 보호 리포트’를 켜면 앱이 지난 7일 동안 위치, 사진, 연락처 등에 접근한 때와 연결한 인터넷 주소를 볼 수 있어요. 캘린더를 읽은 기록도 나오는지는 애플의 설명에서 못 찾았으니, 나온다고 기대하지는 마세요.
+
+
+**Q. Mac에서도 따로 정해요?**  
+A. 네. 시스템 설정의 개인정보 보호 및 보안에서 캘린더를 누르고 앱마다 켜거나 꺼요. 켠 앱은 옵션에서 전체 접근과 추가만 가운데 고를 수 있어요.
+
+
+**Q. 챗GPT 같은 AI에 할 일 앱을 연결하는 것도 같은 권한이에요?**  
+A. 아니요. 그것은 아이폰 권한이 아니라 두 서비스의 계정을 잇는 일이에요. 무엇을 보고 어디서 끊는지는 챗GPT나 클로드에 할 일 앱을 연결하면 글에 따로 적었어요.
+
+
+### 챗GPT나 클로드에 할 일 앱을 연결하면 무엇을 볼 수 있어요?
+
+- URL: https://letsaria.com/ko/guide/connect-chatgpt-to-do-list/
+- 마지막 확인 2026-12-28 · Aria 1.3.2(iPhone · iPad) 기준 · 립슨 작성
+
+
+핵심 답 앱마다 다르지만, 허락하면 대개 할 일의 제목과 날짜, 메모, 목록을 두루 읽고 고치는 일까지 할 수 있어요. 연결하기 전에 세 가지를 보세요. 읽기만 되게 할 수 있는지, 지울 수도 있는지, 어디서 끊는지예요.
+
+
+**Q. 챗GPT가 아이폰 미리 알림도 볼 수 있어요?**  
+A. 허락하면 볼 수 있어요. 아이폰의 챗GPT 앱에서 미리 알림 플러그인을 쓰면 미리 알림을 찾고, 만들고, 고치고, 지울 수 있어요. 아이폰 설정 › 개인정보 보호 및 보안 › 미리 알림에서 끌 수 있어요.
+
+
+**Q. 연결을 끊으면 지난 대화에 있던 할 일도 지워져요?**  
+A. 챗GPT에서는 저절로 지워지지 않아요. 새로 읽는 일이 멈출 뿐이라 지난 대화와 메모리는 따로 지워야 해요.
+
+
+**Q. 연결하는 데 돈이 들어요?**  
+A. 앱마다 달라요. Remember The Milk는 유료인 Pro 계정이 있어야 하고, Any.do는 모든 요금제에서 된다고 해요. AI 앱의 요금제에 따라 안 될 수도 있으니 두 곳의 안내를 함께 보세요.
+
+
+**Q. 다른 곳에서 만든 연결 도구를 써도 돼요?**  
+A. 공식 연결이 있으면 그쪽을 쓰세요. Things는 자료를 직접 고치는 비공식 도구 때문에 자료가 깨지거나 사라진 일이 있었다고 알려요.
+
+
+### 아이폰 캘린더에서 미리 알림도 같이 보려면?
+
+- URL: https://letsaria.com/ko/guide/reminders-in-calendar-app/
+- 마지막 확인 2026-12-28 · Aria 1.3.2(iPhone · iPad) 기준 · 립슨 작성
+
+
+핵심 답 캘린더 앱에서 화면 아래 ‘캘린더’ 버튼을 누르고 ‘예정된 미리 알림’을 고르면 돼요. iOS 18부터 되고, 날짜를 정한 미리 알림이 일정 옆에 나와요. 날짜가 없는 할 일은 미리 알림 앱에서 봐요.
+
+
+**Q. 캘린더에서 미리 알림을 숨기면 지워져요?**  
+A. 아니요. ‘예정된 미리 알림’을 해제하면 캘린더에서만 안 보여요. 미리 알림 앱에는 그대로 있어요. 다만 캘린더에서 ‘미리 알림 삭제’를 누르면 진짜로 지워져요.
+
+
+**Q. Mac 캘린더에서도 미리 알림을 볼 수 있어요?**  
+A. 돼요. Mac 캘린더 앱의 왼쪽 캘린더 목록에서 ‘예정된 미리 알림’을 골라요. 목록이 안 보이면 메뉴에서 보기 › 캘린더 목록 보기를 눌러요.
+
+
+**Q. 미리 알림을 캘린더 일정으로 바꿔야 해요?**  
+A. 바꾸지 않아도 돼요. 누구를 만나거나 어디에 있어야 하면 일정, 끝냈다고 표시할 일이면 미리 알림이 맞아요. 둘은 한 화면에 함께 보여요.
+
+
+### 캘린더, 할 일, 루틴, 알람 중 어디에 적어야 해요?
+
+- URL: https://letsaria.com/ko/guide/calendar-task-routine-or-alarm/
+- 마지막 확인 2026-12-28 · Aria 1.3.2(iPhone · iPad) 기준 · 립슨 작성
+
+
+핵심 답 정해진 시각에 사람이나 자리가 기다리면 캘린더, 끝내면 사라질 일은 할 일, 하루 빠져도 되는 되풀이는 루틴에 적어요. 알람은 적는 자리가 아니라, 그 시각에 바로 움직여야 하는 것에만 덧붙이는 소리예요.
+
+
+**Q. 같은 일을 캘린더와 할 일에 둘 다 적어도 돼요?**  
+A. 한 곳에만 적는 편이 좋아요. 시간이 바뀌면 두 곳을 고쳐야 하고, 한쪽만 고치면 어느 것이 맞는지 알 수 없어요. 보고서처럼 마감도 있고 쓸 시간도 필요하면, 마감은 할 일에 적고 캘린더에는 쓸 시간만 잡아요.
+
+
+**Q. 할 일에 시각을 정하면 캘린더로 옮겨야 해요?**  
+A. 아니요. 그 시각에 못 해도 저녁에 할 수 있다면 그대로 할 일이에요. 시작 시간과 마감을 어떻게 다르게 적는지는 시작 시간, 마감, 알림 시각 글에서 볼 수 있어요.
+
+
+**Q. 생일은 어디에 적어요?**  
+A. 생일은 캘린더에 매년 반복하는 종일 일정으로 적고, 「선물 사기」는 일주일 전 할 일로 따로 적어요. 생일 당일에 알림이 와도 선물을 사기에는 늦어요.
+
+
+**Q. 알람은 몇 개가 알맞아요?**  
+A. 정해진 수는 없어요. 울렸을 때 바로 몸을 움직이는 것만 남기세요. 어떤 일에 알람이 필요한지는 알람과 알림을 가르는 글에 표로 있어요.
+
+
+### 이사 준비는 8주 전부터 무엇을 언제 해요?
+
+- URL: https://letsaria.com/ko/guide/moving-house-checklist/
+- 마지막 확인 2026-12-28 · Aria 1.3.2(iPhone · iPad) 기준 · 립슨 작성
+
+
+핵심 답 8주 전에는 이삿날을 정하고 이사업체 견적을 받고, 2주 전에는 엘리베이터와 도시가스를 예약하고, 하루 전에는 첫날 쓸 가방을 싸요. 이삿날에는 계량기와 빈집을 사진으로 남기고 관리비를 정산한 뒤 전입신고까지 마쳐요. 세 들어 산다면 확정일자도 같은 날 챙기세요.
+
+
+**Q. 전입신고를 이사하기 전에 미리 해도 돼요?**  
+A. 전입신고는 새 집에 들어간 뒤에 하는 신고예요. 법은 새 거주지에 전입한 날부터 14일 안에 하도록 정해요. 미리 할 수 있는 것은 신분증과 계약서를 가방에 넣어 두는 일이에요.
+
+
+**Q. 이사하면 자동차 주소도 따로 바꿔야 해요?**  
+A. 개인 소유 자동차는 전입신고를 했다면 변경등록을 따로 하지 않아도 돼요. 다만 번호판에 「서울」처럼 지역 이름이 있는 옛 차를 다른 특별시, 광역시, 도로 옮기면 따로 신청해야 해요. 보험사에 등록한 주소는 따로 확인하세요.
+
+
+**Q. 옛집으로 오는 우편물은 어떻게 해요?**  
+A. 우체국의 주거이전 우편물 전송서비스를 신청하면 새 주소로 보내 줘요. 3개월 단위이고, 지역에 따라 요금이 있을 수 있어요. 카드사나 은행에 등록된 주소까지 바꿔 주지는 않으니 그동안 하나씩 바꾸세요.
+
+
+**Q. 아이 전학은 언제 준비해요?**  
+A. 날짜가 정해지면 지금 학교에 먼저 알려요. 초등학생은 전입신고를 할 때 주민센터에서 취학아동 전입통지서를 받아 새 학교에 내요. 중학생과 고등학생은 교육청에서 학교를 배정해요. 일반 고등학교는 학군이나 시·도가 바뀌는 이사일 때만 전학할 수 있어요.
 
 
 ## 정책 · 지원
@@ -1996,7 +2242,7 @@ A. Yes. Allow calendar access and events from the calendars on your iPhone, such
 
 
 **Q. Can I move my tasks over from Apple Reminders?**  
-A. Yes. Go to Settings › General › Import and choose Import Apple Reminders. Aria only reads your reminders; it does not delete or change them. The steps are in Move tasks from Apple Reminders to Aria.
+A. Yes. Go to Settings › Connections › Import and choose Import Apple Reminders. Aria only reads your reminders; it does not delete or change them. The steps are in Move tasks from Apple Reminders to Aria.
 
 
 **Q. Will alerts ring in silent mode?**  
@@ -2084,7 +2330,7 @@ A. Look for three things: a fast single place to capture (capture), a way to bre
 - Last checked 2026-10-17 · Based on Aria 1.1.4 · Written by LIPSON, the maker of Aria.
 
 
-Key answer In Aria, go to Settings, General, Import, tap Import Apple Reminders, and pick your lists. The AI sorts categories, due dates and repeats into a preview, and only the items you choose are imported as tasks. Aria only reads Reminders, so nothing is deleted or changed there.
+Key answer In Aria, go to Settings, Connections, Import, tap Import Apple Reminders, and pick your lists. The AI sorts categories, due dates and repeats into a preview, and only the items you choose are imported as tasks. Aria only reads Reminders, so nothing is deleted or changed there.
 
 
 ### iPad Planner Apps: Handwritten Digital Planner vs. Task and Calendar App
@@ -2189,7 +2435,7 @@ A. Yes. On your iPhone, open Settings › Sounds & Haptics and change Reminder A
 
 
 **Q. Do reminders show up in the Calendar app?**  
-A. Yes. Reminders with a date can be viewed, created and completed in the Calendar app too. If you want to handle events and tasks on one timetable, also look at a to-do app.
+A. Yes. Reminders with a date can be viewed, created and completed in the Calendar app too. For the steps, and what to check when they don’t show up, see showing reminders in Calendar. If you want to handle events and tasks on one timetable, also look at a to-do app.
 
 
 ### iPhone To-Do Reminders That Actually Ring, Even on Silent
@@ -2483,7 +2729,7 @@ Key answer To use your Aria records on several devices, sign in with Apple using
 - Last checked 2026-12-23 · Based on Aria 1.1.4 · Written by LIPSON, the maker of Aria
 
 
-Key answer If you are leaving TickTick because it has too many features, look at Reminders or Things 3. If typing tasks is a chore, look at an AI assistant that takes one sentence (Aria). If you also need Windows, look at Microsoft To Do or Todoist. If you need a Pomodoro timer, a habit tracker or many operating systems, you may be better off staying with TickTick.
+Key answer If you are leaving TickTick because it has too many features, look at Reminders or Things 3. If typing tasks is a chore, look at an AI assistant that takes one sentence (Aria). If you also need Windows, look at Todoist. If you need a Pomodoro timer, a habit tracker or many operating systems, you may be better off staying with TickTick.
 
 
 **Q. What is the difference between TickTick free and paid?**  
@@ -2525,11 +2771,11 @@ A. Yes. Shade blocks with a highlighter in a planner with vertical time slots an
 - Last checked 2026-12-23 · Aria 1.1.4 · Written by LIPSON
 
 
-Key answer If you only use Apple devices and want something light, start with the built-in Reminders app. If you also use a Windows PC or an Android phone, choose a cross-platform app such as Microsoft To Do, Google Tasks, Todoist or TickTick. If you want one spoken sentence split into tasks and events, look at an AI assistant app like Aria. Start by checking your devices, the free tier and how you add tasks.
+Key answer If you only use Apple devices and want something light, start with the built-in Reminders app. If you also use a Windows PC or an Android phone, choose a cross-platform app such as Google Tasks, Todoist or TickTick. If you want one spoken sentence split into tasks and events, look at an AI assistant app like Aria. Start by checking your devices, the free tier and how you add tasks.
 
 
 **Q. Which free to-do list apps are there?**  
-A. All six apps in this guide are free to download (Reminders is built into iPhone). Todoist, TickTick and Aria let you start free and add features with a subscription, and Microsoft To Do's App Store listing says it is free on all your devices (as of October 2026).
+A. All six apps in this guide are free to download (Reminders is built into iPhone). Todoist, TickTick and Aria let you start free and add features with a subscription, and Microsoft To Do's App Store listing says it is free on all your devices (as of October 2026). The Microsoft To Do apps retire on June 30, 2027.
 
 
 **Q. Do I need separate task and calendar apps?**  
@@ -2537,7 +2783,7 @@ A. If you have few tasks, separate apps are fine. If you want to place tasks tha
 
 
 **Q. How do I use it on both iPhone and a Windows PC?**  
-A. Look at Microsoft To Do or TickTick, which have Windows apps, or Todoist or Google Tasks, which you can also use in a browser. Aria does not support Windows.
+A. Look at TickTick, which has a Windows app, or Todoist or Google Tasks, which you can also use in a browser. Aria does not support Windows.
 
 
 ### To-Do List App for iPhone: Today, Upcoming, Repeats and Subtasks
@@ -2558,7 +2804,7 @@ A. Yes. Aria supports repeating tasks, and a routine is a good fit for things yo
 
 
 **Q. Can I move my existing reminders into Aria?**  
-A. Yes. Use Settings › General › Import › Import Apple Reminders. See Move tasks from Apple Reminders to Aria.
+A. Yes. Use Settings › Connections › Import › Import Apple Reminders. See Move tasks from Apple Reminders to Aria.
 
 
 ### How to Write a To-Do List You Will Actually Finish
@@ -2588,7 +2834,7 @@ A. A table is handy when several people track progress together. For your own da
 - Last checked 2026-10-17 · Aria 1.1.4 · Written by LIPSON
 
 
-Key answer Todoist is strong at stacking work in projects and labels, so it can feel heavy if you just manage personal tasks day by day. If you use only Apple devices, look at Reminders or Things 3; if you also use a Windows PC, Microsoft To Do; and if you want to cut down on typing, an AI assistant you can talk to. If team collaboration is central, staying with Todoist is the better fit.
+Key answer Todoist is strong at stacking work in projects and labels, so it can feel heavy if you just manage personal tasks day by day. If you use only Apple devices, look at Reminders or Things 3; if you also use a Windows PC, TickTick; and if you want to cut down on typing, an AI assistant you can talk to. If team collaboration is central, staying with Todoist is the better fit.
 
 
 **Q. Do reminders work on the Todoist free plan?**  
@@ -2730,7 +2976,7 @@ A. Yes, don’t filter while you write. When you sort, turn a worry into a task 
 
 
 **Q. What if I end up with 30 lines?**  
-A. Pick three for today and stop there if you like.
+A. Pick three for today and stop there if you like. If most of them are old and overdue, clearing overdue tasks is the better place to start.
 
 
 **Q. Can I split a list in Aria without AI?**  
@@ -3131,6 +3377,252 @@ A. There is no direct import. Copy your open to-dos, paste them into Aria’s ch
 
 **Q. Can I use Things and Aria together?**  
 A. You can, but they don’t sync with each other, so keep each to-do in only one of them. A split that can work is long projects in Things, and appointments and routines in Aria. If you catch yourself copying items across, pick one.
+
+
+### Microsoft To Do is shutting down. How do I move my lists on iPhone?
+
+- URL: https://letsaria.com/en/guide/microsoft-to-do-shutting-down/
+- Last checked 2026-12-28 · Based on Aria 1.3.2 (iPhone and iPad) · Written by LIPSON, the maker of Aria
+
+
+Key answer The Microsoft To Do apps retire on June 30, 2027, and nothing moves for you. Decide which lists you still need, save a copy, then try one list in a new app before you move the rest. Microsoft has promised an export tool, but as of December 28, 2026 it hasn’t published how it will work.
+
+
+**Q. Will my tasks be deleted on June 30, 2027?**  
+A. Not automatically, according to Microsoft. It treats data retention separately from the app’s retirement. You won’t be able to open the tasks in a To Do app, though, so get what you need out before then.
+
+
+**Q. Is Outlook losing its tasks too?**  
+A. Classic Outlook’s own Tasks feature is separate. Microsoft says it will keep working and syncing with Exchange. The To Do view inside Outlook isn’t the same thing. Microsoft says its To Do entry points across Microsoft 365 will change, with details to come.
+
+
+**Q. What happens to lists I share with my family?**  
+A. You’ll need to invite everyone again in the new app. Shared-list membership doesn’t transfer to Planner, and Todoist’s importer turns shared lists into personal projects. Agree on the app together before anyone moves.
+
+
+**Q. Can I just wait for the export tool?**  
+A. If you only have a handful of tasks, sure. If you depend on repeats or have many lists, save a copy and test one list now. Our checklist for switching to-do apps shows what to look for.
+
+
+### Will my due dates, repeats and subtasks survive if I switch to-do apps?
+
+- URL: https://letsaria.com/en/guide/switch-todo-apps-checklist/
+- Last checked 2026-12-28 · Based on Aria 1.3.2 (iPhone and iPad) · Written by LIPSON, the maker of Aria
+
+
+Key answer Rarely all of them. Titles and dates usually come across, but repeats, subtasks, tags and files depend on which two apps you’re moving between. Import a seven-task test list first, see what breaks, and run both apps side by side for two weeks before you let the old one go.
+
+
+**Q. Does importing delete tasks from my old app?**  
+A. Not with the imports in the two tables above. Each one makes a copy and leaves the original alone. Some other routes don’t. The Reminders Inbox in Things brings tasks in one by one and deletes the originals, and with sync, deleting a task on one side can delete it on the other. Our guide to import vs. sync covers the difference.
+
+
+**Q. What happens if I import the same list twice?**  
+A. It depends on the app. Todoist’s To Do importer makes a second copy of every task if you select a list again. Aria skips reminders it has already imported. If you’re not sure, try it with your test list.
+
+
+**Q. Why do repeating tasks break so often?**  
+A. Every app has its own set of repeat rules. If the new app has no way to say “second Tuesday” or “5 days after I finish”, the task becomes a simpler repeat or a one-off. Count your repeating tasks before you move, then check the next date on each one afterwards.
+
+
+**Q. Is it better to just retype everything?**  
+A. If you can do it in one sitting, often yes. Retyping makes you decide whether each task still matters, and you’ll probably drop a few.
+
+
+### Import or sync: if I delete a task in one app, does it disappear in the other?
+
+- URL: https://letsaria.com/en/guide/import-vs-sync/
+- Last checked 2026-12-28 · Based on Aria 1.3.2 (iPhone and iPad) · Written by Lipson, the maker of Aria
+
+
+Key answer With an import, no: you made a one-time copy, so deleting a task in one app leaves the other copy alone. With a two-way sync, usually yes, because the apps keep matching each other. Some “imports” also delete the original, so try it on a throwaway list first.
+
+
+**Q. I deleted something by accident and it synced. Can I get it back?**  
+A. Turn sync off first so nothing else spreads, then check the trash in both apps. Apple says you can recover a deleted reminder within 30 days from Recently Deleted.
+
+
+**Q. If I delete the app, do I lose the tasks?**  
+A. Removing an app isn’t the same as deleting its tasks. If it was showing data that belongs to another app, that data stays put. If it stored everything only on your phone, the tasks may go with it, so find out where they’re kept first.
+
+
+**Q. Will importing twice give me duplicates?**  
+A. It depends on the app. Import your test list twice and you’ll know. Aria leaves out reminders you’ve already imported.
+
+
+**Q. Can I sync one list with two different apps?**  
+A. It’s best not to. When two sync tools keep passing each other’s changes back and forth, tasks can double up or slip back to an older version. Connect one per list.
+
+
+### I have 40 overdue tasks. How do I start over without losing the important ones?
+
+- URL: https://letsaria.com/en/guide/overdue-tasks-reset/
+- Last checked 2026-12-28 · Based on Aria 1.3.2 (iPhone and iPad) · Written by Lipson, the maker of Aria
+
+
+Key answer Flag the tasks that involve money, your health, someone who’s waiting or a fixed deadline, and keep those. Delete what’s already over or what you wouldn’t write down again today. Give the rest a realistic date or no date at all, and keep today to three tasks.
+
+
+**Q. Is it OK to delete everything and start fresh?**  
+A. Yes, once you’ve pulled out anything involving money, health, people who are waiting or a fixed deadline. If deleting feels risky, move the rest to a list called “Old” and delete that in a month.
+
+
+**Q. Why not just move everything to today?**  
+A. That only works if you can finish it all today. If not, the same list is overdue again tomorrow. Start with three, and add one more each time you finish.
+
+
+**Q. How many times can I postpone a task before I drop it?**  
+A. There’s no official number. We suggest treating the third time as a signal: make the task smaller, hand it to someone or delete it, but don’t just pick another date.
+
+
+**Q. Should I switch to a new app to get a clean start?**  
+A. Clean up first. If you move the overdue pile along with everything else, the new app starts out just as red as the old one.
+
+
+### How do I set a reminder for the last day of every month on iPhone?
+
+- URL: https://letsaria.com/en/guide/repeat-last-day-of-month/
+- Last checked 2026-12-28 · Based on Aria 1.3.2 (iPhone and iPad) · Written by LIPSON, the maker of Aria
+
+
+Key answer In Reminders, open the reminder’s details, tap Repeat, then Custom, set Frequency to Monthly, tap “On the…” and choose “last” and “day.” Don’t pick the number 31 on that screen: it skips every month that has no 31st, so nothing arrives in February or April.
+
+
+**Q. What happens in a leap year?**  
+A. A last-day repeat lands on February 29. We looked ahead in Calendar and found it there in 2028.
+
+
+**Q. Do 29 and 30 skip months too?**  
+A. Yes, in February. A number only repeats in months that have it, so 30 skips every February and 29 skips it except in leap years.
+
+
+**Q. Can I be reminded on the second-to-last day?**  
+A. Calendar’s “On the…” screen has Next to Last. Pair it with Day and you get January 30 or April 29.
+
+
+**Q. Should a month-end bill be a reminder or a calendar event?**  
+A. Use a reminder if you want to check it off, because it stays on your list until you do. Use an event if you only need to see the date among your other plans.
+
+
+### What can an app see when I give it access to my calendar?
+
+- URL: https://letsaria.com/en/guide/calendar-access-privacy/
+- Last checked 2026-12-28 · Based on Aria 1.3.2 (iPhone and iPad) · Written by LIPSON, the maker of Aria
+
+
+Key answer With Full Access, an app can read, change and delete every event in the calendars on your iPhone, including titles, times, places, notes and guests. With Add Events Only, it can put new events in but can’t see anything that’s already there.
+
+
+**Q. Does calendar access include my reminders?**  
+A. No. Reminders is a separate permission with its own row in Privacy & Security.
+
+
+**Q. Can I see when an app looked at my calendar?**  
+A. Maybe not. App Privacy Report shows the past 7 days of access to things like location, photos and contacts, along with the web domains an app contacted. Apple’s description doesn’t say whether calendar access is logged, so don’t count on seeing it there.
+
+
+**Q. Where is this setting on a Mac?**  
+A. In System Settings, open Privacy & Security and click Calendars. Turn each app on or off, then click Options to choose full access or adding events only.
+
+
+**Q. Is connecting ChatGPT to my to-do list the same permission?**  
+A. No. That links two online accounts and has nothing to do with this iPhone setting. We cover it in connecting ChatGPT or Claude to your to-do list.
+
+
+### If I connect ChatGPT or Claude to my to-do list, what can it see?
+
+- URL: https://letsaria.com/en/guide/connect-chatgpt-to-do-list/
+- Last checked 2026-12-28 · Based on Aria 1.3.2 (iPhone and iPad) · Written by Lipson, the maker of Aria
+
+
+Key answer Usually most of it: once you approve the connection, the assistant can read task names, dates, notes and lists, and in most apps it can change them too. Check three things first: whether you can limit it to reading, whether it can delete, and where you turn it off.
+
+
+**Q. Can ChatGPT see my iPhone Reminders?**  
+A. Yes, if you allow it. With the Reminders plugin in the ChatGPT iPhone app, it can find, create, edit and delete reminders. You can turn access off in iPhone Settings › Privacy & Security › Reminders.
+
+
+**Q. If I disconnect, are the tasks in old chats deleted?**  
+A. Not in ChatGPT. Disconnecting stops new access, but existing chats and memories stay until you delete them yourself.
+
+
+**Q. Does it cost extra to connect a to-do app?**  
+A. It depends. Remember The Milk requires a Pro account, while Any.do says its connection works on every plan. Your ChatGPT or Claude plan can matter too, so check both sides.
+
+
+**Q. Is a third-party connector safe to use?**  
+A. Use the official one if there is one. Things warns that unofficial tools which change its database directly have corrupted data and lost to-dos.
+
+
+### How do I show reminders in the iPhone Calendar app?
+
+- URL: https://letsaria.com/en/guide/reminders-in-calendar-app/
+- Last checked 2026-12-28 · Based on Aria 1.3.2 (iPhone and iPad) · Written by Lipson, the maker of Aria
+
+
+Key answer Open Calendar, tap Calendars at the bottom of the screen, and select Scheduled Reminders. This works in iOS 18 and later, and shows reminders that have a date next to your events. Anything without a date stays in the Reminders app.
+
+
+**Q. If I hide reminders in Calendar, are they deleted?**  
+A. No. Deselecting Scheduled Reminders only takes them out of Calendar, and they stay in the Reminders app. Tapping Delete Reminder is different: that does delete it.
+
+
+**Q. Can I see reminders in Calendar on my Mac?**  
+A. Yes. In Calendar on the Mac, select the Scheduled Reminders checkbox in the calendar list on the left. If you don’t see that list, choose View › Show Calendar List.
+
+
+**Q. Should I turn my reminders into events?**  
+A. Usually not. Use an event when you have to be somewhere or meet someone, and a reminder when it’s something to check off. Calendar can show both side by side.
+
+
+### Calendar, to-do list, routine or alarm: where does each thing go?
+
+- URL: https://letsaria.com/en/guide/calendar-task-routine-or-alarm/
+- Last checked 2026-12-28 · Based on Aria 1.3.2 (iPhone and iPad) · Written by LIPSON, the maker of Aria
+
+
+Key answer If someone or something is waiting at a set time, use the calendar. If it is finished once you do it, use the to-do list, and if it repeats and a missed day does not matter, make it a routine. An alarm is not a place to write things down. Add one only when you must move at that minute.
+
+
+**Q. Can the same thing go in two places?**  
+A. Avoid it. When the time changes you have to fix both, and if you fix only one you no longer know which is right. The one useful split is a big task: put the deadline on the to-do list, and put the hours you will spend on it in the calendar.
+
+
+**Q. If a task has a time, does it become an event?**  
+A. Not by itself. If you could still do it at 8 pm instead, it is a task with a planned time. If the chance is gone, it is an event. The guide on due dates, start times and reminders covers which time to fill in.
+
+
+**Q. Where do deadlines go?**  
+A. On the task, as its due date. A deadline on the calendar tells you when it is too late. A task dated two days earlier tells you when to begin.
+
+
+**Q. Does this work with a paper planner?**  
+A. Yes. Use the hour lines for events, a list at the side for tasks and a row of boxes at the bottom for routines. Paper cannot ring, so set the few alarms on your phone.
+
+
+### What should I do 8 weeks, 2 weeks and 1 day before moving house?
+
+- URL: https://letsaria.com/en/guide/moving-house-checklist/
+- Last checked 2026-12-28 · Based on Aria 1.3.2 (iPhone and iPad) · Written by LIPSON, the maker of Aria
+
+
+Key answer Eight weeks before, fix the date and ask two or three movers for quotes. Two weeks before, set up mail forwarding and give your utility companies the stop and start dates. The day before, pack a first-night bag, empty the fridge and photograph anything already damaged.
+
+
+**Q. When should I start packing?**  
+A. About four weeks before, with things you will not touch this month: books, off-season clothes, spare bedding. Leave the kitchen for the last three days. If you live alone in a small place, two weeks is usually plenty.
+
+
+**Q. Does mail forwarding change my address everywhere?**  
+A. No. It only redirects mail for a while. USPS says standard forwarding lasts 12 months and that some items, such as driver’s licenses and voter registration, are not forwarded. Use that time to change your address with each sender.
+
+
+**Q. What is easy to forget?**  
+A. Small accounts with an old address: delivery apps, subscriptions, the pharmacy, the vet, a gym, loyalty cards. For the first month, treat every forwarded envelope as a reminder and update that sender the same day.
+
+
+**Q. When will I get my final energy bill in the UK?**  
+A. Citizens Advice says your old supplier should send it within 6 weeks. Give them your new address and keep the photos of the meters until it is settled.
 
 
 ## Policies and support

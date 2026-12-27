@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>앱에 캘린더 접근을 허용하면 보이는 것과 끄는 법 | Aria 가이드</title>
+<meta name="description" content="아이폰의 ‘전체 접근’과 ‘이벤트 추가만’이 무엇을 열어 주는지 표로 비교했어요. 허용하기 전에 볼 여섯 가지, 나중에 끄는 순서, App Store 개인정보 칸 읽는 법도 있어요.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<link rel="canonical" href="https://letsaria.com/ko/guide/calendar-access-privacy/">
+<link rel="alternate" hreflang="ko" href="https://letsaria.com/ko/guide/calendar-access-privacy/">
+<link rel="alternate" hreflang="en" href="https://letsaria.com/en/guide/calendar-access-privacy/">
+<link rel="alternate" hreflang="x-default" href="https://letsaria.com/ko/guide/calendar-access-privacy/">
+<meta name="apple-itunes-app" content="app-id=6776524212">
+<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/guide.css">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Aria">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="앱에 캘린더 접근을 허용하면 보이는 것과 끄는 법 | Aria 가이드">
+<meta property="og:description" content="아이폰의 ‘전체 접근’과 ‘이벤트 추가만’이 무엇을 열어 주는지 표로 비교했어요. 허용하기 전에 볼 여섯 가지, 나중에 끄는 순서, App Store 개인정보 칸 읽는 법도 있어요.">
+<meta property="og:url" content="https://letsaria.com/ko/guide/calendar-access-privacy/">
+<meta property="og:image" content="https://letsaria.com/assets/og-guide.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aria 앱 화면 세 장: 할 일·일정 정리, 아침 브리핑, 월간 캘린더">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="앱에 캘린더 접근을 허용하면 보이는 것과 끄는 법 | Aria 가이드">
+<meta name="twitter:description" content="아이폰의 ‘전체 접근’과 ‘이벤트 추가만’이 무엇을 열어 주는지 표로 비교했어요. 허용하기 전에 볼 여섯 가지, 나중에 끄는 순서, App Store 개인정보 칸 읽는 법도 있어요.">
+<meta name="twitter:image" content="https://letsaria.com/assets/og-guide.jpg">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://letsaria.com/#org","name":"주식회사 립슨","alternateName":["립슨","Lipson Inc."],"url":"https://letsaria.com/ko/","logo":"https://letsaria.com/start/aria-icon.png","sameAs":["https://apps.apple.com/kr/developer/id1561579200","https://apps.apple.com/kr/app/id6776524212"]},{"@type":"MobileApplication","@id":"https://letsaria.com/#app","name":"Aria: AI 비서·할일·일정 관리 플래너","alternateName":"Aria","url":"https://letsaria.com/ko/","applicationCategory":"ProductivityApplication","operatingSystem":"iOS 26.0 이상, iPadOS 26.0 이상, macOS 26.0 이상, watchOS 26.0 이상","softwareVersion":"1.3.2","inLanguage":["ko","en"],"installUrl":"https://apps.apple.com/kr/app/id6776524212","downloadUrl":"https://apps.apple.com/kr/app/id6776524212","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"publisher":{"@id":"https://letsaria.com/#org"},"author":{"@id":"https://letsaria.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Aria","item":"https://letsaria.com/ko/"},{"@type":"ListItem","position":2,"name":"가이드","item":"https://letsaria.com/ko/guide/"},{"@type":"ListItem","position":3,"name":"캘린더 접근 권한","item":"https://letsaria.com/ko/guide/calendar-access-privacy/"}]},{"@type":"Article","@id":"https://letsaria.com/ko/guide/calendar-access-privacy/#article","headline":"앱에 캘린더 접근을 허용하면 무엇을 볼 수 있나요?","description":"아이폰의 ‘전체 접근’과 ‘이벤트 추가만’이 무엇을 열어 주는지 표로 비교했어요. 허용하기 전에 볼 여섯 가지, 나중에 끄는 순서, App Store 개인정보 칸 읽는 법도 있어요.","inLanguage":"ko","datePublished":"2026-12-28","dateModified":"2026-12-28","author":{"@id":"https://letsaria.com/#org"},"publisher":{"@id":"https://letsaria.com/#org"},"mainEntityOfPage":"https://letsaria.com/ko/guide/calendar-access-privacy/","image":"https://letsaria.com/assets/og-guide.jpg","about":{"@id":"https://letsaria.com/#app"}},{"@type":"HowTo","@id":"https://letsaria.com/ko/guide/calendar-access-privacy/#howto","name":"아이폰에서 앱의 캘린더 접근 끄기","inLanguage":"ko","step":[{"@type":"HowToStep","position":1,"name":"설정에서 ‘개인정보 보호 및 보안’을 열어요","text":"설정 화면을 아래로 내리면 있어요.","url":"https://letsaria.com/ko/guide/calendar-access-privacy/#step-1"},{"@type":"HowToStep","position":2,"name":"‘캘린더’를 눌러요","text":"캘린더 접근을 요청한 앱과 지금 허용된 범위가 보여요.","url":"https://letsaria.com/ko/guide/calendar-access-privacy/#step-2"},{"@type":"HowToStep","position":3,"name":"앱을 누르고 바꿔요","text":"‘안 함’, ‘이벤트 추가만’, ‘전체 접근’ 가운데 골라요.","url":"https://letsaria.com/ko/guide/calendar-access-privacy/#step-3"},{"@type":"HowToStep","position":4,"name":"이미 보낸 것은 앱에서 지워요","text":"권한을 끄면 앞으로 못 읽을 뿐이에요. 앱이 서버에 저장해 둔 것이 있다면 앱의 계정 삭제나 개인정보 문의로 따로 지워 달라고 해야 해요.","url":"https://letsaria.com/ko/guide/calendar-access-privacy/#step-4"}]},{"@type":"FAQPage","@id":"https://letsaria.com/ko/guide/calendar-access-privacy/#faq","inLanguage":"ko","mainEntity":[{"@type":"Question","name":"캘린더를 허용하면 미리 알림도 함께 열려요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 따로 허용해요. 설정의 ‘개인정보 보호 및 보안’에도 캘린더와 미리 알림이 따로 있어요."}},{"@type":"Question","name":"앱이 언제 캘린더를 봤는지 알 수 있어요?","acceptedAnswer":{"@type":"Answer","text":"‘앱 개인정보 보호 리포트’를 켜면 앱이 지난 7일 동안 위치, 사진, 연락처 등에 접근한 때와 연결한 인터넷 주소를 볼 수 있어요. 캘린더를 읽은 기록도 나오는지는 애플의 설명에서 못 찾았으니, 나온다고 기대하지는 마세요."}},{"@type":"Question","name":"Mac에서도 따로 정해요?","acceptedAnswer":{"@type":"Answer","text":"네. 시스템 설정의 개인정보 보호 및 보안에서 캘린더를 누르고 앱마다 켜거나 꺼요. 켠 앱은 옵션에서 전체 접근과 추가만 가운데 고를 수 있어요."}},{"@type":"Question","name":"챗GPT 같은 AI에 할 일 앱을 연결하는 것도 같은 권한이에요?","acceptedAnswer":{"@type":"Answer","text":"아니요. 그것은 아이폰 권한이 아니라 두 서비스의 계정을 잇는 일이에요. 무엇을 보고 어디서 끊는지는 챗GPT나 클로드에 할 일 앱을 연결하면 글에 따로 적었어요."}}]}]}</script>
+</head>
+<body>
+<header class="top">
+<a class="brand" href="/ko/">Aria</a>
+<a class="lang" href="https://apps.apple.com/kr/app/id6776524212" rel="noopener">App Store</a>
+<nav aria-label="가이드"><a href="/ko/guide/">가이드</a><a href="/ko/guide/iphone-calendar-app/">앱 추천</a><a href="/ko/guide/faq/">자주 묻는 질문</a><a href="/ko/support.html">고객지원</a><a href="/en/guide/calendar-access-privacy/" hreflang="en" lang="en">English</a></nav>
+</header>
+<main class="doc guide">
+<nav class="crumbs" aria-label="현재 위치"><a href="/ko/">Aria</a> › <a href="/ko/guide/">가이드</a> › <span>캘린더 접근 권한</span></nav>
+<h1>앱에 캘린더 접근을 허용하면 무엇을 볼 수 있나요?</h1>
+<p class="meta">마지막 확인 <time datetime="2026-12-28">2026-12-28</time> · Aria 1.3.2(iPhone, iPad) 기준 · 립슨 작성</p>
+<div class="answer"><p><strong>핵심 답</strong> ‘전체 접근’을 허용하면 앱이 아이폰 캘린더의 모든 일정을 읽고, 고치고, 지울 수 있어요. ‘이벤트 추가만’을 고르면 새 일정을 넣을 수만 있고, 이미 있는 일정은 하나도 볼 수 없어요.</p></div>
+<p class="disclose">이 글은 Aria를 만든 립슨이 썼어요. Aria도 캘린더 접근을 요청하는 앱이라 아래에 우리 답도 적었어요. 애플 이야기는 <time datetime="2026-12-28">2026년 12월 28일</time>에 공식 문서와 iOS 27.2 iPhone 시뮬레이터의 설정 화면에서 확인했어요.</p>
+<h2 id="levels">‘전체 접근’과 ‘이벤트 추가만’은 무엇이 달라요?</h2>
+<div class="table grid"><table><caption>애플 개발자 문서와 iPhone 설정 화면 기준, 2026-12-28 확인</caption><thead><tr><th scope="col">앱이 하려는 일</th><th scope="col">안 함</th><th scope="col">이벤트 추가만</th><th scope="col">전체 접근</th></tr></thead><tbody>
+<tr><td>있던 일정 읽기</td><td data-label="안 함">안 돼요</td><td data-label="이벤트 추가만">안 돼요</td><td data-label="전체 접근">돼요</td></tr>
+<tr><td>새 일정 넣기</td><td data-label="안 함">바로는 안 돼요</td><td data-label="이벤트 추가만">돼요</td><td data-label="전체 접근">돼요</td></tr>
+<tr><td>일정 고치기와 지우기</td><td data-label="안 함">안 돼요</td><td data-label="이벤트 추가만">안 돼요</td><td data-label="전체 접근">돼요</td></tr>
+<tr><td>그 앱이 넣은 일정 다시 읽기</td><td data-label="안 함">안 돼요</td><td data-label="이벤트 추가만">안 돼요</td><td data-label="전체 접근">돼요</td></tr>
+<tr><td>캘린더 이름 보기</td><td data-label="안 함">안 돼요</td><td data-label="이벤트 추가만">안 돼요</td><td data-label="전체 접근">돼요</td></tr>
+</tbody></table></div>
+<p>‘읽기만’은 없어요. 앱은 읽기 전용 권한을 따로 요청할 수 없고, 일정을 읽으려면 전체 접근을 받아야 해요. 그래서 일정을 보여 주는 앱이 전체 접근을 요청하는 것은 자연스러운 일이에요. 반대로 예매 내역을 캘린더에 넣어 주기만 하는 앱이라면 ‘이벤트 추가만’으로 충분해요.</p>
+<p>‘안 함’이어도 앱이 애플의 일정 입력 창을 띄울 수는 있어요. 내용을 보고 저장하는 일은 내가 직접 하고, 그 앱이 내 캘린더를 읽게 되지는 않아요. 자세한 내용은 <a href="https://developer.apple.com/documentation/eventkit/accessing-the-event-store" rel="noopener">애플 개발자 문서(영어)</a>에 있어요.</p>
+<h2 id="inside">일정 하나에는 무엇이 들어 있어요?</h2>
+<p>생각보다 많아요. 아이폰 설정의 캘린더 화면에도 “위치, 이메일 주소 또는 메모 등의 추가적인 데이터가 포함될 수 있습니다”라고 적혀 있어요.</p>
+<ul><li><strong>제목과 시간</strong>: ‘정신과 2시’처럼 제목 하나로 사정이 드러나기도 해요.</li><li><strong>장소</strong>: 집, 회사, 아이 학원 주소</li><li><strong>메모와 링크</strong>: 현관 비밀번호, 화상 회의 주소</li><li><strong>참석자</strong>: 나 말고 다른 사람의 이름과 이메일</li></ul>
+<p>아이폰에서는 캘린더를 하나씩 골라 허용할 수 없어요. 설정에는 ‘안 함’, ‘이벤트 추가만’, ‘전체 접근’ 셋만 있고, 개인 캘린더만 고르는 항목은 없었어요. 회사 계정이나 가족과 나눠 쓰는 캘린더를 아이폰에 넣어 뒀다면 그 일정도 함께 열려요.</p>
+<h2 id="ask">허용하기 전에 무엇을 확인해요?</h2>
+<p>여섯 가지만 보면 돼요. 앞의 둘은 앱을 써 보면 알고, 나머지는 개인정보 처리방침에서 ‘캘린더’를 찾으면 돼요.</p>
+<div class="table grid"><table><caption>캘린더 접근을 허용하기 전에 볼 여섯 가지</caption><thead><tr><th scope="col">물음</th><th scope="col">안심되는 답</th><th scope="col">다시 생각할 답</th></tr></thead><tbody>
+<tr><td>1. 내 일정을 보여 줘야 하는 앱이에요?</td><td data-label="안심되는 답">네, 일정이 화면에 나와야 쓸모가 있어요.</td><td data-label="다시 생각할 답">일정을 넣기만 하는데 전체 접근을 요청해요.</td></tr>
+<tr><td>2. 거절해도 나머지를 쓸 수 있어요?</td><td data-label="안심되는 답">일정 칸만 비고 다른 기능은 그대로예요.</td><td data-label="다시 생각할 답">이유를 말하지 않고 앱을 못 쓰게 해요.</td></tr>
+<tr><td>3. 일정이 아이폰 밖으로 나가요?</td><td data-label="안심되는 답">무엇이 어느 회사로 가는지 적혀 있어요.</td><td data-label="다시 생각할 답">‘서비스 개선을 위해’라고만 적혀 있어요.</td></tr>
+<tr><td>4. 제목만 써요, 메모와 참석자도 써요?</td><td data-label="안심되는 답">쓰는 항목을 하나씩 적어 뒀어요.</td><td data-label="다시 생각할 답">‘캘린더 정보’라고만 적혀 있어요.</td></tr>
+<tr><td>5. 얼마나 두고, 어떻게 지워요?</td><td data-label="안심되는 답">기간과 지우는 방법이 있어요.</td><td data-label="다시 생각할 답">기간이 없거나 문의할 곳이 없어요.</td></tr>
+<tr><td>6. 남의 일정도 들어 있어요?</td><td data-label="안심되는 답">내 개인 일정뿐이에요.</td><td data-label="다시 생각할 답">회사 회의나 가족 일정이 섞여 있어요. 회사 규칙부터 확인하세요.</td></tr>
+</tbody></table></div>
+<h2 id="off">나중에 끄려면 어디로 가요?</h2>
+<ol class="steps">
+<li id="step-1"><strong>설정에서 ‘개인정보 보호 및 보안’을 열어요</strong> 설정 화면을 아래로 내리면 있어요.</li>
+<li id="step-2"><strong>‘캘린더’를 눌러요</strong> 캘린더 접근을 요청한 앱과 지금 허용된 범위가 보여요.</li>
+<li id="step-3"><strong>앱을 누르고 바꿔요</strong> ‘안 함’, ‘이벤트 추가만’, ‘전체 접근’ 가운데 골라요.</li>
+<li id="step-4"><strong>이미 보낸 것은 앱에서 지워요</strong> 권한을 끄면 앞으로 못 읽을 뿐이에요. 앱이 서버에 저장해 둔 것이 있다면 앱의 계정 삭제나 개인정보 문의로 따로 지워 달라고 해야 해요.</li>
+</ol>
+<p>1년에 두 번쯤 이 캘린더 화면을 열어 보면 좋아요. 지운 줄 알았거나 이제 안 쓰는 앱에 전체 접근이 남아 있으면 그 자리에서 꺼요. 애플의 안내는 <a href="https://support.apple.com/ko-kr/guide/iphone/iph251e92810/ios" rel="noopener">앱의 정보 접근 권한 제어하기</a>에 있어요.</p>
+<h2 id="label">App Store의 개인정보 칸은 어떻게 읽어요?</h2>
+<p>앱 페이지를 아래로 내리면 ‘앱이 수집하는 개인정보’가 있어요. 네 가지를 알고 보면 덜 헷갈려요.</p>
+<ul><li><strong>‘캘린더’라는 항목이 없어요.</strong> 애플이 정한 데이터 종류에는 연락처와 위치는 있어도 캘린더는 없어요. 일정은 ‘기타 사용자 콘텐츠’ 같은 넓은 이름에 들어갈 수 있으니, 칸에 없다고 안 쓴다고 여기지 마세요.</li><li><strong>‘수집’의 뜻이 좁아요.</strong> 기기 밖으로 보낸 데이터를 그 요청을 처리하는 데 필요한 것보다 오래 볼 수 있을 때만 수집이라고 해요. 아이폰 안에서만 쓰거나 바로 처리하고 마는 데이터는 적지 않아도 돼요.</li><li><strong>앱을 만든 회사가 직접 적어요.</strong> 칸 위쪽에도 Apple이 검증하지 않았다고 쓰여 있어요.</li><li><strong>‘사용자를 추적하는 데 사용되는 데이터’를 먼저 보세요.</strong> 다른 회사의 데이터와 엮어 광고에 쓰거나 데이터 중개 회사와 나누는 것이 여기 적혀요.</li></ul>
+<p>이 칸은 요약으로 보고, 자세한 것은 처리방침에서 확인하세요. 항목의 뜻은 <a href="https://support.apple.com/ko-kr/102399" rel="noopener">애플의 개인정보 보호 섹션 안내</a>와 <a href="https://developer.apple.com/app-store/app-privacy-details/" rel="noopener">데이터 종류 목록(영어)</a>에서 볼 수 있어요.</p>
+<h2 id="aria">Aria의 답은요?</h2>
+<p>같은 물음에 우리도 답할게요. 아래는 <a href="/ko/privacy.html">개인정보 처리방침</a>(1.78)과 <a href="/ko/ai-notice.html">AI 이용 안내</a>에서 캘린더와 관련된 큰 줄기만 옮긴 거예요. 빠짐없는 목록은 처리방침에 있어요.</p>
+<ul><li><strong>왜 전체 접근이에요?</strong> 할 일 옆에 일정을 함께 보여 주려면 읽어야 하기 때문이에요. 허용하지 않으면 캘린더와 이어진 기능만 제한되고 할 일은 그대로 써요.</li><li><strong>일정을 서버로 옮겨요?</strong> 다른 기기와 맞추려고 캘린더 일정 자체를 회사 서버로 동기화하지는 않아요. 일정 사이의 빈 시간도 기기 안에서 찾아요.</li><li><strong>AI로는 무엇이 가요?</strong> AI 대화에서 조회하거나 추가하고 수정한 일정의 제목, 시간, 장소는 대화 기록과 함께 회사 서버에 저장되고 Anthropic으로 전송돼요. 대화의 답을 만드는 데 필요한 날의 일정도 제목, 시간, 장소 이름이 가요. 일정을 조회할 때는 캘린더 이름도 함께 가요. 매일 브리핑을 만들 때는 따로 부탁하지 않아도 오늘과 내일의 일정이 가요. 시냅스 인사이트를 만들 때는 관련된 일정의 제목, 시각, 장소 이름이, Aria Pro에서 지난주 리포트를 열 때는 그 주와 다음 주 일정의 제목과 시각이 가요.</li><li><strong>잠금 화면에 일정을 띄울 때는요?</strong> 앞으로 8일 안의 일정 시각과, 기기에서 암호화한 제목과 장소를 회사 서버로 보내요. 회사는 그 제목과 장소를 읽을 수 없고, 일정이 끝나면 1시간 안에 지워요. 설정 › 알림에서 ‘실시간 현황’을 끄면 보내지 않아요.</li></ul>
+<p>처리방침에는 ‘회사가 서버에서 켠 뒤’라는 조건이 붙은 캘린더 기능도 둘 있어요. 둘 다 AI 이용에 동의한 사람에게만 해당해요. 지금 보내지 않더라도 나중에 켜질 수 있으니, 보내는 것으로 보고 정하는 편이 안전해요.</p>
+<ul><li><strong>맞춤 학습</strong>: 전체 접근을 허용하면 지난 몇 주(기본 8주, 최대 13주) 일정의 제목, 시각, 반복 갈래를 한 번 회사 서버로 보내 생활 패턴을 계산해요. 결과는 AI 기억 최대 세 줄로 남고, 이 기억은 Anthropic으로 갈 수 있어요. 메모, 장소, 참석자는 보내지 않아요. 보낸 자료는 1년 뒤 지워요.</li><li><strong>첫 시냅스 묶음</strong>: 안 끝낸 미리 알림과 앞으로 14일의 일정 제목(합쳐서 최대 60개)을 Anthropic으로 보내 비슷한 것끼리 묶어요. 묶음 이름과 제목 일부는 시냅스에 저장되고 회사 서버와 동기화돼요. 시각과 장소는 보내지 않아요.</li></ul>
+<p>고를 수 있는 것도 있어요. 설정 › 연결 › 캘린더 › ‘Aria에 보여 줄 캘린더’에서 회사 캘린더를 끄면 Aria 화면과 AI 답에서 빠져요. 아이폰의 권한이 좁아지는 것은 아니에요. AI 이용에 동의하지 않으면 AI 제공자로는 아무것도 보내지 않아요. 회사 서버에 있는 자료까지 지우려면 설정 › 계정에서 계정을 삭제하세요.</p>
+<p>일정이 회사 서버에 조금이라도 가는 것이 싫다면 Aria에 전체 접근을 주지 마세요. 일정은 애플 캘린더에서 보고 Aria는 할 일에만 쓰는 방법도 괜찮아요.</p>
+<h2 id="faq">자주 묻는 질문</h2>
+<h3>캘린더를 허용하면 미리 알림도 함께 열려요?</h3>
+<p>아니요. 따로 허용해요. 설정의 ‘개인정보 보호 및 보안’에도 캘린더와 미리 알림이 따로 있어요.</p>
+<h3>앱이 언제 캘린더를 봤는지 알 수 있어요?</h3>
+<p>‘앱 개인정보 보호 리포트’를 켜면 앱이 지난 7일 동안 위치, 사진, 연락처 등에 접근한 때와 연결한 인터넷 주소를 볼 수 있어요. 캘린더를 읽은 기록도 나오는지는 애플의 설명에서 못 찾았으니, 나온다고 기대하지는 마세요.</p>
+<h3>Mac에서도 따로 정해요?</h3>
+<p>네. 시스템 설정의 개인정보 보호 및 보안에서 캘린더를 누르고 앱마다 켜거나 꺼요. 켠 앱은 옵션에서 전체 접근과 추가만 가운데 고를 수 있어요.</p>
+<h3>챗GPT 같은 AI에 할 일 앱을 연결하는 것도 같은 권한이에요?</h3>
+<p>아니요. 그것은 아이폰 권한이 아니라 두 서비스의 계정을 잇는 일이에요. 무엇을 보고 어디서 끊는지는 <a href="/ko/guide/connect-chatgpt-to-do-list/">챗GPT나 클로드에 할 일 앱을 연결하면</a> 글에 따로 적었어요.</p>
+<div class="cta"><a class="appstore" href="https://apps.apple.com/kr/app/id6776524212" rel="noopener">App Store에서 무료로 받기</a><p>iPhone · iPad · Mac · Apple Watch · iOS 26.0 이상 · 한국어 · 영어</p></div>
+<section class="related"><h2>함께 보면 좋은 글</h2><ul><li><a href="/ko/guide/connect-chatgpt-to-do-list/">챗GPT나 클로드에 할 일 앱을 연결하면 무엇을 볼 수 있어요?</a></li><li><a href="/ko/guide/use-aria-without-ai/">AI에 동의하지 않아도 Aria를 쓸 수 있나요?</a></li><li><a href="/ko/guide/import-vs-sync/">가져오기와 동기화는 어떻게 달라요? 한쪽에서 지우면 다른 쪽도 지워져요?</a></li><li><a href="/ko/guide/calendar-not-showing/">아이폰 캘린더 일정이 Aria에 안 보일 때</a></li><li><a href="/ko/guide/">가이드 전체 보기</a></li></ul></section>
+</main>
+<footer><p class="biz"><span>© 2026 주식회사 립슨</span><span><a href="/ko/support.html">고객지원</a></span><span><a href="/ko/privacy.html">개인정보 처리방침</a></span><span><a href="/ko/terms.html">이용약관</a></span><span><a href="/ko/ai-notice.html">AI 안내</a></span></p></footer>
+</body>
+</html>
