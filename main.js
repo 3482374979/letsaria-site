@@ -236,7 +236,7 @@
   };
 
   /* ---------- 시냅스: 고른 기록과 이어진 것만 진하게 ---------- */
-  var map = $('.map svg');
+  $$('.map svg').forEach(function (map) {
   function light(n) {
     var hit = {};
     $$('path', map).forEach(function (p) { var on = p.dataset.a === n || p.dataset.b === n; p.classList.toggle('hit', on); if (on) hit[p.dataset.a] = hit[p.dataset.b] = 1; });
@@ -247,6 +247,18 @@
     map.addEventListener(k, function (e) { var g = e.target.closest('.nd'); if (g) light(g.dataset.n); else if (k === 'click') light(''); });
   });
   map.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') light(''); });
+  });
+
+  /* ---------- 핵심 사실: 휴대폰에서는 앞의 다섯 줄부터 ---------- */
+  var facts = $('.facts'), all = $('.unfold');
+  if (innerWidth < 760) {
+    facts.classList.add('short'); all.hidden = false;
+    all.addEventListener('click', function () {
+      var t = $$('th', facts)[5];
+      facts.classList.remove('short'); all.hidden = true;
+      t.tabIndex = -1; t.focus({ preventScroll: true });
+    });
+  }
 
   layout();
   if (motion) {
@@ -256,7 +268,7 @@
   }
   addEventListener('scroll', ask, { passive: true });
   addEventListener('dots', function () { fell = -1; ask(); });
-  addEventListener('load', layout);
+  addEventListener('load', function () { layout(); if (motion && location.hash) toStep(location.hash.slice(1)); });
   var rw = innerWidth, rt = 0;
   addEventListener('resize', function () {
     clearTimeout(rt); rt = setTimeout(function () {
