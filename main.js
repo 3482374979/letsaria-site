@@ -445,7 +445,7 @@
     split(text).forEach(function (x) { if (x.when) heard.appendChild(el('mark', '', x.when)); });
   }
   function row(t) {
-    var li = put(el('li'), [el('i', 'ring'), put(el('div'), [el('b', '', t.title), el('span', '', (t.day ? T.due(dayName(t.day)) : T.nodue) + ' · ' + T.min(t.est))])]), a = t.at, p, em, b, f;
+    var li = put(el('li'), [el('i', 'ring'), put(el('div'), [el('b', '', t.title), el('span', '', (t.day ? T.due(dayName(t.day)) : T.nodue) + '\u00a0· ' + T.min(t.est))])]), a = t.at, p, em, b, f;
     if (!a) { li.appendChild(put(el('p', 'slot no'), [el('span', '', T.noF)])); return li; }
     f = dayName(a.day) + ' ' + span(a.s, a.e);
     p = hue(el('p', 'slot'), a.n); em = el('em', '', String(a.n)); b = el('button', '', T.apply); b.type = 'button';
