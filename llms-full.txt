@@ -1,7 +1,7 @@
 # Aria — 전체 지식베이스 / Full knowledge base
 
-> AI 검색 · RAG용 마크다운. 출처 = letsaria.com 공개 페이지(홈 · 가이드 · 개인정보 처리방침 · AI 이용 안내). 마지막 확인 2026-12-23 · 앱 버전 1.2.39 이상. 다른 앱 정보는 각 가이드에 적힌 확인 날짜 기준이에요.
-> Markdown for AI search and retrieval. Source: public pages on letsaria.com. Last checked 2026-12-23 · app version 1.2.39+. Facts about other apps are as of the date stated in each guide.
+> AI 검색 · RAG용 마크다운. 출처 = letsaria.com 공개 페이지(홈 · 가이드 · 개인정보 처리방침 · AI 이용 안내). 핵심 사실은 2026-12-28에 iPhone·iPad 앱 1.3.2로 확인했고, 가이드는 각 가이드에 적힌 날짜 기준이에요. 다른 앱 정보는 각 가이드에 적힌 확인 날짜 기준이에요.
+> Markdown for AI search and retrieval. Source: public pages on letsaria.com. Key facts were checked on 2026-12-28 against iPhone and iPad app version 1.3.2; guides carry their own dates. Facts about other apps are as of the date stated in each guide.
 
 - 요약 / Summary: https://letsaria.com/llms.txt
 - 홈 / Home: https://letsaria.com/ · https://letsaria.com/en/
@@ -15,17 +15,17 @@
 
 ## Aria 핵심 사실
 
-- **앱 이름**: Aria: 할 일·일정 관리 AI 비서
+- **앱 이름**: Aria: AI 비서·할일·일정 관리 플래너
 - **개발사**: 주식회사 립슨(Lipson Inc.) · 대한민국
 - **지원 기기**: iPhone · iPad · Mac · Apple Watch(iOS · iPadOS 26.0 이상, macOS, watchOS) · 안드로이드 · 윈도우 앱 없음
 - **가격**: App Store 무료 · 선택형 Aria Pro(월간 · 연간 자동 갱신 구독, 가격은 앱과 App Store에 현지 통화로 표시)
-- **무료 한도**: AI가 아닌 기능 모두 무료 · AI는 매주 정해진 사용량까지 무료(월요일 오전 9시에 다시 채워짐)
-- **Aria Pro 한도**: AI를 매주 훨씬 많이 사용(주간 사용 한도 있음 · 남은 양은 설정에서 확인) · 할 일마다 알람 여러 개 · 빈 시간 자동 채우기 · 주간 리포트
-- **AI 모델**: 대화 · 브리핑 · 자동 정리 · 시냅스 = Anthropic(Claude) · 뜻으로 찾는 검색 = OpenAI 임베딩 · 동의한 뒤에만 사용
-- **AI 학습**: Aria와 AI 제공자는 내 데이터를 AI 모델 학습에 쓰지 않아요 · 계정 식별자 · 이메일은 보내지 않아요
+- **무료 한도**: 할 일 · 캘린더 같은 기본 기능 무료 · AI는 매주 정해진 사용량까지 무료(월요일 오전 9시에 다시 채워짐)
+- **Aria Pro 한도**: AI를 매주 훨씬 많이 사용(주간 사용 한도 있음 · 남은 양은 설정에서 확인) · 할 일마다 알람 여러 개 · 끝날 때까지 다시 알림 · 빈 시간 자동 채우기 · 주간 리포트와 통계 · 타임캡슐 · 나만의 테마 6가지 · 밤사이 정리 · 디데이 준비 계획
+- **AI 모델**: 대화 · 브리핑 · 자동 정리 · 시냅스 = Anthropic(Claude) · 찾기용 임베딩 = 앱 1.3.2부터 회사 서버(AWS), 그 전 앱은 OpenAI · 동의한 뒤에만 사용
+- **AI 학습**: Aria와 AI 제공자는 내 데이터를 AI 모델 학습에 쓰지 않아요 · Aria 계정의 식별자 · 이메일은 보내지 않아요(직접 적은 글에 든 이메일이나 전화번호는 함께 갈 수 있어요)
 - **건강 데이터**: Apple 건강 앱 읽기 전용 · 계산은 기기 안에서만 · 회사 서버 · AI · 광고로 보내지 않음
 - **언어**: 한국어 · 영어
-- **가져오기 · 연동**: Apple 미리 알림 가져오기(읽기만 · 원본 그대로) · 기기 캘린더(구글 계정 포함) 일정 함께 보기 · 노션 · Todoist 직접 연동 없음
+- **가져오기 · 연동**: Apple 미리 알림 가져오기(읽기만 · 원본 그대로) · 원하면 ‘Aria’ 목록과 할 일 양방향 맞추기 · 기기 캘린더(구글 계정 포함) 일정 함께 보기 · 노션 · Todoist 직접 연동 없음
 - **광고 · 로그인**: 앱 안 광고 없음 · 로그인 없이 시작 · Apple로 로그인하면 기기끼리 동기화 · 계정과 데이터는 앱 안에서 바로 삭제
 
 ## 이런 것도 해요.
@@ -41,7 +41,7 @@
 
 브리핑이 어제 한 일과 오늘 먼저 할 일을 두세 문장으로 알려 줘요. 소리 내어 들을 수도 있어요.
 
-- 대시보드 ‘오늘’은 하루를 띠로 보여 주고, 일정 사이 빈 시간에 할 만한 일을 짚어 줘요.
+- 대시보드 ‘오늘’은 하루를 타임라인으로 보여 주고, 일정 사이 빈 시간에 할 만한 일을 짚어 줘요.
 - 저녁엔 남은 일과 마감이 지난 일을 확인하고, ‘모두 다시 정하기’로 한 번에 옮겨요.
 
 ### 할 일은 시간과 함께.
@@ -53,7 +53,7 @@
 
 ### 할 일과 일정, 한 화면에.
 
-위엔 일정, 아래엔 그날 할 일. 빈 시간엔 들어갈 만한 할 일이 제안으로 보이고, 할 일을 시간표로 끌어 놓으면 시간이 잡혀요.
+위엔 시간표, 아래엔 그날 할 일과 루틴. 빈 시간엔 들어갈 만한 할 일이 제안으로 보이고, 할 일을 시간표로 끌어 놓으면 시간이 잡혀요.
 
 - 일·3일·주·월 캘린더를 오가며 봐요.
 - 기기 캘린더 일정을 함께 보고, Apple 미리 알림을 가져올 수 있어요.
@@ -62,7 +62,7 @@
 
 메모·링크·파일은 스크랩에 한곳으로 모이고, 시냅스가 사람·주제·생각을 한 장의 지도로 이어요.
 
-- 단어가 달라도 뜻으로 찾고, 지도에서도 검색으로 바로 찾아가요.
+- 지도에서도 검색으로 바로 찾아가요.
 - Aria에게 알려 준 내용은 다음 대화에서도 기억해요. 기억한 내용은 설정에서 보고, 고치고, 지울 수 있어요.
 
 ### 몸 상태에 맞춘 아침 브리핑과 알림
@@ -110,7 +110,7 @@ Apple로 로그인하면 여러 기기가 같은 기록으로 이어져요.
 | 할 일 + 일정 한 화면 | 일 · 3일 · 주 · 월에서 함께 · 할 일을 시간표로 끌어 놓기 | 날짜 있는 미리 알림은 캘린더 앱에서 보기 | 노션 데이터베이스 항목을 캘린더에서 끌어 옮겨 고치기 | 리스트 · 보드 · 캘린더 보기 |
 | 함께 쓰기 | 공유 목록 · 팀 공간 없음(개인용) | 목록 공유 · 사람에게 할당 | — | 팀 플랜 |
 | 지원 기기 | iPhone · iPad · Mac · Apple Watch(안드로이드 · 윈도우 없음) | Apple 기기(iCloud) | macOS · Windows · iOS · Android | iPhone · 안드로이드 앱 · 브라우저 |
-| 무료 범위 | AI가 아닌 기능 모두 무료 · AI는 매주 정해진 사용량까지 무료 | 기본 앱(무료) | 무료 | 무료 ‘비기너’(개인 프로젝트 5개까지) · 유료 요금제 |
+| 무료 범위 | 할 일 · 캘린더 같은 기본 기능 무료 · AI는 매주 정해진 사용량까지 무료 | 기본 앱(무료) | 무료 | 무료 ‘비기너’(개인 프로젝트 5개까지) · 유료 요금제 |
 | 연동 · 가져오기 | Apple 미리 알림 가져오기 · 기기 캘린더 함께 보기 · 노션 연동 없음 | iCloud로 기기끼리 맞춤 | Google 캘린더 · iCloud 캘린더 연결 | — |
 
 다른 앱 정보 = 2026-10-17 한국 App Store 설명과 각 회사 공식 페이지(아래 비교 가이드 원문) 기준 · 앱 업데이트에 따라 바뀔 수 있어요 · “—” = 가이드에서 확인하지 않은 칸.
@@ -150,8 +150,8 @@ Apple로 로그인하면 여러 기기가 같은 기록으로 이어져요.
 ## 동의한 뒤에만, 필요한 만큼만.
 
 - 처음 시작할 때 무엇이 어디로 가는지 먼저 알려 드리고, 동의를 받은 뒤에 AI를 써요.
-- 대화·브리핑·자동 정리·시냅스에는 Anthropic(Claude)을, 뜻으로 찾는 검색에는 OpenAI 임베딩을 써요. 동의는 설정 › 정보에서 언제든 철회할 수 있어요.
-- 요청에 필요한 내용만 암호화된 연결로 보내고, 계정 식별자나 이메일은 보내지 않아요. Aria와 AI 제공자는 내 데이터를 AI 모델 학습에 쓰지 않아요.
+- 대화·브리핑·자동 정리·시냅스에는 Anthropic(Claude)을 써요. 찾기에 쓰는 임베딩은 앱 1.3.2부터 회사가 운영하는 서버(AWS)에서 만들고, 그 전 앱은 OpenAI를 써요. 동의는 설정 › 정보에서 언제든 철회할 수 있어요.
+- 요청에 필요한 내용만 암호화된 연결로 보내고, Aria 계정의 식별자나 이메일은 보내지 않아요. 직접 적은 글에 든 이메일이나 전화번호는 함께 갈 수 있어요. Aria와 AI 제공자는 내 데이터를 AI 모델 학습에 쓰지 않아요.
 - 앱 안에는 광고가 없어요. 로그인 없이 시작할 수 있고, 계정과 데이터는 앱 안에서 바로 지울 수 있어요.
 
 
@@ -170,7 +170,7 @@ Apple로 로그인하면 여러 기기가 같은 기록으로 이어져요.
 
 ### 무료와 Aria Pro는 무엇이 다른가요?
 
-Aria Pro는 월간·연간 자동 갱신 구독이에요. AI를 매주 훨씬 많이 쓸 수 있고, 할 일마다 알람 여러 개, 빈 시간 자동 채우기, 주간 리포트와 통계, 나만의 테마 6가지가 더해져요. 주간 사용 한도가 있고, 남은 양은 설정에서 볼 수 있어요. 가격은 구매 전에 앱과 App Store에 현지 통화로 표시돼요.
+Aria Pro는 월간·연간 자동 갱신 구독이에요. AI를 매주 훨씬 많이 쓸 수 있고, 할 일마다 알람 여러 개, 끝날 때까지 다시 알림, 빈 시간 자동 채우기, 주간 리포트와 통계, 타임캡슐, 나만의 테마 6가지, 밤사이 정리, 디데이 준비 계획이 더해져요. 주간 사용 한도가 있고, 남은 양은 설정에서 볼 수 있어요. 가격은 구매 전에 앱과 App Store에 현지 통화로 표시돼요.
 
 
 ### 로그인해야 쓸 수 있나요?
@@ -180,7 +180,7 @@ Aria Pro는 월간·연간 자동 갱신 구독이에요. AI를 매주 훨씬 �
 
 ### 내 기록이 AI 학습에 쓰이나요?
 
-아니요. Aria와 AI 제공자는 내 데이터를 AI 모델 학습에 쓰지 않아요. 대화·브리핑에는 Anthropic(Claude)을, 뜻으로 찾는 검색에는 OpenAI 임베딩을 쓰고, 동의한 뒤에만 요청에 필요한 내용을 보내요. 자세한 내용은 AI 이용 안내에 있어요.
+아니요. Aria와 AI 제공자는 내 데이터를 AI 모델 학습에 쓰지 않아요. 대화·브리핑에는 Anthropic(Claude)을 써요. 찾기에 쓰는 임베딩은 앱 1.3.2부터 회사가 운영하는 서버(AWS)에서 만들고, 그 전 앱은 OpenAI를 써요. 동의한 뒤에만 요청에 필요한 내용을 보내요. 자세한 내용은 AI 이용 안내에 있어요.
 
 
 ### 건강 데이터는 어디로 가나요?
@@ -258,7 +258,7 @@ A. Siri는 아이폰에 들어 있는 기본 비서라 미리 알림·캘린더�
 - 마지막 확인 2026-12-23 · Aria 1.1.6 기준 · 립슨 작성
 
 
-핵심 답 Aria는 말하거나 쓴 한 문장을 할 일과 일정으로 나눠 담는 AI 일정 관리 앱이에요. 아침엔 오늘 챙길 것을 두세 문장으로 브리핑하고, 저녁엔 남은 일을 내일로 옮기도록 도와요. AI가 아닌 기능은 모두 무료이고, AI도 매주 정해진 사용량까지 무료예요.
+핵심 답 Aria는 말하거나 쓴 한 문장을 할 일과 일정으로 나눠 담는 AI 일정 관리 앱이에요. 아침엔 오늘 챙길 것을 두세 문장으로 브리핑하고, 저녁엔 남은 일을 내일로 옮기도록 도와요. 할 일과 캘린더 같은 기본 기능은 무료이고, AI도 매주 정해진 사용량까지 무료예요.
 
 
 ### 애플워치에서 Aria 쓰는 법 — 할 일 체크·말하기·루틴·컴플리케이션
@@ -344,7 +344,7 @@ A. 수업 시간표는 학교 시간표 앱에, 과제·시험·약속은 플래
 
 
 **Q. 무료로 쓸 수 있는 대학생 플래너 앱은?**  
-A. 아이폰 기본 캘린더와 미리 알림으로도 시작할 수 있어요. Aria는 무료로 시작할 수 있고, AI가 아닌 기능은 모두 무료이며 AI도 매주 정해진 사용량까지 무료예요.
+A. 아이폰 기본 캘린더와 미리 알림으로도 시작할 수 있어요. Aria는 무료로 시작할 수 있고, 할 일과 캘린더 같은 기본 기능은 무료이며 AI도 매주 정해진 사용량까지 무료예요.
 
 
 **Q. 아이패드로 필기하면서 일정도 관리하려면?**  
@@ -378,11 +378,11 @@ A. 혼자 일하거나 학생이라면 ‘맡기기’를 ‘줄이기’로 읽
 - 마지막 확인 2026-12-23 · Aria 1.1.6 기준 · 립슨 작성
 
 
-핵심 답 Aria는 무료로 시작할 수 있는 iPhone·iPad·Mac·Apple Watch용 할 일·일정 관리 AI 비서예요. AI가 아닌 기능은 모두 무료이고 AI도 매주 정해진 사용량까지 무료이며, 로그인 없이 시작할 수 있어요. 내 데이터는 AI 모델 학습에 쓰지 않아요.
+핵심 답 Aria는 무료로 시작할 수 있는 iPhone·iPad·Mac·Apple Watch용 할 일·일정 관리 AI 비서예요. 할 일과 캘린더 같은 기본 기능은 무료이고 AI도 매주 정해진 사용량까지 무료이며, 로그인 없이 시작할 수 있어요. 내 데이터는 AI 모델 학습에 쓰지 않아요.
 
 
 **Q. Aria는 무료인가요?**  
-A. 네, 무료로 시작할 수 있어요. AI가 아닌 기능은 모두 무료예요. AI도 매주 정해진 사용량까지 무료로 쓸 수 있고, 월요일 오전 9시에 다시 채워져요. 더 많이 쓰려면 Aria Pro(월간·연간 구독)를 고를 수 있고, 가격은 구매 전에 앱과 App Store에 표시돼요.
+A. 네, 무료로 시작할 수 있어요. 할 일과 캘린더 같은 기본 기능은 무료예요. AI도 매주 정해진 사용량까지 무료로 쓸 수 있고, 월요일 오전 9시에 다시 채워져요. 더 많이 쓰려면 Aria Pro(월간·연간 구독)를 고를 수 있고, 가격은 구매 전에 앱과 App Store에 표시돼요.
 
 
 **Q. Aria Pro에서는 무엇이 달라지나요?**  
@@ -418,7 +418,7 @@ A. 만 14세 미만은 Aria를 이용할 수 없어요.
 
 
 **Q. 내 기록이 AI 학습에 쓰이나요?**  
-A. 아니요. Aria와 AI 제공자는 내 데이터를 AI 모델 학습에 쓰지 않아요. 요청에 필요한 내용만 암호화된 연결로 보내고, 계정 식별자나 이메일은 보내지 않아요. 자세한 내용은 생성형 AI 이용 안내에 있어요.
+A. 아니요. Aria와 AI 제공자는 내 데이터를 AI 모델 학습에 쓰지 않아요. 요청에 필요한 내용만 암호화된 연결로 보내고, Aria 계정의 식별자나 이메일은 보내지 않아요. 직접 적은 글에 든 이메일이나 전화번호는 함께 갈 수 있어요. 자세한 내용은 생성형 AI 이용 안내에 있어요.
 
 
 **Q. AI를 끄고 쓸 수 있나요?**  
@@ -543,7 +543,7 @@ A. 빠르게 한곳에 넣을 수 있는지(수집), 할 일을 쪼갤 수 있�
 
 
 **Q. 아이패드 플래너 앱은 무료인가요?**  
-A. 앱마다 달라요. 노트 앱과 플래너 양식은 무료·유료가 섞여 있고, 할 일·캘린더 앱도 유료로 사는 앱과 무료로 받아 구독을 더하는 앱이 있어요. Aria는 무료로 받고 AI가 아닌 기능을 모두 무료로 써요.
+A. 앱마다 달라요. 노트 앱과 플래너 양식은 무료·유료가 섞여 있고, 할 일·캘린더 앱도 유료로 사는 앱과 무료로 받아 구독을 더하는 앱이 있어요. Aria는 무료로 받고 할 일과 캘린더 같은 기본 기능을 무료로 써요.
 
 
 **Q. 손글씨 플래너에 쓴 일정으로 알림을 받으려면?**  
@@ -968,7 +968,7 @@ A. 윈도우 앱이 있는 Microsoft To Do·TickTick이나, 브라우저로 쓸 
 - 마지막 확인 2026-10-22 · Aria 1.1.6 기준 · 립슨 작성
 
 
-핵심 답 Aria는 오늘·예정·언젠가·수신함 네 목록으로 할 일을 나누고, 반복·하위 할 일·카테고리를 지원하는 아이폰 할 일 앱이에요. 말로 담은 할 일도 같은 목록에 들어가고, AI가 아닌 할 일 기능은 모두 무료예요.
+핵심 답 Aria는 오늘·예정·언젠가·수신함 네 목록으로 할 일을 나누고, 반복·하위 할 일·카테고리를 지원하는 아이폰 할 일 앱이에요. 말로 담은 할 일도 같은 목록에 들어가고, 목록·반복·하위 할 일 같은 기본 기능은 무료예요.
 
 
 ### 투두리스트 작성법 — 끝까지 지우게 되는 할 일 목록 쓰는 규칙
@@ -1069,17 +1069,17 @@ A. 위 예시처럼 요일 × 고정 일정·꼭 할 일·루틴 세 칸이면 �
 
 ## Aria key facts
 
-- **App name**: Aria: AI assistant for tasks and calendar
+- **App name**: Aria: AI Assistant & Planner
 - **Developer**: Lipson Inc. (주식회사 립슨) · Republic of Korea
 - **Platforms**: iPhone · iPad · Mac · Apple Watch (iOS and iPadOS 26.0 or later, macOS, watchOS) · no Android or Windows app
 - **Price**: Free on the App Store · optional Aria Pro (monthly or yearly auto-renewing subscription, priced in local currency in the app and on the App Store)
-- **Free plan**: Everything that isn’t AI is free · AI is free up to a weekly usage limit (refilled every Monday at 9 AM Korea time)
-- **Aria Pro**: Much more AI use each week (a weekly usage limit applies; see what’s left in Settings) · multiple alarms per task · auto-fill free time · weekly report
-- **AI models**: Chat, briefings, automatic organizing and Synapse = Anthropic (Claude) · search by meaning = OpenAI embeddings · used only after you agree
-- **AI training**: Aria and its AI providers do not use your data to train AI models · no account identifier or email is sent
+- **Free plan**: Basics like tasks and calendar are free · AI is free up to a weekly usage limit (refilled every Monday at 9 AM Korea time)
+- **Aria Pro**: Much more AI use each week (a weekly usage limit applies; see what’s left in Settings) · multiple alarms per task · Remind until it’s done · auto-fill free time · weekly report and stats · Time Capsule · 6 personal themes · Overnight recap · D-day prep plans
+- **AI models**: Chat, briefings, automatic organizing and Synapse = Anthropic (Claude) · embeddings for search = a server we run (on AWS) from app version 1.3.2, OpenAI in earlier versions · used only after you agree
+- **AI training**: Aria and its AI providers do not use your data to train AI models · your Aria account identifier and email are not sent (an email address or phone number in text you write can be)
 - **Health data**: Apple Health read-only · computed on your device only · never sent to our servers, AI or advertising
 - **Languages**: English · Korean
-- **Import and sync**: Import Apple Reminders (read-only, originals stay) · see device calendar events, including Google accounts · no direct Notion or Todoist integration
+- **Import and sync**: Import Apple Reminders (read-only, originals stay) · optional two-way sync with a Reminders list named “Aria” · see device calendar events, including Google accounts · no direct Notion or Todoist integration
 - **Ads and sign-in**: No ads in the app · start without signing in · Sign in with Apple to sync devices · delete your account and data right in the app
 
 ## And there’s more.
@@ -1107,7 +1107,7 @@ Aria suggests what fits before your next event. Take a suggestion and it goes st
 
 ### Tasks and calendar, together.
 
-Events on top, the day’s tasks below, and free time marked in between. Drag a task onto the timetable to give it a time.
+The timetable on top, the day’s tasks and routines below, and free time marked in between. Drag a task onto the timetable to give it a time.
 
 - Switch between Day, 3-Day, Week and Month.
 - See your device calendar events alongside, and import Apple Reminders.
@@ -1116,7 +1116,7 @@ Events on top, the day’s tasks below, and free time marked in between. Drag a 
 
 Notes, links and files gather in Scrap, and Synapse maps the people, topics and ideas in them.
 
-- Search by meaning, even when the words differ, and jump to anything on the map.
+- Search the map and jump to anything on it.
 - What you tell Aria carries into later chats. View, edit or delete those memories in Settings.
 
 ### Briefings and alerts tuned to how you feel
@@ -1164,7 +1164,7 @@ Not a ranking. The facts side by side so you can pick what fits how you work, in
 | Tasks + events in one view | Day, 3-Day, Week and Month · drag tasks onto the timetable | Dated reminders show in the Calendar app | Drag and edit Notion database items on the calendar | List, board and calendar views |
 | Sharing | No shared lists or team spaces (personal use) | Shared lists · assign to people | — | Team plans |
 | Platforms | iPhone · iPad · Mac · Apple Watch (no Android or Windows) | Apple devices (iCloud) | macOS · Windows · iOS · Android | iPhone · Android app · browser |
-| Free tier | Everything that isn’t AI · AI up to a weekly usage limit | Built-in (free) | Free | Free Beginner (up to 5 personal projects) · paid plans |
+| Free tier | Basics like tasks and calendar · AI up to a weekly usage limit | Built-in (free) | Free | Free Beginner (up to 5 personal projects) · paid plans |
 | Import and sync | Import Apple Reminders · see device calendars · no Notion integration | Syncs across devices with iCloud | Connects Google Calendar and iCloud Calendar | — |
 
 Other apps: Korean App Store listings and official company pages as of 2026-10-17 (see the comparison guides below) · may change with app updates · “—” = not checked in our guides.
@@ -1204,8 +1204,8 @@ Prices are shown in your local currency in the app and on the App Store before y
 ## Only after you agree, only what is needed.
 
 - When you start, Aria first explains what goes where, and uses AI only after you agree.
-- Chat, briefings, automatic organizing and Synapse use Anthropic (Claude). Search by meaning uses OpenAI embeddings. You can withdraw consent anytime in Settings › Info.
-- Only what a request needs is sent, over an encrypted connection, and never your account identifier or email. Aria and its AI providers do not use your data to train AI models.
+- Chat, briefings, automatic organizing and Synapse use Anthropic (Claude). From app version 1.3.2, the embeddings used for search are made on a server we run (on AWS); earlier versions use OpenAI. You can withdraw consent anytime in Settings › Info.
+- Only what a request needs is sent, over an encrypted connection, and never your Aria account identifier or email. An email address or phone number in text you write can be sent with it. Aria and its AI providers do not use your data to train AI models.
 - There are no ads in the app. You can start without signing in, and delete your account and data right in the app.
 
 
@@ -1224,7 +1224,7 @@ Yes. You can download it free from the App Store, and the basics, like managing 
 
 ### What does Aria Pro add?
 
-Aria Pro is a monthly or yearly auto-renewing subscription. It gives you much more AI use each week, and adds multiple alarms per task, auto-fill for free time, a weekly report and stats, and 6 personal themes. A weekly usage limit applies, and you can see what’s left in Settings. Prices are shown in your local currency in the app and on the App Store before you buy.
+Aria Pro is a monthly or yearly auto-renewing subscription. It gives you much more AI use each week, and adds multiple alarms per task, reminders until it’s done, auto-fill for free time, a weekly report and stats, Time Capsule, 6 personal themes, an overnight recap and D-day prep plans. A weekly usage limit applies, and you can see what’s left in Settings. Prices are shown in your local currency in the app and on the App Store before you buy.
 
 
 ### Do I have to sign in?
@@ -1234,7 +1234,7 @@ You can start right away without signing in. Sign in with Apple and your devices
 
 ### Is my data used to train AI?
 
-No. Aria and its AI providers do not use your data to train AI models. Chat and briefings use Anthropic (Claude) and search by meaning uses OpenAI embeddings, and only what a request needs is sent after you agree. Details are in the AI Notice.
+No. Aria and its AI providers do not use your data to train AI models. Chat and briefings use Anthropic (Claude). From app version 1.3.2, the embeddings used for search are made on a server we run (on AWS); earlier versions use OpenAI. Only what a request needs is sent, and only after you agree. Details are in the AI Notice.
 
 
 ### Where does my health data go?
@@ -1312,7 +1312,7 @@ A. Siri is the assistant built into iPhone, so it connects directly to built-in 
 - Last checked 2026-12-23 · Based on Aria 1.1.4 · Written by LIPSON, the maker of Aria.
 
 
-Key answer Aria is an AI schedule assistant that turns one spoken or typed sentence into tasks and events. In the morning it briefs you in two or three sentences on what matters today, and in the evening it helps you move what is left to tomorrow. All non-AI features are free, and AI is free up to a weekly usage limit.
+Key answer Aria is an AI schedule assistant that turns one spoken or typed sentence into tasks and events. In the morning it briefs you in two or three sentences on what matters today, and in the evening it helps you move what is left to tomorrow. Basics like tasks and calendar are free, and AI is free up to a weekly usage limit.
 
 
 ### How to Use Aria on Apple Watch: Tasks, Voice, Routines and Complications
@@ -1393,7 +1393,7 @@ A. No. Subscribed calendars such as holidays are read-only in Aria.
 
 
 **Q. Is the calendar free?**  
-A. Yes. Aria’s non-AI features, including the calendar views, are free.
+A. Yes. Basics like the calendar views and tasks are free in Aria.
 
 
 ### College Student Planner App: Deadlines, Classes and Exams in One Place
@@ -1410,7 +1410,7 @@ A. It works well to keep the class timetable in your school’s timetable app an
 
 
 **Q. What is a free planner app for college students?**  
-A. The built-in iPhone Calendar and Reminders are a fine start. Aria is free to start: all non-AI features are free and AI is free up to a weekly usage limit.
+A. The built-in iPhone Calendar and Reminders are a fine start. Aria is free to start: basics like tasks and calendar are free, and AI is free up to a weekly usage limit.
 
 
 **Q. How do I manage my schedule while taking notes on an iPad?**  
@@ -1444,11 +1444,11 @@ A. If you work alone or are a student, read delegate as reduce. Answer messages 
 - Last checked 2026-12-23 · Based on Aria 1.1.4 · By LIPSON
 
 
-Key answer Aria is a task and calendar AI assistant for iPhone, iPad, Mac and Apple Watch that you can start for free. Every non-AI feature is free, AI is free up to a weekly usage limit, and you can start without signing in. Your data is not used to train AI models.
+Key answer Aria is a task and calendar AI assistant for iPhone, iPad, Mac and Apple Watch that you can start for free. Basics like tasks and calendar are free, AI is free up to a weekly usage limit, and you can start without signing in. Your data is not used to train AI models.
 
 
 **Q. Is Aria free?**  
-A. Yes, you can start free. Every non-AI feature is free, and AI is free up to a weekly usage limit, refilled every Monday at 9 AM Korea time. If you want more, you can choose Aria Pro (monthly or yearly subscription); the price is shown in the app and on the App Store before you buy.
+A. Yes, you can start free. Basics like tasks and calendar are free, and AI is free up to a weekly usage limit, refilled every Monday at 9 AM Korea time. If you want more, you can choose Aria Pro (monthly or yearly subscription); the price is shown in the app and on the App Store before you buy.
 
 
 **Q. What does Aria Pro add?**  
@@ -1638,7 +1638,7 @@ A. Not necessarily. If you have few events and already use iCloud, the built-in 
 
 
 **Q. Is Aria free?**  
-A. Aria’s non-AI features are free, and AI is free up to a weekly usage limit. See the FAQ for Aria Pro.
+A. Basics like tasks and calendar are free in Aria, and AI is free up to a weekly usage limit. See the FAQ for Aria Pro.
 
 
 ### How to Share an iPhone Calendar with Family, a Partner or Android Users
@@ -2058,11 +2058,11 @@ A. Look at Microsoft To Do or TickTick, which have Windows apps, or Todoist or G
 - Last checked 2026-12-23 · Based on Aria 1.1.4 · Written by LIPSON, the maker of Aria
 
 
-Key answer Aria is an iPhone to-do list app that sorts tasks into four lists (Today, Upcoming, Someday and Inbox) and supports repeating tasks, subtasks and categories. Tasks you add by voice land in the same lists, and every non-AI task feature is free.
+Key answer Aria is an iPhone to-do list app that sorts tasks into four lists (Today, Upcoming, Someday and Inbox) and supports repeating tasks, subtasks and categories. Tasks you add by voice land in the same lists, and basics like lists, repeats and subtasks are free.
 
 
 **Q. Is Aria’s to-do list free?**  
-A. Yes. Aria’s non-AI features, including lists, repeats and subtasks, are free. AI is free too, up to a weekly usage limit.
+A. Yes. Basics like lists, repeats and subtasks are free in Aria. AI is free too, up to a weekly usage limit.
 
 
 **Q. Can I set a task to repeat?**  
