@@ -1,33 +1,41 @@
-/* Aria 가이드 글. style.css 의 색 위에 얹음(밝음과 어두움은 색이 처리) */
-.guide .crumbs{font-size:15px;color:var(--ink-2);margin:4px 0 0}
-.guide .crumbs a{color:var(--ink-2);text-decoration:none;padding:10px 0}
-.guide .meta{font-size:15px;color:var(--ink-2);margin:-4px 0 24px}
-.answer{background:var(--surface);border-radius:var(--radius);padding:22px 24px 24px;margin:0 0 24px;font-size:1.0625rem}
-.answer p{margin:0}
-.answer strong{display:block;font-size:15px;font-weight:650;color:var(--accent);margin-bottom:4px}
-.disclose{font-size:15px;color:var(--ink-2);background:var(--fill);border-radius:20px;padding:14px 20px;margin:0 0 24px}
-.shot{margin:28px auto;max-width:320px;text-align:center}
-.shot img,.shot video{display:block;width:100%;height:auto;border-radius:28px;background:var(--surface)}
-.shot figcaption{font-size:15px;color:var(--ink-2);margin-top:12px;line-height:1.5}
-.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:28px 0}
+/* 가이드 글에만 있는 부품. 색 · 글자 · 여백 · 모서리는 모두 style.css 의 이름을 씀. */
+.guide .crumbs{font-size:var(--f-s);line-height:var(--lh-c);color:var(--ink2);margin:0 0 14px}
+.guide .crumbs a{color:var(--ink2);text-decoration:none;padding:14px 0}
+.guide .crumbs a:hover{color:var(--ink);text-decoration:underline}
+.guide h1{margin-bottom:12px}
+.guide .meta{font-size:var(--f-s);line-height:1.55;color:var(--ink2);margin:0 0 28px}
+.answer{background:var(--plate);border-radius:var(--r-l);padding:22px 24px 24px;margin:0 0 16px;font-size:var(--f-b)}
+.guide .answer p{margin:0}
+.answer strong{display:block;font-size:var(--f-s);font-weight:var(--w-b);color:var(--link);margin-bottom:4px}
+.guide .disclose{font-size:var(--f-s);line-height:1.6;color:var(--ink2);background:var(--plate2);border-radius:var(--r-l);padding:18px 24px;margin:0 0 16px}
+/* 화면 그림: 한 너비, 한 모서리 */
+.shot{margin:32px auto;max-width:360px;text-align:center}
+.shot img,.shot video{display:block;width:100%;height:auto;aspect-ratio:var(--ratio,auto);border-radius:var(--r-x);background:var(--plate2)}
+.shot figcaption{font-size:var(--f-s);color:var(--ink2);margin-top:12px;line-height:1.5;text-wrap:balance}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:32px auto;max-width:calc(640px + 16px)}
 .shots .shot{margin:0;max-width:none}
-.steps{padding-left:1.35em}
-.steps li{margin-bottom:14px}
-.steps li::marker{font-weight:700;color:var(--accent)}
+/* 순서: 홈의 세 걸음과 같은 동그라미와 줄 */
+.guide .steps{list-style:none;padding:0;margin:20px 0 24px;counter-reset:s}
+.guide .steps>li{position:relative;margin:0;padding:3px 0 22px 50px;counter-increment:s}
+.guide .steps>li:last-child{padding-bottom:0}
+.steps>li::before{content:counter(s);position:absolute;z-index:1;left:0;top:0;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;font-size:var(--f-s);font-weight:var(--w-b);line-height:1;font-variant-numeric:tabular-nums}
+.steps>li:not(:last-child)::after{content:"";position:absolute;left:16px;top:34px;bottom:0;width:2px;background:var(--line)}
 .steps strong{display:block}
-.cards{list-style:none;padding:0;margin:0 0 8px;display:grid;gap:12px}
-.cards li{margin:0}
-.cards a{display:block;height:100%;padding:20px 22px;border-radius:var(--radius);background:var(--surface);text-decoration:none;color:var(--ink)}
-.cards b{display:block;font-size:17px;line-height:1.42;letter-spacing:-.02em;font-weight:650}
-.cards span{display:block;font-size:15px;color:var(--ink-2);margin-top:6px;line-height:1.55}
-.cta{margin:56px 0 8px;padding:36px 24px;border-radius:32px;background:linear-gradient(#2559dc,#1b48bd);text-align:center;color:#fff}
-.appstore{display:inline-flex;align-items:center;min-height:52px;padding:0 28px;border-radius:26px;background:#fff;color:#1b48bd;text-decoration:none;font-weight:680}
-.cta :focus-visible{outline-color:#fff}
-.cta p{margin:14px 0 0;font-size:15px;color:#fff}
-.related ul{list-style:none;padding:0}
-.related li{margin:0}
-.related li a{display:flex;align-items:center;min-height:44px;padding:6px 0;line-height:1.5}
-table caption{caption-side:bottom;text-align:left;font-size:14px;color:var(--ink-2);padding:10px 14px 6px}
-@media (min-width:720px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.table.grid caption{display:block}}
-@media (min-width:641px){.table.grid th,.table.grid td{overflow-wrap:break-word}}
+/* 글 목록 */
+.guide .cards{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--gap)}
+.guide .cards li{margin:0}
+@media (min-width:640px){.guide .cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1024px){
+  .doc.hub{max-width:calc(var(--w) + var(--gut)*2);padding-left:var(--gut);padding-right:var(--gut)}
+  .hub>:not(.cards,.cta,.shot,h2){max-width:var(--read)}
+  .hub .cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.guide .related ul{list-style:none;padding:8px;border-radius:var(--r-l);background:var(--plate)}
+.guide .related li{margin:0}
+.related li a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:52px;padding:12px 16px;border-radius:var(--r-m);line-height:var(--lh-c);color:var(--ink);text-decoration:none;transition:background var(--t1)}
+.related li a::after{content:"";flex:none;width:18px;height:18px;background:var(--ink2);-webkit-mask:var(--i-right) 50%/contain;mask:var(--i-right) 50%/contain}
+@media (hover:hover){.related li a:hover{background:var(--row)}}
+.guide .cta{margin:72px 0 8px;padding:48px 24px;border-radius:var(--r-x);background:var(--blue2);text-align:center;color:#fff}
+.cta :focus-visible{outline-color:#fff;border-radius:var(--r-p)}
+.guide .cta p{margin:14px 0 0;font-size:var(--f-s);line-height:1.55;color:#fff;text-wrap:balance}
+@media (max-width:640px){.guide .cta{padding:32px 16px;margin-top:48px}}
