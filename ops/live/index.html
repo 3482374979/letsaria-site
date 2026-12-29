@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-dByGTuXzGxHVM/KvT7dKq4+QVVhKM74lfDjdXh/AoAk='; style-src 'sha256-xuyZf8zdcoGPOJlYa2u4zzanGGrrTCDvC8CkcVfxLGc='; connect-src https://chcxqojugeuzusmjspdp.supabase.co; img-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-2fEZBroEfEWGpajnkiBHXOtbm750mbV1TMdnqZeWgGY='; style-src 'sha256-n6zRm423eWIrXHFi/KUIAe5mFRK+ENtT6f+gJKEFf2I='; connect-src https://chcxqojugeuzusmjspdp.supabase.co; img-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow, noarchive">
 <meta name="color-scheme" content="light dark">
@@ -342,6 +342,30 @@ details.vmore[open] > summary { margin-bottom: 10px; }
 @media (prefers-reduced-motion: reduce) {
   .vsec.grow { transition: none; }
 }
+.opsNote, .opsDetails summary, .metaFields label, .vtile .c { color: var(--ink-sub); }
+.opsNote { font-size: .875rem; margin: 8px 0; overflow-wrap: anywhere; }
+.opsDetails summary { display: list-item; min-height: 44px; padding-block: 12px; font-size: .9375rem; }
+.opsDetails table { table-layout: fixed; }
+#itemDate { min-height: 44px; display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+#itemDay { appearance: menulist-button; max-width: 100%; }
+#itemPanel, #qaPanel, #insPanel, #tcPanel, #fwPanel { word-break: keep-all; }
+#itemPanel th, #qaPanel th, #insPanel th, #tcPanel th, #fwPanel th { color: var(--ink-sub); font-size: .75rem; }
+#itemPanel table, #qaPanel table, #insPanel table, #tcPanel table, #fwPanel table, #qaPanel .vfacts { font-size: .8125rem; }
+#insPanel table, #tcPanel table, #fwPanel table { table-layout: auto; }
+#fwPanel td { overflow-wrap: normal; }
+#tcPanel th, #tcPanel td { overflow-wrap: normal; }
+#insPanel td:last-child { white-space: nowrap; }
+#itemState, #qaState, #insState, #tcState, #fwState { display: inline-block; }
+#wbDay, #itemDay { min-height: 44px; color: var(--ink); background: var(--bg); border-radius: 10px; padding: 6px; font: inherit; }
+#wbDay:focus-visible, #itemDay:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.opsDetails td, .opsDetails th { border: 0; overflow-wrap: anywhere; white-space: normal; padding: 6px 2px; }
+.metaFields { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-top: 12px; }
+.metaFields label { flex: 1 1 9rem; min-width: 0; font-size: .875rem; }
+.metaFields input, .metaFields button { min-height: 44px; padding: 10px; font: inherit; border: 0; border-radius: 12px; }
+.metaFields input { display: block; margin-top: 4px; width: 100%; min-width: 0; color: var(--ink); background: var(--bg); font-size: max(1rem, 16px); }
+.metaFields button { background: var(--btn); color: var(--btn-ink); cursor: pointer; }
+.metaFields button:disabled { cursor: wait; }
+.metaFields :focus-visible, .opsDetails summary:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 </style>
 </head>
 <body data-view="lock" data-state="idle">
@@ -356,6 +380,7 @@ details.vmore[open] > summary { margin-bottom: 10px; }
     <p class="lock-title" id="lockTitle">회장님만 볼 수 있어요</p>
     <p class="sub" id="lockSub">등록한 기기의 Face ID · Touch ID로 열어요.</p>
     <button id="unlock" class="primary" type="button"><span id="unlockLabel">Face ID로 열기</span></button>
+    <p class="sub" id="appleLock"></p>
     <p class="msg" id="lockMsg" role="status" aria-live="polite"></p>
   </section>
 
@@ -367,18 +392,61 @@ details.vmore[open] > summary { margin-bottom: 10px; }
     <section class="vsec" aria-labelledby="vhUsers">
       <h2 id="vhUsers">쓰는 사람<small>하루 · 같은 단위(사람)</small></h2>
       <div class="card" id="vUsers"></div>
+      <details class="card opsDetails">
+        <summary>다시 부르기 · <span id="wbState">측정 불가</span></summary>
+        <p class="opsNote" id="wbNote">기기에서만 예약한 알림은 서버에 기록이 남지 않아요.</p>
+        <label class="opsNote">시도일(한국) <select id="wbDay" disabled></select></label>
+        <table aria-label="다시 부르기 단계별 건수" aria-describedby="wbNote wbHelp">
+          <thead><tr><th scope="col">단계</th><th scope="col">보냄</th><th scope="col">실패</th><th scope="col">열림 추정</th><th scope="col">7일 안 복귀</th></tr></thead>
+          <tbody id="tWinback"></tbody>
+        </table>
+        <p class="opsNote" id="wbHelp">보냄은 애플이 접수한 건수예요. 열림은 24시간 안에 앱을 앞에 연 기록으로 추정해요. 알림을 눌렀는지는 알 수 없어요. 기기 예약은 보냄에서 빼요.</p>
+      </details>
+      <details class="card opsDetails" id="itemPanel">
+        <summary>아이템 획득 · <span id="itemState">아직 없음</span></summary>
+        <label class="opsNote" id="itemDate">획득일(한국) <select id="itemDay" disabled></select></label>
+        <p class="opsNote" id="itemMissing" role="status">아직 없음</p>
+        <table id="itemTable" hidden aria-label="아이템별 하루 획득 수와 걸린 날" aria-describedby="itemHelp">
+          <thead><tr><th scope="col">아이템</th><th scope="col">획득 수</th><th scope="col">걸린 날 가운데값</th></tr></thead>
+          <tbody id="tItems"></tbody>
+        </table>
+        <p class="opsNote" id="itemHelp" hidden>시작한 날에 얻으면 0일이에요. 시작일을 모르거나 5명 미만이면 가운데값을 표시하지 않아요.</p>
+      </details>
     </section>
     <section class="vsec" aria-labelledby="vhWeek">
       <h2 id="vhWeek">지난 7일<small>그 전 7일과 견줌</small></h2>
       <div class="card" id="vWeek"></div>
     </section>
     <section class="vsec" aria-labelledby="vhSu">
-      <h2 id="vhSu">가입<small>30일 · 하루씩</small></h2>
-      <div class="card" id="vSu"></div>
+      <h2 id="vhSu">가입과 광고비<small>30일 · 하루씩</small></h2>
+      <div class="card">
+        <div id="vSu"></div>
+        <details class="opsDetails">
+          <summary>날짜별 지출과 Meta 입력</summary>
+          <p class="opsNote" id="metaHelp">광고 관리자 날짜로 하루 지출을 넣어요. 같은 날 다시 저장하면 이전 금액을 바꿔요.</p>
+          <div class="metaFields" role="group" aria-label="Meta 지출" aria-describedby="metaHelp">
+            <label>광고 날짜<input type="date" id="metaDay" autocomplete="off"></label>
+            <label>Meta 지출(USD)<input type="text" inputmode="decimal" id="metaSpend" maxlength="11" autocomplete="off"></label>
+            <button type="button" id="metaSave" disabled>저장</button>
+          </div>
+          <p class="opsNote" role="status" id="metaStatus"></p>
+          <table aria-label="날짜별 광고 지출과 Meta 마지막 입력일">
+            <thead><tr><th>광고일</th><th>Apple</th><th>Meta</th><th>넣은 날<br>(한국)</th></tr></thead>
+            <tbody id="tAdDays"></tbody>
+          </table>
+        </details>
+      </div>
     </section>
     <section class="vsec" aria-labelledby="vhNew">
       <h2 id="vhNew">새 사람 첫 7일<small>가입한 사람 중</small></h2>
       <div class="card" id="vNew"></div>
+      <details class="card opsDetails" id="fwPanel">
+        <summary>첫 주 · <span id="fwState">값 없음</span></summary>
+        <table aria-label="가입한 주마다 첫 주에 할 일을 끝낸 사람과 2주차에 돌아온 사람">
+          <thead><tr><th scope="col">가입한 주</th><th scope="col">첫 주에 하나 끝냄</th><th scope="col">작은 일 담음 · 끝냄</th><th scope="col">2주차에 돌아옴</th></tr></thead>
+          <tbody id="tFirstWeek"></tbody>
+        </table>
+      </details>
     </section>
     <section class="vsec" aria-labelledby="vhBack">
       <h2 id="vhBack">다음 날 다시 오나<small>첫날 한 일별 · D1 · 백그라운드 포함</small></h2>
@@ -387,11 +455,55 @@ details.vmore[open] > summary { margin-bottom: 10px; }
     <section class="vsec" aria-labelledby="vhSpeed">
       <h2 id="vhSpeed">AI 답 속도<small id="vSpeedSub">24시간</small></h2>
       <div class="vgrid" id="vSpeed"></div>
+      <details class="card opsDetails">
+        <summary>AI 요청과 질문 · 14일</summary>
+        <p class="opsNote">전체 요청은 아래 네 갈래를 더한 값이에요. 자동은 브리핑과 백그라운드 등이고, 후속은 도구를 쓴 뒤 이어진 요청이에요. 첫 요청은 대화 계열만 세요.</p>
+        <table aria-label="익명 AI 요청 건수">
+          <thead><tr><th>날</th><th>전체</th><th>자동</th><th>후속</th><th>첫 요청</th><th>기타</th></tr></thead>
+          <tbody id="tRequests"></tbody>
+        </table>
+        <p class="opsNote">익명 요청에는 시험도 섞일 수 있어요. 아래는 시험 계정을 뺀 동기화 질문과 앱이 뒤늦게 보낸 다시 묻기예요. 다시 묻기는 기기 날짜, 나머지는 한국 날짜예요. 두 표를 더하거나 뺄 수 없어요.</p>
+        <table aria-label="시험 계정을 뺀 질문과 다시 묻기">
+          <thead><tr><th>날</th><th>질문자</th><th>질문</th><th>다시 묻기</th></tr></thead>
+          <tbody id="tAskDays"></tbody>
+        </table>
+      </details>
+      <details class="card opsDetails" id="insPanel">
+        <summary>인사이트 · <span id="insState">값 없음</span></summary>
+        <table aria-label="앱 판별 인사이트 건수와 비용">
+          <thead><tr><th scope="col">날(한국)</th><th scope="col">앱 판</th><th scope="col">건수</th><th scope="col">비용</th></tr></thead>
+          <tbody id="tInsight"></tbody>
+        </table>
+      </details>
+      <details class="card opsDetails" id="qaPanel">
+        <summary>대신 해줘 품질 · <span id="qaState">아직 없음</span></summary>
+        <p class="opsNote" id="qaDay" role="status">실측한 하루 합계를 열어 주세요.</p>
+        <div class="vfacts">
+          <span>평균 시간 <b id="qaTime">아직 없음</b></span>
+          <span>새로 찾은 못 함 <b id="qaNew">아직 없음</b></span>
+        </div>
+        <table aria-label="갈래별 해냄 비율" aria-describedby="qaHelp">
+          <thead><tr><th scope="col">갈래</th><th scope="col">해냄 / 전체</th><th scope="col">해냄 비율</th></tr></thead>
+          <tbody id="tQuality"></tbody>
+        </table>
+        <div class="metaFields">
+          <button type="button" id="qaChoose" aria-describedby="qaHelp">하루 합계 열기</button>
+          <input id="qaFile" type="file" accept=".json,application/json" aria-label="하루 합계 파일" hidden>
+        </div>
+        <p class="opsNote" id="qaHelp">모의를 뺀 daily.json을 이 화면에서만 읽어요.</p>
+      </details>
     </section>
     <section class="vsec" aria-labelledby="vhTrial">
       <h2 id="vhTrial">매출 현황<small>구독 · 체험 → 구독 30일</small></h2>
       <div class="vgrid" id="vMoney"></div>
       <div class="card" id="vTrial"></div>
+      <details class="card opsDetails" id="tcPanel">
+        <summary>체험 뒤 Apple 동의 · <span id="tcState">값 없음</span></summary>
+        <table aria-label="체험을 시작한 주마다 Apple 동의와 미동의 만료">
+          <thead><tr><th scope="col">시작한 주</th><th scope="col">체험</th><th scope="col">동의</th><th scope="col">미동의 만료</th><th scope="col">동의율</th></tr></thead>
+          <tbody id="tConsent"></tbody>
+        </table>
+      </details>
     </section>
     <h2 class="vmore-h" id="vhMore">자세히</h2>
   </div>
@@ -680,7 +792,7 @@ details.vmore[open] > summary { margin-bottom: 10px; }
     <div class="defs" id="dFeat" hidden>
       <p>기능 쓰임 = 최근 7일(오늘 포함) 서버에 남은 기록으로 기능마다 쓴 사람 · 7일 활동 사람(앱을 열었거나 AI를 쓴 사람) 중 몫 · 횟수. 지운 것은 빼요(채팅 질문만 지운 대화도 셈). 할일 AI = 채팅에서 Aria가 만든 것 · 기록 · 사진·파일 = 스크랩 · 시냅스 새 낱말 = AI가 뽑은 것. 대화 동기화를 끈 사람의 채팅은 빠져요.</p>
       <p>AI 답 → 행동 = 최근 7일 Aria 답 중 할일 만듦 · 완료 · 기록 만듦 · 결과 카드(정렬 · 수정 · 기억 등) 중 하나라도 한 답의 몫. 카드 붙은 답 = 화면 카드가 붙은 답 · 이어 물음 = 질문이 있던 대화 중 2번 이상 물은 대화의 몫. 14일 선 = 날마다 그 몫.</p>
-      <p>하루 질문 수 = 어제까지 7일(UTC 날) 질문한 사람·날마다 질문 수 구간(구독자는 요청 단위라 조금 더 셈). 온보딩 단계 = 앱 1.1.5+ 초기 설정 기록이 있는 사람(10월 25일부터 · 단계별 그 단계에 온 사람 · 몫은 시작 화면 대비).</p>
+      <p>하루 질문 수 = 어제까지 7일(UTC 날) 질문한 사람·날마다 질문 수 구간(구독자는 요청 단위라 조금 더 셈). 온보딩 단계 = 앱 1.1.5+ 초기 설정 기록이 있는 사람(10월 25일부터 · 단계별로 보고가 들어온 사람 수).</p>
     </div>
     <p class="empty" id="uxEmpty"></p>
     <div class="chart chart-top">
@@ -721,6 +833,7 @@ details.vmore[open] > summary { margin-bottom: 10px; }
       <div class="chart-head"><div class="label">온보딩 단계</div><div class="sub" id="obCap">&nbsp;</div></div>
       <p class="empty" id="obEmpty"></p>
       <table id="obTable"><thead><tr><th>단계</th><th>7일</th><th>28일</th></tr></thead><tbody id="tOb"></tbody></table>
+      <p class="opsNote">동의 후 보고한 사람만 단계마다 한 번 세요. 예전 판에서는 첫 화면 기록이 빠지고, 경로에 따라 건너뛰는 단계가 있어요.</p>
       <div class="line" id="obPick">&nbsp;</div>
     </div>
   </section>
@@ -847,7 +960,7 @@ details.vmore[open] > summary { margin-bottom: 10px; }
         <div class="sub" id="d1Sub">&nbsp;</div>
       </div>
     </div>
-    <div class="line">체험 중 <b id="trialNow">–</b>명 · 자동 갱신 켜짐 <b id="trialOn">–</b>명 · 환불 <b id="refunds">–</b>건(30일)</div>
+    <div class="line">체험 중 <b id="trialNow">–</b>건 · 자동 갱신 켜짐 <b id="trialOn">–</b>건 · 환불 <b id="refunds">–</b>건(30일)</div>
     <div class="chart">
       <div class="chart-head"><div class="label">가입 주별 재방문</div><div class="sub" id="chRetcap">&nbsp;</div></div>
       <div class="legend"><span class="key"><i class="ln"></i>다음 날</span><span class="key"><i class="ln s2"></i>7일째</span><span class="key"><i class="ln s3"></i>30일째<span id="d30note"></span></span></div>
@@ -931,6 +1044,7 @@ details.vmore[open] > summary { margin-bottom: 10px; }
     <div class="chart">
       <div class="chart-head"><div class="label">할일의 운명 · 만든 뒤 7일</div><div class="sub" id="fateCap">&nbsp;</div></div>
       <div class="legend"><span class="key"><i class="sw"></i>완료</span><span class="key"><i class="sw s2"></i>지움</span><span class="key"><i class="sw open"></i>아직 열림</span></div>
+      <p id="fateDetail" class="opsNote"></p>
       <svg id="chFate" viewBox="0 0 336 88" role="img" aria-label="8~35일 전에 만든 할일 — AI가 만든 것과 직접 만든 것의 7일 안 완료 · 지움 · 아직 열림 몫"></svg>
     </div>
     <div class="chart">
@@ -960,7 +1074,7 @@ details.vmore[open] > summary { margin-bottom: 10px; }
       </div>
       <div>
         <div class="label">결제 중</div>
-        <div class="mid"><span class="num" id="paying">–</span><span class="unit">명</span></div>
+        <div class="mid"><span class="num" id="paying">–</span><span class="unit">건</span></div>
         <div class="sub">월간 <b id="payM">–</b> · 연간 <b id="payY">–</b></div>
       </div>
     </div>
@@ -983,14 +1097,14 @@ details.vmore[open] > summary { margin-bottom: 10px; }
     <div class="defs" id="dNow" hidden>
       <p>숫자만 보여요. 이름·이메일·대화 내용은 없어요. 1분마다 새로 고침 — 열면 이 기기에 저장된 마지막 숫자를 먼저(시각 표시) 보여 주고 새 숫자로 바꿔요.</p>
       <p>추세 줄 = 최근 14일 날마다(오른쪽 끝 = 오늘 · 점선 = 아직 도는 중). 전일 = 오늘 지금까지 ÷ 어제 같은 시각까지 · 전주 = 지난주 같은 요일 같은 시각까지 · 7일 = 최근 7일 합 ÷ 그 앞 7일(DAU · WAU · MAU · 고착도는 꽉 찬 최근 7일(어제까지) 평균 ÷ 그 앞 7일 평균). 비교 바탕이 10 밑이면 % 대신 차이(▲2). 답 → 행동은 %p 차이 · 답 끝은 초 차이(7일 = 날마다 값을 답 수로 묶은 것). 초록 = 좋아짐 · 주황 = 나빠짐.</p>
-      <p>DAU · WAU · MAU = 그날 · 그날까지 7일 · 30일(한국 날짜) 동안 한 번이라도 로그인 토큰이 갱신됐거나 AI를 썼거나 질문한 서로 다른 사람(유지 · 가치 고착도와 같은 숫자 · 5분마다 새로 셈 · 지난 창의 AI 요청은 그날 마지막 시각만 남아 조금 덜 셀 수 있어요). 토큰은 백그라운드 새로고침 · 아침 자동 브리핑에서도 갱신돼 앱을 안 연 날도 세요 = 맨 위 「설치 남은 사람」. 앞에서 쓴 사람은 맨 위 「사용자」(앞에서 연 사람 또는 질문한 사람). 고착도 = DAU ÷ MAU(MAU 5명 밑은 가림).</p>
+      <p>DAU · WAU · MAU = 그날 · 그날까지 7일 · 30일(한국 날짜) 동안 한 번이라도 로그인 토큰이 갱신됐거나 AI를 썼거나 질문한 서로 다른 사람(유지 · 가치 고착도와 같은 숫자 · 5분마다 새로 셈 · 지난 창의 AI 요청은 그날 마지막 시각만 남아 조금 덜 셀 수 있어요). 토큰은 백그라운드 새로고침 · 아침 자동 브리핑에서도 갱신돼 앱을 안 연 날도 세요. 위젯이나 워치만 써도 폰에서 갱신이 생기면 포함돼요. 「실제로 연 사람」은 폰이나 패드에서 앱을 앞에 2초 이상 띄운 뒤 사용을 마쳤다고 보고한 사람이에요. 고착도 = DAU ÷ MAU(MAU 5명 밑은 가림).</p>
       <p>질문 = 동기화된 채팅 질문(구독자 포함 · 지운 대화도 셈 · 대화 동기화를 끈 사람은 빠져요). 체험 시작 = 수익 · 유지와 같은 뜻. 답 → 행동 · 답 끝 = 아래 「기능 · AI 행동」 · 「AI 답 속도」와 같은 뜻.</p>
       <p>지금 = 5분 · 15분 · 1시간 안에 활동한 사람. 오늘 = 한국 시간 0시부터.</p>
       <p>시험 계정(운영 설정 ops.test_users 목록)은 이 페이지의 모든 사람 · 건수에서 빼요. AI 답 속도 · 갈래별 표는 사람 칸이 없는 익명 기록이라 그대로예요.</p>
     </div>
     <div class="live"><span class="label">지금 쓰는 사람</span><span><span class="num" id="a5">–</span>명</span><span>15분 <b id="a15">–</b> · 1시간 <b id="a60">–</b> · 1시간 물어본 사람 <b id="qa1">–</b></span></div>
     <div class="kpis" id="kpis" role="list" aria-label="오늘 숫자와 최근 14일 추세"></div>
-    <div class="line">구독 중 <b id="subNow">–</b>명 · 월간 <b id="subM">–</b> · 연간 <b id="subY">–</b></div>
+    <div class="line">유효 구독 <b id="subNow">–</b>건 · 월간 <b id="subM">–</b> · 연간 <b id="subY">–</b></div>
     <div class="line" id="tuLine" hidden>시험 계정 <b id="tuN">–</b>명 제외 · AI 답 속도 · 갈래별 표(익명)는 그대로</div>
     <div class="chart">
       <div class="chart-head"><div class="label">오늘 시간별 질문</div><div class="sub" id="chHrcap">&nbsp;</div></div>
@@ -1030,9 +1144,15 @@ details.vmore[open] > summary { margin-bottom: 10px; }
   const setText = (id, t) => { $(id).textContent = t; };
 
   // 주소의 # 뒤(#register=… · 옛 #토큰)는 읽자마자 지운다 — 주소창 · 방문 기록 · 공유에 남지 않게.
-  let regToken = "";
+  let regToken = "", appleReport = "", appleRelogin = "", appleNote = "";
+  const appleKey = "aria.ops.apple.last", appleStamp = "aria.ops.apple.collected";
   if (location.hash) {
     const h = location.hash.slice(1);
+    if (h.startsWith("apple14=")) {
+      const packet = h.slice(8);
+      if (/^[A-Za-z0-9_-]{1,2048}\.[A-Za-z0-9_-]{86}$/.test(packet)) appleReport = packet;
+      else appleNote = "이번 Apple 조회 값 없음 · 아래는 마지막 저장 기록이에요.";
+    }
     if (h.startsWith("register=")) { try { regToken = decodeURIComponent(h.slice(9)); } catch (e) { regToken = ""; } }
     try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* 그대로 둔다 */ }
   }
@@ -1073,7 +1193,15 @@ details.vmore[open] > summary { margin-bottom: 10px; }
   const setState = (kind, text) => { document.body.dataset.state = kind; setText("state", text); };
   const lockMsg = (t) => setText("lockMsg", t || "");
   function lockUI(msg) {
+    resetQuality();
+    itemDays(null);
+    insightDays(null);
+    firstWeeks(null);
+    consentWeeksView(null);
+    $("metaSpend").value = $("metaDay").value = "";
+    setText("metaStatus", "");
     const reg = !!regToken;
+    setText("appleLock", "Apple 지출 값 없음 · 마지막으로 채운 날 " + lastApple());
     setText("lockTitle", reg ? "이 기기 등록" : "회장님만 볼 수 있어요");
     setText("lockSub", reg ? "Face ID · Touch ID로 이 기기를 등록해요. 최대 2대(폰 · 맥)." : "등록한 기기의 Face ID · Touch ID로 열어요.");
     setText("unlockLabel", reg ? "Face ID로 등록" : "Face ID로 열기");
@@ -1226,6 +1354,7 @@ details.vmore[open] > summary { margin-bottom: 10px; }
       lockMsg("");
       document.body.dataset.view = "stats";
       if (!cur) boot();
+      if (appleRelogin) { appleReport = appleRelogin; appleRelogin = ""; }
       load();
     } catch (e) {
       const m = explain(e, reg);
@@ -1532,6 +1661,7 @@ details.vmore[open] > summary { margin-bottom: 10px; }
   }
   // ── 앱 사용(usage) — 칸이 아직 안 쌓였으면 0 대신 「…부터 쌓여요」 ─────────────
   const ENTRY_KO = {
+    synapse_insight: "시냅스 인사이트",
     onboarding: "온보딩", alarm: "알람", credit: "AI 동전", settings: "설정", chat_quota: "채팅 한도", dday: "디데이",
     nudge_dday: "권유 · 디데이", nudge_tasks5: "권유 · 할 일 5개", nudge_day3: "권유 · 3일째",
     account: "계정", timecapsule: "타임캡슐", nag: "끝낼 때까지 알림", free_slot: "빈 시간 넣기", weekly_report: "주간 리포트", theme: "테마",
@@ -2206,6 +2336,7 @@ details.vmore[open] > summary { margin-bottom: 10px; }
       td(tr, (c) => pcRate(c, b ? rc(b.bought, b.shown, b.buy_rate) : null, S));
     };
     if (ok) for (const e of F30.entries) cellRow(tb, ENTRY_KO[e.entry] || e.entry, four(by7.get(e.entry), e));
+    if (ok && !F30.entries.some((e) => e.entry === "synapse_insight")) cellRow(tb, ENTRY_KO.synapse_insight, four(null, null));
     if (ok && F30.all.shown > 0) cellRow(tb, "전체", four(F7.all, F30.all));
     setText("cvEmpty", ok && !F30.all.shown ? "최근 30일 결제 화면 기록이 없어요." : "");
     // ② 권유 토스트 — 30일 창(토스트마다 · 끝 줄 = 전체) + 최근 7일 한 줄
@@ -2248,10 +2379,11 @@ details.vmore[open] > summary { margin-bottom: 10px; }
     routine_done: "루틴 완료", journal: "기록", files: "사진 · 파일", voice: "음성 메모", people: "사람 추가", synapse: "시냅스 새 낱말", briefing: "브리핑",
   };
   const STEP_KO = {
+    synmap: "시냅스", brief: "브리핑", timeline: "타임라인",
     welcome: "시작 화면", name: "호칭", persona: "말투", interests: "관심사", checkin: "체크인", calendar: "캘린더", location: "위치",
     ai_consent: "AI 동의", apple: "애플 로그인", pro: "Pro 안내", done: "끝",
   };
-  const PICK_KO = [["ai_consent", "agree", "AI 동의"], ["ai_consent", "decline", "거절"], ["apple", "apple", "애플 로그인"], ["apple", "later", "나중에"],
+  const PICK_KO = [["ai_consent", "agree", "AI 동의"], ["apple", "apple", "애플 로그인"], ["apple", "later", "나중에"],
     ["persona", "tone_friend", "말투 친구"], ["persona", "tone_warm", "따뜻"], ["persona", "tone_crisp", "간결"], ["persona", "tone_coach", "코치"]];
   function renderUx(x, today) {
     setText("uxEmpty", x ? "" : "기능 숫자를 못 불러왔어요.");
@@ -2294,10 +2426,9 @@ details.vmore[open] > summary { margin-bottom: 10px; }
     const has = !!(ob && ob.steps.some((s) => s.u28 > 0));
     $("obTable").hidden = !has;
     setText("obEmpty", has || !ob ? "" : ob.from ? "온보딩 기록은 " + md(ob.from) + "부터 쌓여요" + (today && today > ob.from ? " · 아직 들어온 기록이 없어요." : ".") : "온보딩 기록은 아직 수집 전이에요.");
-    setText("obCap", has ? "28일 " + fmt(ob.steps[0].u28) + "명 시작" : " ");
+    setText("obCap", has ? "보고한 사람 수" : " ");
     if (has) {
-      const w7 = ob.steps[0].u7, w28 = ob.steps[0].u28;
-      tableRows("tOb", ob.steps.map((s) => [STEP_KO[s.step] || s.step, fmt(s.u7) + (w7 ? " · " + share(s.u7, w7) : ""), fmt(s.u28) + (w28 ? " · " + share(s.u28, w28) : "")]));
+      tableRows("tOb", ob.steps.map((s) => [STEP_KO[s.step] || s.step, fmt(s.u7), fmt(s.u28)]));
       const pick = PICK_KO.map(([st, ac, nm]) => { const r = ob.actions.find((y) => y.step === st && y.action === ac); return nm + " " + fmt(r ? r.u28 : 0); });
       setText("obPick", "28일 고른 것 — " + pick.join(" · "));
     } else setText("obPick", " ");
@@ -2363,6 +2494,7 @@ details.vmore[open] > summary { margin-bottom: 10px; }
     });
   }
   function renderValue(v) {
+    setText("fateDetail", "");
     setText("valEmpty", v ? "" : "유지 · 가치 숫자를 못 불러왔어요.");
     $("valBody").hidden = !v;
     if (!v) {
@@ -2428,7 +2560,13 @@ details.vmore[open] > summary { margin-bottom: 10px; }
       : { l: AGAIN_KO[f.key] || f.key, f: f.rate, dim: f.prev < SOLID_N, warn: f.prev < SOLID_N, t: pct(f.rate) + " · " + fmt(f.again) + "/" + fmt(f.prev) + "명" }));
 
     // 할일의 운명
-    const fa = v.fate;
+    const fa = v.fate, detail = fa.detail;
+    if (detail && fa.ai.n >= MIN_N) {
+      const rate = (k, n) => n < MIN_N ? SHORT : fmt(k) + "/" + fmt(n) + " (" + p1(k / n, 1) + ")";
+      setText("fateDetail", "AI 할 일 7일 안 완료 " + rate(fa.ai.done, fa.ai.n) +
+        " · 날짜 없음 " + rate(detail.blankDone, detail.blank) + " · 시각 알림 " + rate(detail.alertDone, detail.alert) +
+        " · 10분 안 미완료 삭제 " + rate(detail.quick, fa.ai.n) + " · 알림은 현재 설정 기준이에요.");
+    }
     setText("fateCap", md(fa.from) + "~" + md(fa.to) + " 만든 것");
     stackBars("chFate", [["AI가 만듦", fa.ai], ["직접 만듦", fa.direct]].map(([nm, x]) => x.n < MIN_N
       ? { l: nm + " " + fmt(x.n) + "개", t: SHORT, segs: [] }
@@ -2784,7 +2922,7 @@ details.vmore[open] > summary { margin-bottom: 10px; }
     const b = s.biz || null;
     if (b) {
       const t = b.trials, n = t.daily.length, pts = t.daily.slice(-14), from = n - pts.length;
-      kpiRow("kT", { v: fmt(t.daily[n - 1]) + "명", sub: "체험 중 " + fmt(t.now) + "명", pts: pts,
+      kpiRow("kT", { v: fmt(t.daily[n - 1]) + "건", sub: "체험 중 " + fmt(t.now) + "건", pts: pts,
         day: (i) => { const q = dayAt(t.days_from, from + i); return q.m + "/" + q.d; }, fmt: unitFmt("명"),
         deltas: [dCnt(t.daily[n - 1], t.same.y), dCnt(t.daily[n - 1], t.same.wk), dCnt(t.same.r7, t.same.p7)] });
     } else if (fresh.has("biz")) kpiEmpty("kT", "못 불러왔어요");
@@ -2983,7 +3121,7 @@ details.vmore[open] > summary { margin-bottom: 10px; }
       if (extra === undefined) vSpark(t, sp); else hn("div", "c vx", t, extra);
     };
     // growth1105(표 14 13번 줄) — 가입 = 온보딩 끝 · 사용자 = 앞에서 연 사람 ∪ 질문한 사람(reach.front). 앱 보고는 다음 날 올라와 오늘 칸이 없다(null) →
-    //   사용자 · 앞에서 연 사람 = 어제(덜 참) · 이튿날 다시 = 그제 끝낸 사람. 옛 DAU(토큰 갱신 포함)는 「설치 남은 사람」으로 이름만 바꿔 맨 끝.
+    //   사용자 · 앞에서 연 사람 = 어제(덜 참) · 이튿날 다시 = 그제 끝낸 사람. DAU는 오늘 수와 어제 하루를 같이 표시.
     const fr = rc ? rc.front : undefined, fn = fr ? fr.done.length : 0;
     const d1r = (i) => (fr && fr.done[i] > 0 && isNum(fr.d1[i]) ? fr.d1[i] / fr.done[i] : null);
     tile("가입 · 온보딩 끝", n0(fr ? fr.done[fn - 1] : undefined), fr ? "어제 " + n0(fr.done[fn - 2]) + " · 첫 실행(설치) " + n0(s && s.signups ? s.signups.total : undefined) : "–",
@@ -2997,9 +3135,10 @@ details.vmore[open] > summary { margin-bottom: 10px; }
     tile("첫 질문", n0(fr ? fr.q1[fn - 1] : undefined), fr ? "어제 " + n0(fr.q1[fn - 2]) : "–", fr ? fr.q1.slice(-14) : null);
     tile("이튿날 다시", p1(d1r(fn - 3)), fr ? "그제 끝낸 " + n0(fr.done[fn - 3]) + "명 중 " + n0(fr.d1[fn - 3]) + " · 덜 참" : "–",
       fr ? fr.done.map((_, i) => d1r(i)).slice(-16, -2) : null);
-    tile("앞에서 연 사람 · 어제", n0(fr ? fr.open[fn - 2] : undefined), fr ? "덜 참 · 그제 " + n0(fr.open[fn - 3]) : "–", fr ? fr.open.slice(-15, -1) : null);
-    tile("설치 남은 사람", n0(rc ? rc.dau.today : undefined), rc ? "백그라운드 포함 · 어제 이맘때 " + n0(rc.dau.y) + " · 지난주 " + n0(rc.dau.wk) : rc === null ? "DAU 숫자를 못 불러왔어요." : "–",
-      rc ? rc.dau.daily.slice(-14) : null);
+    tile("실제로 연 사람 · 어제", fr && isNum(fr.open[fn - 2]) ? n0(fr.open[fn - 2]) : "값 없음",
+      "2초 이상 · 오늘은 내일부터 집계", fr ? fr.open.slice(-15, -1) : null);
+    tile("DAU · 어제", rc ? n0(rc.dau.daily[rc.dau.daily.length - 2]) : "값 없음", rc ? "오늘 " + n0(rc.dau.today) + "명 · 뒤에서 갱신한 사람 포함" : rc === null ? "DAU 숫자를 못 불러왔어요." : "–",
+      rc ? rc.dau.daily.slice(-15, -1) : null);
     const tu = s && typeof s.test_users === "number" && s.test_users > 0 ? s.test_users : 0;
     setText("dayNote", s && s.at ? " · " + kstClock(s.at).slice(0, 5) + " 기준" + (tu ? " · 시험 계정 " + fmt(tu) + " 제외" : "") +
       " · 점선 끝 = 아직 차는 날(앱 보고는 다음 날 올라와 오늘 칸이 없어요)" : "");
@@ -3034,26 +3173,257 @@ details.vmore[open] > summary { margin-bottom: 10px; }
       { label: "최근 30일 날마다 가입 — Apple 로그인과 게스트 쌓은 막대" });
     facts(box, [["지난 7일", f ? n0(f.signups) : "–"], ["Apple", f && f.signups > 0 ? p1(f.apple / f.signups) : "–"], ["광고로 온 가입(7일 · 귀속)", ad && ad.d7 ? n0(ad.d7.real) : "–"]]);
     if (bz === null) hn("p", "vnote", box, "사업 숫자를 못 불러왔어요.");
-    const ac = s ? s.adcost : undefined, sub = subHead(box, "설치당 광고비", "하루 · USD");
+    const ac = s ? s.adcost : undefined, sub = subHead(box, "광고비", "하루 · USD");
+    const day = $("metaDay"), button = $("metaSave");
+    clear($("tAdDays"));
+    button.disabled = metaBusy || !ac || !ac.channels;
+    const last = lastApple(ac && ac.last_apple);
+    hn("p", "opsNote", sub, (appleNote || "Apple 지출") + " · 마지막으로 채운 날 " + last + " (한국)");
     if (ac === null) { failNote(sub, null, "광고 비용"); return; }
     if (!ac || !ac.channels) { failNote(sub, undefined); return; }
-    if (!(ac.rows > 0)) { hn("p", "vnote", sub, "광고 비용이 아직 없어요."); return; }
-    const A0 = ac.channels.apple, M0 = ac.channels.meta, nAll = A0.spend.length;
-    let first = nAll;
-    for (let i = 0; i < nAll; i++) if (isNum(A0.spend[i]) || isNum(M0.spend[i])) { first = i; break; }
-    const from = Math.max(0, Math.min(first, nAll - 14)), cut = (c) => ({ spend: c.spend.slice(from), installs: c.installs.slice(from), cpi: c.cpi.slice(from), d7: c.d7 });
-    const A = cut(A0), M = cut(M0), labs = A.cpi.map((_, i) => mdOf(ac.days_from, from + i));
+    const A = ac.channels.apple, M = ac.channels.meta, n = A.spend.length;
+    const key = (i) => new Date(Date.parse(ac.days_from) + i * 86400000).toISOString().slice(0, 10);
+    const money = (x) => isNum(x) ? usdV(x) : "값 없음";
+    day.min = key(0);
+    day.max = key(n - 1);
+    if (!day.value) day.value = day.max;
+    const rows = [];
+    for (let i = n - 1; i >= 0; i--) {
+      const entered = M.entered && M.entered[i];
+      rows.push([mdOf(ac.days_from, i), money(A.spend[i]), money(M.spend[i]), entered ? mdOf(entered, 0) : "값 없음"]);
+    }
+    tableRows("tAdDays", rows);
+    const latest = (c, apple) => {
+      const i = apple && key(n - 1) > new Date().toISOString().slice(0, 10) ? n - 2 : n - 1;
+      return [(apple ? "Apple " : "Meta ") + mdOf(ac.days_from, i), money(c.spend[i]) +
+        (!apple && c.entered && c.entered[i] ? " · " + mdOf(c.entered[i], 0) + " 입력" : "")];
+    };
+    facts(sub, [latest(A, true), latest(M, false)]);
+    const week = (name, c) => [name + " 7일(" + n0(c.d7.days) + "일 기록)", c.d7.days ? money(c.d7.spend) : "값 없음"];
+    facts(sub, [week("Apple", A), week("Meta", M)]);
+    hn("p", "opsNote", sub, "Apple은 UTC 날짜(한국 아침 9시 시작), Meta는 광고 관리자 날짜예요. 7일 합계는 기록이 있는 날만 더해요. 오늘 금액은 바뀔 수 있어요.");
+    if (!ac.rows) return;
+    subHead(sub, "설치당 광고비", "USD");
     legend(sub, [["c1", "Apple Ads"], ["c2", "Meta"]]);
-    const one = (nm, c, i) => nm + " " + (isNum(c.cpi[i]) ? usdV(c.cpi[i]) + "(지출 " + usdV(c.spend[i]) + " · 설치 " + n0(c.installs[i]) + ")" : isNum(c.spend[i]) ? "설치 0 · 지출 " + usdV(c.spend[i]) : "–");
+    const labs = A.cpi.map((_, i) => mdOf(ac.days_from, i));
+    const one = (nm, c, i) => nm + " " + money(c.cpi[i]) + " · 지출 " + money(c.spend[i]) +
+      " · 설치 " + (isNum(c.installs[i]) ? n0(c.installs[i]) : "값 없음");
     vLines(sub, labs, [{ name: "Apple", vals: A.cpi, k: "vk1", f: "vf1" }, { name: "Meta", vals: M.cpi, k: "vk2", f: "vf2" }],
       { height: 130, fmt: usdV, tick: usdT, dash: labs.length, left: 34, label: "날마다 설치당 광고비 — Apple Ads와 Meta(USD)", tip: (i) => labs[i] + " · " + one("Apple", A, i) + " · " + one("Meta", M, i) });
-    facts(sub, [["Apple 7일", usdV(A.d7.cpi)], ["Meta 7일", usdV(M.d7.cpi)], ["지출 7일", usdV(A.d7.spend + M.d7.spend)], ["설치 7일", n0(A.d7.installs + M.d7.installs)]]);
-    hn("p", "vnote", sub, "날 = 광고 콘솔의 날(Apple = UTC) · 운영자가 넣은 지출 ÷ 설치" + (ac.last ? " · 마지막 입력 " + mdOf(new Date(Date.parse(ac.last) + 9 * 3600000).toISOString().slice(0, 10), 0) : ""));
+    facts(sub, [["Apple 7일", money(A.d7.cpi)], ["Meta 7일", money(M.d7.cpi)]]);
+    hn("p", "opsNote", sub, "설치당 비용은 지출과 설치 수가 함께 있을 때만 계산해요.");
+  }
+
+  // 잠금 화면에 남기는 것은 이 브라우저에서 확인한 한국 날짜뿐이다.
+  let appleDate = "";
+  function lastApple(day) {
+    const valid = (d) => typeof d === "string" && /^\d{4}-\d{2}-\d{2}$/.test(d);
+    try {
+      const stored = localStorage.getItem(appleKey);
+      if (valid(stored) && stored > appleDate) appleDate = stored;
+    } catch { /* 메모리에만 */ }
+    if (valid(day) && day > appleDate) {
+      appleDate = day;
+      try { localStorage.setItem(appleKey, day); } catch { /* 메모리에만 */ }
+    }
+    return appleDate || "기록 없음";
+  }
+
+  // 이 Mac의 바로가기를 열 때만. 패스키로 연 뒤 한 묶음, 평소 새로고침에는 보내지 않는다.
+  async function fillApple() {
+    const auth = session, report = appleReport;
+    if (!report || !auth || auth.e <= Date.now() + 5000) return;
+    appleReport = "";
+    const stop = new AbortController(), timer = setTimeout(() => stop.abort(), 10000);
+    try {
+      const batch = JSON.parse(new TextDecoder().decode(b64uToBuf(report.split(".")[0])));
+      if (typeof batch.at !== "string" || batch.at.slice(0, 10) !== new Date().toISOString().slice(0, 10)) throw Error();
+      try { if (localStorage.getItem(appleStamp) === batch.at) return; } catch { /* 서버도 중복 방지 */ }
+      const r = await fetch(API + "/adcost/apple", {
+        method: "POST", cache: "no-store", credentials: "omit", redirect: "error", referrerPolicy: "no-referrer",
+        headers: { authorization: "Bearer " + auth.t, "content-type": "application/json" },
+        body: JSON.stringify({ report }), signal: stop.signal,
+      });
+      if (!r.ok) {
+        if (r.status === 404 && session === auth) appleRelogin = report;
+        throw Error();
+      }
+      const { entered } = await r.json();
+      if (session !== auth) return;
+      if (entered !== null && !/^\d{4}-\d{2}-\d{2}$/.test(entered)) throw Error();
+      lastApple(entered);
+      try { localStorage.setItem(appleStamp, batch.at); } catch { /* 서버도 중복 방지 */ }
+      const count = batch.days.filter(Boolean).length;
+      appleNote = "Apple 최근 14일 중 " + count + "일 확인" + (count < 14 ? " · 나머지는 새 값 없음" : "");
+    } catch {
+      if (session === auth) appleNote = "이번 Apple 조회 값 없음 · 아래는 마지막 저장 기록이에요. 맥의 바로가기로 다시 열어 주세요.";
+    } finally { clearTimeout(timer); }
+  }
+
+  let metaBusy = false;
+  async function saveMeta() {
+    if (metaBusy || !session) return;
+    const day = $("metaDay"), amount = $("metaSpend"), button = $("metaSave"), auth = session;
+    const spend = amount.value.trim(), date = day.value;
+    if (!date || !day.min || date < day.min || date > day.max || !/^(0|[1-9]\d{0,7})(\.\d{1,2})?$/.test(spend)) {
+      setText("metaStatus", "최근 30일 중 하루와 달러 금액을 소수점 두 자리까지 넣어 주세요.");
+      return;
+    }
+    metaBusy = button.disabled = day.disabled = amount.disabled = true;
+    setText("metaStatus", "저장하고 있어요.");
+    try {
+      const r = await fetch(API + "/adcost/meta", {
+        method: "POST", cache: "no-store", credentials: "omit", redirect: "error", referrerPolicy: "no-referrer",
+        headers: { authorization: "Bearer " + auth.t, "content-type": "application/json" },
+        body: JSON.stringify({ day: date, spend }),
+      });
+      if (!r.ok) throw new Error("save");
+      const { entered } = await r.json();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(entered)) throw new Error("date");
+      if (session !== auth) return;
+      amount.value = "";
+      setText("metaStatus", date + " 지출 " + usdV(Number(spend)) + " 저장 · 넣은 날 " + entered + " (한국)");
+      load();
+    } catch {
+      if (session === auth) setText("metaStatus", "저장을 확인하지 못했어요. 새로고침한 뒤 금액을 확인해 주세요.");
+    } finally {
+      metaBusy = day.disabled = amount.disabled = false;
+      button.disabled = !session || !cur || !cur.adcost;
+    }
   }
 
   // ④ 쓰는 사람(앱 연 사람 · 질문한 사람 · 같은 단위) + 앱 판(viz.versions)
   const verName = (v) => (v === "old" ? "1.1.4 이하" : v === "other" ? "기타" : v);
+  const noSample = "아직 없음";
+  const panelDay = x => typeof x === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x) &&
+    Number.isFinite(Date.parse(x)) && new Date(x).toISOString().slice(0, 10) === x;
+  const panelCount = x => Number.isSafeInteger(x) && x >= 0 && x <= 1000000000;
+  const itemLabels = [
+    ["glasses.round", "둥근 안경"], ["hat.beanie", "방울 비니"], ["hat.cap", "볼캡"], ["hat.wreath", "꽃 화관"],
+    ["hat.bucket", "버킷햇"], ["glasses.star", "별 선글라스"], ["hat.beret", "베레모"], ["glasses.pixel", "픽셀 선글라스"],
+    ["hat.sunhat", "밀짚모자"], ["hat.party", "고깔모자"], ["hat.frog", "개구리 모자"], ["glasses.cateye", "캣아이 안경"],
+    ["hat.chef", "요리사 모자"], ["hat.grad", "학사모"], ["hat.wizard", "마법사 모자"], ["hat.crown", "유리 왕관"],
+    ["shape.cleanCoral", "둥근 머리"], ["shape.amberWing", "날개"], ["shape.mintSprout", "새싹"], ["shape.lavenderEars", "둥근 귀"]
+  ];
+  function itemDays(s) {
+    const reach = s && s.reach, day = $("itemDay");
+    const dates = reach && panelDay(reach.days_from) ? Array.from({ length: 15 }, (_, i) =>
+      new Date(Date.parse(reach.days_from) + (14 - i) * 86400000).toISOString().slice(0, 10)) : [];
+    if (day.dataset.from !== dates.join(",")) {
+      day.dataset.from = dates.join(",");
+      clear(day);
+      for (const key of dates) {
+        const option = document.createElement("option");
+        option.value = option.textContent = key;
+        day.appendChild(option);
+      }
+      day.value = dates[0] || "";
+    }
+    day.disabled = !dates.length;
+    $("itemDate").hidden = day.disabled;
+    const data = reach && Array.isArray(reach.item_unlocks) && reach.item_unlocks.length <= dates.length * itemLabels.length ? reach.item_unlocks : [];
+    const selected = data.filter(r => r && r.day === day.value);
+    let seen = false;
+    const rows = itemLabels.map(([key, label]) => {
+      const matches = selected.filter(r => r.item_key === key);
+      if (matches.length !== 1 || !panelCount(matches[0].unlock_count)) return [label, noSample, noSample];
+      seen = true;
+      const { unlock_count: n, median_days: d } = matches[0];
+      const known = n >= 5 && Number.isFinite(d) && d >= 0 && Number.isSafeInteger(d * 2);
+      return [label, fmt(n) + "건", known ? fmt(d) + "일" : noSample];
+    });
+    setText("itemState", seen ? day.value : noSample);
+    $("itemTable").hidden = !seen;
+    $("itemMissing").hidden = seen;
+    $("itemHelp").hidden = !seen;
+    tableRows("tItems", seen ? rows : []);
+  }
+
+  // 운영자가 고른 하루 실측 합계만 쓴다. 파일과 결과는 서버나 화면 캐시에 넣지 않는다.
+  function qualityDaily(x) {
+    const valid = r => r && panelCount(r.total) && panelCount(r.done) && r.done <= r.total;
+    const fields = ["day", "total", "done", "partial", "failed", "done_rate", "avg_ms", "new_failures", "fixed", "categories", "cost_micro_usd"];
+    if (!valid(x) || !Object.keys(x).every(k => fields.includes(k)) || !panelDay(x.day) || !panelCount(x.failed) || !panelCount(x.partial) ||
+        x.done + x.partial + x.failed !== x.total || !panelCount(x.new_failures) || x.new_failures > x.failed ||
+        !(x.avg_ms === null || (Number.isFinite(x.avg_ms) && x.avg_ms >= 0)) ||
+        !Array.isArray(x.categories) || x.categories.length > 100) return null;
+    let total = 0, done = 0;
+    const names = new Set();
+    for (const r of x.categories) {
+      if (!valid(r) || !Object.keys(r).every(k => ["name", "total", "done", "done_rate"].includes(k)) ||
+          !r.total || typeof r.name !== "string" || !r.name.trim() || r.name.length > 64 ||
+          /[<>\u0000-\u001f]/.test(r.name) || names.has(r.name)) return null;
+      names.add(r.name);
+      total += r.total;
+      done += r.done;
+    }
+    return total === x.total && done === x.done ? x : null;
+  }
+
+  function showQuality(x, message) {
+    const q = x && x.total ? x : null;
+    const rate = r => fmt(Math.round(1000 * r.done / r.total) / 10) + "%";
+    const row = (label, r) => [label, fmt(r.done) + " / " + fmt(r.total), rate(r)];
+    setText("qaState", q ? "해냄 " + rate(q) : noSample);
+    setText("qaDay", message || (x ? x.day + " (한국) · " + (q ? "실측 " + fmt(q.total) + "건" : "실측 " + noSample) :
+      "실측한 하루 합계를 열어 주세요."));
+    setText("qaTime", q && q.avg_ms !== null ? fmt(q.avg_ms / 1000) + "초" : noSample);
+    setText("qaNew", q ? fmt(q.new_failures) + "건" : noSample);
+    tableRows("tQuality", q ? [row("전체", q), ...q.categories.map(r => row(r.name, r))] : [["전체", noSample, noSample]]);
+  }
+  let qaRead = 0;
+  function resetQuality() {
+    qaRead++;
+    $("qaFile").value = "";
+    showQuality(null);
+  }
+  async function openQuality() {
+    const file = $("qaFile").files[0], auth = session;
+    $("qaFile").value = "";
+    if (!file || !auth || auth.e <= Date.now()) return;
+    const id = ++qaRead;
+    showQuality(null, "하루 합계를 읽고 있어요.");
+    let daily = null;
+    try {
+      if (file.size <= 65536 && file.name === "daily.json") daily = qualityDaily(JSON.parse(await file.text()));
+    } catch { /* 잘못된 파일의 내용과 경로를 표시하지 않는다. */ }
+    if (id !== qaRead || auth !== session || auth.e <= Date.now()) return;
+    if (daily) showQuality(daily);
+    else showQuality(null, "하루 합계를 확인할 수 없어요. daily.json을 다시 골라 주세요.");
+  }
+
+  // 기기 예약에는 관측값이 없다. 서버 숫자도 명시적으로 온 0만 0이다.
+  function winbackDays(s) {
+    const wb = s && s.reach && s.reach.winback, day = $("wbDay");
+    const data = wb && Array.isArray(wb.daily) ? wb.daily : [];
+    const dates = [...new Set(data.map(x => x.day))].reverse();
+    if (day.dataset.from !== dates.join(",")) {
+      day.dataset.from = dates.join(",");
+      clear(day);
+      for (const key of dates) {
+        const option = document.createElement("option");
+        option.value = option.textContent = key;
+        day.appendChild(option);
+      }
+      day.value = dates[0] || "";
+    }
+    day.disabled = !dates.length;
+    const ok = wb && wb.source === "server";
+    const value = x => ok && Number.isSafeInteger(x) && x >= 0 ? fmt(x) : "측정 불가";
+    const rows = [7, 14, 30, 60].map(stage => {
+      const r = data.find(x => x.day === day.value && x.stage === stage) || {};
+      return [stage + "일", value(r.sent), value(r.failed), value(r.opened_24h), value(r.returned_7d)];
+    });
+    const seen = rows.some(row => row.slice(1).some(x => x !== "측정 불가"));
+    setText("wbState", seen ? day.value : "측정 불가");
+    setText("wbNote", ok ? "시도한 날 기준이에요. 관측하지 못한 값은 측정 불가로 표시해요." :
+      wb && wb.source === "none" ? "기기에서만 예약한 알림은 서버에 기록이 남지 않아요." : "서버 집계가 없어 지금은 확인할 수 없어요.");
+    tableRows("tWinback", rows);
+  }
+
   function vUsers(s) {
+    itemDays(s);
+    winbackDays(s);
     const box = $("vUsers");
     clear(box);
     const rc = s ? s.reach : undefined, tr = s ? s.trend : undefined;
@@ -3063,9 +3433,9 @@ details.vmore[open] > summary { margin-bottom: 10px; }
     const ask = dl.map((_, i) => (tr && i - off >= 0 && isNum(tr.askers.daily[i - off]) ? tr.askers.daily[i - off] : null));
     vLines(box, dl, [{ name: "사용자", vals: rc && rc.front ? rc.front.user : [], k: "vk1", f: "vf1", dash: dl.length - 2 }, { name: "질문", vals: ask, k: "vk2", f: "vf2" }],
       { label: "최근 15일 날마다 사용자(앞에서 연 사람과 질문한 사람)와 질문한 사람" });
-    facts(box, [["설치 남은 사람 주간", rc ? n0(rc.wau.today) : "–"], ["월간", rc ? n0(rc.mau.today) : "–"], ["하루/월", rc ? p1(rc.stick.today) : "–"]]);
+    facts(box, [["WAU · 7일", rc ? n0(rc.wau.today) : "–"], ["월간", rc ? n0(rc.mau.today) : "–"], ["하루/월", rc ? p1(rc.stick.today) : "–"]]);
     hn("p", "vnote", box, rc === null ? "DAU 숫자를 못 불러왔어요." :
-      "사용자 = 앞에서 연 사람(앱 보고 · 다음 날 올라와 오늘은 비고 어제는 덜 참) 또는 질문한 사람(겹치면 한 명) · 설치 남은 사람 = 토큰 갱신 · AI 요청 · 질문(백그라운드 새로고침 포함)");
+      "사용자는 실제로 연 사람과 질문한 사람을 합쳐 한 번만 세요. 앱을 연 기록은 기기 날짜 기준으로 다음 날부터 들어와 어제 값도 바뀔 수 있어요. DAU는 로그인 갱신, AI 사용량 변경, 동기화한 질문 중 하나라도 있으면 세요.");
     const v = s ? s.viz : undefined, vr = v ? v.versions : null;
     // 회장님 10-24 13:50:17 「오늘 사용자보다 최신버전 업데이트가 더 적은데」 — 사람 칸은 결제 화면 · 평가를 본 사람만이라 「쓰는 사람」과 견주면 틀려 보인다.
     // 먼저 = AI 요청 판 비율(쓰는 판에 가장 가까움) · 사람 칸은 「결제 화면 · 평가 본 사람만」 이름을 박아 뒤로. 사람별 판 전부는 1.1.8+ 기기 줄로 459 뒤.
@@ -3074,9 +3444,9 @@ details.vmore[open] > summary { margin-bottom: 10px; }
     const P = vr.people, A = vr.ai;
     if (!P.total && !A.total) { hn("p", "vnote", sub, "최근 7일 판 기록이 없어요."); return; }
     vHbars(sub, A.rows.map((r) => ({ k: verName(r.v), w: r.share, v: n0(r.n) + "건", sm: p1(r.share), tip: verName(r.v) + " · " + n0(r.n) + "건 · " + p1(r.share, 1) })));
-    facts(sub, [["AI 요청", n0(A.total) + "건"], ["주간 설치 남은 사람", rc ? n0(rc.wau.today) + "명" : "–"]]);
+    facts(sub, [["AI 요청", n0(A.total) + "건"], ["WAU", rc ? n0(rc.wau.today) + "명" : "–"]]);
     hn("p", "vnote", sub, "결제 화면 · 평가 본 사람만(" + n0(P.total) + "명 · 일부): " + (P.rows.length ? P.rows.map((r) => verName(r.v) + " " + n0(r.n) + "명").join(" · ") : "–"));
-    hn("p", "vnote", sub, "모든 사람의 판을 남기는 표가 아직 없어요 — 위 막대는 요청 수 · 아래 사람 수는 결제 화면 · 권유 · 답 평가를 본 사람만이라 「주간 설치 남은 사람」과 같은 단위가 아니에요.");
+    hn("p", "vnote", sub, "모든 사람의 판을 남기는 표가 아직 없어요 — 위 막대는 요청 수 · 아래 사람 수는 결제 화면 · 권유 · 답 평가를 본 사람만이라 「WAU」과 같은 단위가 아니에요.");
   }
 
   // ⑤ 체험 → 구독 30일(하루 체험 시작) + 날마다 매출(viz.revenue · 정가 결제 총액)
@@ -3094,11 +3464,18 @@ details.vmore[open] > summary { margin-bottom: 10px; }
       if (extra === undefined) vSpark(t, sp); else hn("div", "c vx", t, extra);
     };
     // 10-26 23:35 회장님 「관리자페이지도 체험중, 구독중(결제중) 으로 업데이트 필요」 — 이름 그대로.
-    tile("구독 중(결제 중)", R ? n0(R.mrr.monthly_subs + R.mrr.yearly_subs) : "–",
+    tile("결제 중 · 건", R ? n0(R.mrr.monthly_subs + R.mrr.yearly_subs) : "–",
       R ? "월간 " + n0(R.mrr.monthly_subs) + " · 연간 " + n0(R.mrr.yearly_subs) + " · 월 반복 매출 " + wonV(R.mrr.gross) : bz === null ? "사업 숫자를 못 불러왔어요." : "–", null,
       R ? "이번 달 " + wonV(R.this_month.gross) + (T ? " · 체험 끝 결제 예정 " + wonV(T.expected.gross) : "") : "–");
-    tile("체험 중", n0(T ? T.now : undefined), T ? "갱신 켬 " + n0(T.now_renew_on) + " · 30일 취소 " + p1(T.cancel_rate) + " · 선 = 하루 시작" :
+    tile("체험 중 · 건", n0(T ? T.now : undefined), T ? "갱신 켬 " + n0(T.now_renew_on) + " · 30일 취소 " + p1(T.cancel_rate) + " · 선 = 하루 시작" :
       bz === null ? "사업 숫자를 못 불러왔어요." : "–", T ? T.daily.slice(-14) : null);
+    const subs = bz && bz.subscriptions;
+    if (subs && R && T) {
+      hn("p", "opsNote", box, "유효 구독 " + n0(subs.total) + "건 = 결제 " +
+        n0(R.mrr.monthly_subs + R.mrr.yearly_subs) + (subs.estimated ? "(추정 " + n0(subs.estimated) + " 포함)" : "") +
+        " + 첫 체험 " + n0(T.now) + " + 무료 혜택 " + n0(subs.free) + (subs.other ? " + 확인 중 " + n0(subs.other) : "") +
+        " · 같은 원거래는 한 번만 세고 시험 계정이 연결된 거래는 빼요.");
+    }
     legend(box, [["c1", "체험 시작"]]);
     vBars(box, T ? T.daily.map((_, i) => mdOf(T.days_from, i)) : [], [{ name: "체험 시작", vals: T ? T.daily : [], cls: "vf1" }],
       { height: 120, label: "최근 30일 날마다 무료 체험 시작 막대" });
@@ -3169,8 +3546,66 @@ details.vmore[open] > summary { margin-bottom: 10px; }
     tile("오류 · 끊김", h ? p1((h.error_rate || 0) + (h.cut_rate || 0), 1) : "–", tu && tu.d7 ? "7일 끊김 " + n0(tu.d7.cuts) : "–");
   }
 
-  const TOP_ALL = [vToday, vUsers, vWeek, vSignup, vNew, vBack, vSpeed, vTrial];
-  const TOP_OF = { snap: [vToday], trend: [vToday, vWeek, vUsers], reach: [vToday, vUsers], biz: [vSignup, vTrial, vNew, vBack], ads: [vSignup], adcost: [vSignup],
+  function requestDays(s) {
+    const d = s.turn && s.turn.daily, tr = s.trend, u = s.usage && s.usage.daily;
+    const requests = [], asks = [], show = (n) => isNum(n) ? fmt(n) : "값 없음";
+    for (let i = d && d.split ? d.n.length - 1 : -1; i >= 0; i--) {
+      const day = mdOf(d.days_from, i), x = d.split[i];
+      const index = (source) => source ? i + (Date.parse(d.days_from) - Date.parse(source.days_from)) / 86400000 : -1;
+      const j = index(tr), k = index(u);
+      requests.push([day, show(d.n[i]), ...["auto", "more", "first", "other"].map((key) => show(x && x[key]))]);
+      asks.push([day, show(tr && tr.askers.daily[j]), show(tr && tr.questions.daily[j]),
+        show(u && u.rows[k] > 0 && u.reasks ? u.reasks[k] : null)]);
+    }
+    tableRows("tRequests", requests);
+    tableRows("tAskDays", asks);
+  }
+
+  // 인사이트 하루 건수와 비용(한국 날짜). 쌓인 줄이 없는 칸은 0이 아니라 값 없음.
+  function insightDays(s) {
+    const rc = s && s.reach, data = rc && Array.isArray(rc.insight_cost) ? rc.insight_cost : [];
+    const key = (back) => new Date(Date.parse(rc.days_from) + (rc.dau.daily.length - 1 - back) * 86400000).toISOString().slice(0, 10);
+    const [today, yesterday, week] = data.length ? [key(0), key(1), key(6)] : ["", "", ""];
+    const out = [];
+    for (const [label, from, to] of [["오늘", today, today], ["어제", yesterday, yesterday], ["최근 7일", week, today]]) {
+      const rows = data.filter((r) => r.day >= from && r.day <= to);
+      const line = (name, list) => {
+        const sum = (k) => list.length && list.every((r) => isNum(r[k])) ? list.reduce((a, r) => a + r[k], 0) : null;
+        const runs = sum("runs"), micro = sum("micro");
+        out.push([label, name, runs === null ? "값 없음" : fmt(runs) + "건", micro === null ? "값 없음" : usdV(micro / 1e6)]);
+      };
+      line("전체", rows);
+      for (const b of [...new Set(rows.map((r) => r.build))].sort((a, z) => z - a)) line(b ? String(b) : "이전 형식", rows.filter((r) => r.build === b));
+    }
+    const [, , runs, cost] = out[0];
+    setText("insState", runs === cost ? "값 없음" : "오늘 " + runs + " · " + cost);
+    tableRows("tInsight", out);
+  }
+
+  // 체험을 시작한 주마다 Apple 동의(한국 월요일). 동의율 = 동의 ÷ (동의 + 미동의 만료). 스스로 끈 체험은 넣지 않는다.
+  function consentWeeksView(s) {
+    const rc = s && s.reach, data = rc && Array.isArray(rc.trial_consent) ? rc.trial_consent : [];
+    const rate = (a, n) => n === 0 ? "–" : n < 5 ? "표본 적음" : Math.round(a / n * 100) + "%";
+    const sum = (list) => [list.reduce((a, r) => a + r.accepted, 0), list.reduce((a, r) => a + r.accepted + r.lapsed, 0)];
+    const settled = data.filter((r) => r.settled).slice(-4), [a, n] = sum(settled);
+    setText("tcState", settled.length ? "최근 4주 " + a + "/" + n + (n >= 5 ? " · " + rate(a, n) : "") : "값 없음");
+    const md = (day) => Number(day.slice(5, 7)) + "/" + Number(day.slice(8, 10));
+    tableRows("tConsent", data.slice().reverse().map((r) => [md(r.week), fmt(r.trials), fmt(r.accepted), fmt(r.lapsed),
+      r.settled ? rate(r.accepted, r.accepted + r.lapsed) : "진행 중"]));
+  }
+
+  // 가입한 주(한국 날짜, 월요일)마다 첫 주에 하나라도 끝낸 사람과 2주차에 돌아온 사람. 7일이나 14일이 다 지난 가입만 센다.
+  function firstWeeks(s) {
+    const rc = s && s.reach, data = rc && Array.isArray(rc.first_week) ? rc.first_week : [];
+    const share = (k, n) => n ? pct(k / n) + " " + fmt(k) + "/" + fmt(n) : "아직";
+    const day = (key) => key.split("-").slice(1).map(Number).join("/");
+    setText("fwState", data.length ? day(data[0].week) + " 주 " + pct(data[0].done7 / data[0].n7) + " 끝냄" : "값 없음");
+    tableRows("tFirstWeek", data.length ? data.map((r) => [day(r.week), share(r.done7, r.n7),
+      fmt(r.small7) + "명 · " + fmt(r.small_done7) + "명", share(r.back14, r.n14)]) : [["값 없음", "", "", ""]]);
+  }
+
+  const TOP_ALL = [vToday, vUsers, vWeek, vSignup, vNew, vBack, vSpeed, insightDays, consentWeeksView, firstWeeks, vTrial];
+  const TOP_OF = { snap: [vToday], trend: [vToday, vWeek, vUsers], reach: [vToday, vUsers, insightDays, consentWeeksView, firstWeeks], biz: [vSignup, vTrial, vNew, vBack], ads: [vSignup], adcost: [vSignup],
     viz: [vUsers, vTrial, vNew], value: [vBack], turn: [vSpeed] };
   // 값 띄우기 — 누르거나 올리면 그 칸(data-tip) 글 · 떠나면 숨김.
   {
@@ -3251,6 +3686,15 @@ details.vmore[open] > summary { margin-bottom: 10px; }
     else if (k === "turn") renderTurn(s.turn || null);
     else if (k === "fric") renderFric(s.fric || null);
     if (k === "snap" || k === "trend" || k === "reach" || k === "biz" || k === "ux" || k === "turn") renderKpis();
+    if (k === "snap" || k === "biz") {
+      const sub = s.biz && s.biz.subscriptions;
+      if (sub) {
+        setText("subNow", fmt(sub.total));
+        setText("subM", fmt(sub.total - sub.yearly));
+        setText("subY", fmt(sub.yearly));
+      }
+    }
+    if (k === "turn" || k === "usage" || k === "trend") requestDays(s);
     if (TOP_OF[k]) for (const f of TOP_OF[k]) f(s); // 맨 위 한눈에(OPSVIZ458)
   }
   function paint(k) {
@@ -3383,6 +3827,9 @@ details.vmore[open] > summary { margin-bottom: 10px; }
     clearTimeout(timer);
     fresh = new Set();
     try {
+      const auth = session;
+      if (appleReport) await fillApple();
+      if (!session || session !== auth) return;
       const r = await fetch(API + "?stream=1", {
         headers: { authorization: "Bearer " + session.t },
         cache: "no-store",
@@ -3391,6 +3838,7 @@ details.vmore[open] > summary { margin-bottom: 10px; }
       });
       if (r.status === 404) { dropSession(); dropCache(); lockUI("다시 열어 주세요."); return; }
       if (!r.ok) throw new Error("http " + r.status);
+      appleRelogin = "";
       const ended = await readFrames(r);
       if (!ended || !cur) throw new Error("cut");
       // 옛 함수(늦게 생긴 덩어리 줄 없음 · 롤백) — 저장된 숫자로 그린 칸을 「–」 로 되돌린다.
@@ -3418,6 +3866,12 @@ details.vmore[open] > summary { margin-bottom: 10px; }
     d.hidden = !d.hidden;
     b.setAttribute("aria-expanded", String(!d.hidden));
   });
+  $("itemDay").addEventListener("change", () => itemDays(cur));
+  $("qaChoose").addEventListener("click", () => $("qaFile").click());
+  $("qaFile").addEventListener("change", openQuality);
+  resetQuality();
+  $("wbDay").addEventListener("change", () => winbackDays(cur));
+  $("metaSave").addEventListener("click", saveMeta);
   $("unlock").addEventListener("click", unlock);
   $("status").addEventListener("click", load);
   $("logout").addEventListener("click", () => { dropSession(); dropCache(); clearTimeout(timer); clearView(); lockUI(""); });
