@@ -391,25 +391,35 @@
       n.classList.add('run', 'wait'); io.observe(n);
     });
   }
-  // 끝: 흩어진 점이 Aria의 얼굴로 모임
+  // 끝: 흩어진 점이 앱 아이콘으로 모임
   var face = $('.face');
   face._go = function () {
     var box = face.parentNode, cv = document.createElement('canvas'), x = cv.getContext('2d'), d = Math.min(devicePixelRatio || 1, 2), W = box.clientWidth, H = box.clientHeight;
-    var o = box.getBoundingClientRect(), b = $('svg', face).getBoundingClientRect(), k = b.width / 172, g = 172 / 40, path = new Path2D($('path', face).getAttribute('d')), P = [], i, j, t0 = performance.now();
-    var eye = function (cx) { return Math.pow((i - cx) / 9, 2) + Math.pow((j - 132) / 14, 2) < 1; };
+    var o = box.getBoundingClientRect(), b = $('svg', face).getBoundingClientRect(), k = b.width / 1024, g = 1024 / 34, P = {}, i, j, n, c, u, v, t0 = performance.now();
+    var tilt = new DOMMatrix().translate(512, 512).rotate(-5).translate(-512, -512);
+    var L = $$('.m path', face).map(function (e) { var q = new Path2D(); q.addPath(new Path2D(e.getAttribute('d')), tilt); return [q, e.getAttribute('fill')]; });
     cv.className = 'fdots'; cv.width = W * d; cv.height = H * d; cv.style.width = W + 'px'; cv.style.height = H + 'px'; box.appendChild(cv);
-    for (j = 46 + g / 2; j < 206; j += g) for (i = 34 + g / 2; i < 206; i += g) if (x.isPointInPath(path, i, j) && !eye(101) && !eye(139)) P.push([b.left - o.left + (i - 34) * k, b.top - o.top + (j - 46) * k, Math.random(), Math.random()]);
+    for (j = g / 2; j < 1024; j += g) for (i = g / 2; i < 1024; i += g) {
+      u = Math.max(230 - i, i - 794, 0); v = Math.max(230 - j, j - 794, 0);
+      if (u * u + v * v > 52900) continue;
+      for (n = 0, c = '#1fa8ff'; n < L.length; n++) if (x.isPointInPath(L[n][0], i, j)) c = L[n][1];
+      (P[c] = P[c] || []).push([b.left - o.left + i * k, b.top - o.top + j * k, Math.random(), Math.random()]);
+    }
     (function f(t) {
       var e = (t - t0) / 1500, n, p, z, X, Y, R;
       x.setTransform(d, 0, 0, d, 0, 0); x.clearRect(0, 0, W, H);
-      if (e > 1.2) { cv.remove(); return; }
-      x.fillStyle = '#fff'; x.globalAlpha = e > 1 ? (1.2 - e) * 5 : 1; x.beginPath();
-      for (n = 0; n < P.length; n++) {
-        p = P[n]; z = 1 - Math.pow(1 - clamp((e - p[2] * 0.3) / 0.68), 4);
-        X = mix(p[2] * W, p[0], z); Y = mix(p[3] * H, p[1], z); R = mix(0.8, g * k * 0.36, z);
-        x.moveTo(X + R, Y); x.arc(X, Y, R, 0, 7);
-      }
-      x.fill(); requestAnimationFrame(f);
+      if (e > 1.35) { cv.remove(); return; }
+      x.globalAlpha = e > 1.15 ? (1.35 - e) * 5 : 1;
+      Object.keys(P).forEach(function (c) {
+        x.fillStyle = c; x.beginPath();
+        for (n = 0; n < P[c].length; n++) {
+          p = P[c][n]; z = 1 - Math.pow(1 - clamp((e - p[2] * 0.3) / 0.68), 4);
+          X = mix(p[2] * W, p[0], z); Y = mix(p[3] * H, p[1], z); R = mix(0.8, g * k * 0.42, z);
+          x.moveTo(X + R, Y); x.arc(X, Y, R, 0, 7);
+        }
+        x.fill();
+      });
+      requestAnimationFrame(f);
     })(t0);
   };
 

@@ -70,6 +70,8 @@ summary::-webkit-details-marker{display:none}
 .brand{display:flex;align-items:center;gap:8px;height:44px;padding-right:4px;border-radius:var(--r-p);color:var(--ink);font-size:var(--f-b)}
 .brand b{font-weight:var(--w-b)}
 .brand .i{width:26px;height:26px}
+.brand .i,.i.mark{border-radius:22.5%;background:url(/assets/icon-163b.svg) 0 0/100% 100%;box-shadow:0 0 0 .5px rgba(0,0,0,.14)}
+.brand .i use{display:none}
 .docnav{display:none}
 .where{display:none;align-items:center;gap:12px;font-size:var(--f-s);color:var(--ink2);padding:0 6px 0 14px}
 .mo .where,.where.on{display:flex}
@@ -232,8 +234,7 @@ body>footer:not(.foot) :is(a,b){color:var(--night1)}
 /* ---------- 404 ---------- */
 .is404{background:var(--ground)}
 .lost{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:calc(100vh - 220px);min-height:calc(100svh - 220px);text-align:center}
-.lost .m{width:104px;height:97px;margin-bottom:20px}
-.lost .f{fill:var(--face)}.lost .e{fill:var(--eye)}
+.lost .m{width:104px;height:104px;margin-bottom:20px;border-radius:22.5%}
 .doc .code{margin:0;font-size:var(--f-s);font-weight:var(--w-b);color:var(--ink2);font-variant-numeric:tabular-nums}
 .doc.lost h1{margin:4px 0 12px}
 .lost p{text-wrap:balance}

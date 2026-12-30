@@ -810,8 +810,8 @@ tr>:first-child{padding-left:calc(var(--hang) - 8px)}
 
 /* ---------- 끝과 꼬리 ---------- */
 .end{position:relative;margin-top:var(--sec);padding:var(--band-in) var(--gut);text-align:center;color:#fff;background:var(--blue2);overflow:hidden}
-.face{width:min(240px,50vw);margin:0 auto var(--s6)}
-.face path{fill:#fff}.face .eye{fill:var(--blue2)}
+.face{width:min(208px,46vw);margin:0 auto var(--s6)}
+.face .m{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:22.5%}
 .end h2{font-size:var(--f-x);line-height:1.08}
 @media (forced-colors:active){.sky,.dots{display:none}.hero,#say,#evening,.end{color:CanvasText}}
 @media print{
@@ -876,7 +876,7 @@ html:not(.mo) .eve .rw .new{opacity:1}
 .flow.run i::after{animation:go 1s calc(.1s + var(--i)*.28s) cubic-bezier(.4,0,.2,1) both}
 @keyframes go{from{right:calc(100% - 11px)}}
 /* 끝: 별처럼 흩어진 점이 얼굴로 */
-.face.run svg{animation:show .3s 1.55s both}
+.face.run svg{animation:show .24s 1.46s both}
 .face.run .eye{transform-box:fill-box;transform-origin:50% 50%;animation:blink .26s 2.3s,blink .26s 5.2s}
 @keyframes blink{50%{transform:scaleY(.12)}}
 .fdots{position:absolute;inset:0;pointer-events:none}
