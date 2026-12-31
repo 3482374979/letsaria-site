@@ -29,8 +29,8 @@ if(m&&!m('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in 
 <link rel="alternate" hreflang="x-default" href="https://letsaria.com/">
 <link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
 <meta name="apple-itunes-app" content="app-id=6776524212">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#2458d6">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050b24">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aria">
 <meta property="og:locale" content="ko_KR">
@@ -48,10 +48,10 @@ if(m&&!m('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in 
 <link rel="icon" href="/favicon.ico?v=163b" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=163b">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=163b">
-<link rel="stylesheet" href="/style.css?v=03f4034e">
-<link rel="stylesheet" href="/main.css?v=15c7c001">
+<link rel="stylesheet" href="/style.css?v=47a88e3b">
+<link rel="stylesheet" href="/main.css?v=f4acd324">
 <script src="/site.js?v=5bf60cb7" defer></script>
-<script src="/main.js?v=6461510e" defer></script>
+<script src="/main.js?v=b37342b6" defer></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -330,7 +330,6 @@ if(m&&!m('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in 
 </nav>
 <main id="main">
 <section class="stage" id="talk" aria-label="한 문장이 하루가 되기까지"><span id="preview"></span><div class="pin">
-<div class="sky" aria-hidden="true"><i class="dusk"></i><i class="noon"></i><i class="night"></i></div>
 <div class="hero"><h1><span>말하면,</span> <span>할 일과 일정이</span> <span>정리돼요.</span></h1><p class="sub">한 문장이면 할 일과 일정으로 나눠 담고, 내 하루를 한 화면에 보여 주는 AI 비서예요.</p>
 <div class="cta"><a class="badge" href="https://apps.apple.com/kr/app/id6776524212"><img src="/assets/home452/appstore-badge-ko.svg" width="156" height="48" alt="App Store에서 다운로드하기"></a><p class="free">iPhone, iPad, Mac, Apple Watch에서 무료로 시작하세요.</p></div></div>
 <article class="step" id="say" data-name="말하기"><div class="say"><h2>섞어 말해도<br>나눠 담아요.</h2><p>팀 회의는 일정에, 보고서와 엄마한테 전화하기는 할 일에 들어가요. 잘못 담겼으면 카드에서 바로 되돌려요.</p></div><figure class="ph p-say"><div class="ph-b" role="img" aria-label="Aria 채팅 화면. “금요일까지 보고서, 내일 오후 3시 팀 회의, 엄마한테 전화하기”라고 보내자 일정에 팀 회의가, 할 일에 보고서와 엄마한테 전화하기가 담기고 카드마다 되돌리기가 있어요."><div class="scr" aria-hidden="true">
@@ -411,11 +410,11 @@ for(j=g/2;j<c.height;j+=g)for(i=g/2;i<c.width;i+=g)if(a[((j|0)*c.width+(i|0))*4+
 D.r=g*.36};
 D.size();D.read();
 if(scrollY>60||location.hash)return;
-D.busy=1;h.style.color='rgba(255,255,255,.14)';
+D.busy=1;D.ink=getComputedStyle(h).color;h.style.color='color-mix(in srgb,currentColor 14%,transparent)';
 var t0=0,T=1250;
 (function f(t){
 t0=t0||t;var e=t-t0,z=D.x,i,p,k,s,q,X,Y,R;
-z.setTransform(D.d,0,0,D.d,0,0);z.clearRect(0,0,D.w,D.h);z.fillStyle='#fff';
+z.setTransform(D.d,0,0,D.d,0,0);z.clearRect(0,0,D.w,D.h);z.fillStyle=D.ink;
 for(s=0;s<4;s++){z.beginPath();z.globalAlpha=.35+s*.21;
 for(i=0;i<D.p.length;i++){p=D.p[i];k=(e/T-(p.u*.42+p.v*.1))/.46;k=k<0?0:k>1?1:k;if(Math.min(3,k*4|0)!==s)continue;
 k=1-Math.pow(1-k,4);q=1-k;X=p.x+q*((p.a-.5)*D.w*.62);Y=p.y+q*((p.b-.42)*D.h*.62);R=D.r*(.62+.38*k);z.moveTo(X+R,Y);z.arc(X,Y,R,0,7)}
@@ -430,13 +429,13 @@ setTimeout(function(){z.clearRect(0,0,D.w,D.h);cv.style.transition=cv.style.opac
 </script>
 <section class="sec try" id="try" data-name="체험" aria-labelledby="try-h"><div class="w">
 <div class="head"><h2 id="try-h">직접 한 문장을 써 보세요.</h2><p>할 일과 일정으로 나누고, 할 일마다 비어 있는 시간을 권해요.</p></div>
-<form class="ask" id="pg-form" autocomplete="off"><label class="sr" for="pg-in">할 일과 일정을 한 문장으로</label><div class="lit" aria-hidden="true"></div><textarea id="pg-in" name="s" rows="1" enterkeyhint="go" maxlength="200" spellcheck="false">금요일까지 보고서, 내일 오후 3시 팀 회의, 엄마한테 전화하기</textarea><button type="submit"><span class="sr">보내기</span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-send"/></svg></button></form>
-<div class="exs" role="group" aria-label="보기"><button type="button" data-name="업무" data-text="금요일까지 보고서, 내일 오후 3시 팀 회의, 엄마한테 전화하기" aria-pressed="true">업무</button><button type="button" data-name="주말" data-text="토요일 오전 11시 치과 예약, 장보기, 일요일까지 여행 짐 싸기" aria-pressed="false">주말</button><button type="button" data-name="면접 준비" data-text="내일 오후 2시 면접, 자기소개서 다듬기, 정장 찾아오기" aria-pressed="false">면접 준비</button></div>
+<form class="ask" id="pg-form" autocomplete="off" novalidate><label class="sr" for="pg-in">할 일과 일정을 한 문장으로</label><div class="field"><div class="lit" aria-hidden="true"></div><textarea id="pg-in" name="s" rows="2" enterkeyhint="go" spellcheck="false" placeholder="할 일과 일정을 한 문장으로 써 보세요" aria-describedby="pg-err">금요일까지 보고서, 내일 오후 3시 팀 회의, 엄마한테 전화하기</textarea><i class="caret" aria-hidden="true"></i><span class="left" aria-hidden="true" hidden></span></div><p class="err" id="pg-err" role="alert"></p>
+<div class="exs" role="group" aria-label="예시"><span class="exl" aria-hidden="true">예시</span><button type="button" aria-pressed="false">토요일 오전 11시 치과, 장보기</button><button type="button" aria-pressed="false">내일 오후 3시 팀 회의, 금요일까지 보고서</button><button type="button" aria-pressed="false">내일 오후 2시 면접, 정장 찾아오기</button></div>
+<button type="submit" class="btn">할 일과 일정으로 나누기</button></form>
 <p class="sr" id="pg-say" role="status"></p>
-<div class="res"><p class="hint" id="pg-hint" hidden>화살표를 누르면 여기에 일정과 할 일로 나뉘어 적히고, 화면 아래 하루 줄의 제시간에 놓여요.</p>
-<div class="out" id="pg-out">
-<div class="ocard ev"><h3>일정</h3><ul><li><i class="stem" aria-hidden="true"></i><div><b>팀 회의</b><span>내일 오후 3:00–4:00</span></div></li></ul></div>
-<div class="ocard tk"><h3>할 일</h3><ul><li><i class="num" aria-hidden="true" style="--c:var(--c1);--cb:var(--cb1)">1</i><div><b>보고서</b><span>금요일 마감, 약 1시간 30분</span></div><span class="at">내일 오전 10:00–⁠11:30</span></li><li><i class="num" aria-hidden="true" style="--c:var(--c2);--cb:var(--cb2)">2</i><div><b>엄마한테 전화하기</b><span>마감 없음, 약 15분</span></div><span class="at">내일 오후 8:00–⁠8:15</span></li></ul></div>
+<div class="res"><div class="out" id="pg-out">
+<div class="ocard ev"><h3><i class="ic ev"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-cal"/></svg></i>일정</h3><ul><li><i class="stem" aria-hidden="true"></i><div><b>팀 회의</b><span>내일 오후 3:00–4:00</span></div></li></ul></div>
+<div class="ocard tk"><h3><i class="ic tk"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-tasks"/></svg></i>할 일</h3><ul><li><i class="num" aria-hidden="true" style="--c:var(--c1);--cb:var(--cb1)">1</i><div><b>보고서</b><span>금요일 마감, 약 1시간 30분</span></div><span class="at">내일 오전 10:00–⁠11:30</span></li><li><i class="num" aria-hidden="true" style="--c:var(--c2);--cb:var(--cb2)">2</i><div><b>엄마한테 전화하기</b><span>마감 없음, 약 15분</span></div><span class="at">내일 오후 8:00–⁠8:15</span></li></ul></div>
 </div></div>
 <p class="note">이 체험은 브라우저 안에서만 돌아가고, 입력한 글은 저장하거나 보내지 않아요. 실제 앱에서는 AI가 문맥까지 읽고 기기 캘린더 일정도 함께 봐요.</p>
 </div></section>

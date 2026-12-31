@@ -166,7 +166,7 @@
   var RISE = 0.86, AT = [0.5, 1.5, 2.42, 3.34, 4.26], END = 5.3, HOURS = [0, 8, 10, 14.8333, 21];
   // 화면이 낮은 휴대폰에서 앱의 속이 굴러 올라가는 것: 보여야 할 곳의 아랫변(pt), 굴리는 길이(pt), 굴리는 때(없으면 처음부터)
   var NEED = [598, 530, 530, 526, 614], LIFT = [180, 170, 170, 144, 160], WHEN = [0.94, 1.76, 0, 3.6, 0];
-  var G = {}, cur = -1, wasT = 0, seeds = [], slides = steps.map(function (s) { return $('.sl', s) || $('.dock', s); });
+  var G = {}, cur = -1, wasT = 0, seeds = [], ink = [0, 0, 0], slides = steps.map(function (s) { return $('.sl', s) || $('.dock', s); });
   function measure() {
     var vh = pin.clientHeight, W = pin.clientWidth, wide = W >= 900, ph = $('.ph', steps[0]), bh = parseFloat(getComputedStyle(root).getPropertyValue('--band')), sayEnd = 0;
     var heroEnd = hero.offsetTop + hero.offsetHeight;
@@ -204,6 +204,7 @@
   // 점이 내려앉을 자리 = 하루 줄 위 제안 둘의 둘레
   function targets() {
     var o = pin.getBoundingClientRect();
+    ink = getComputedStyle(h1).color.match(/[\d.]+/g).map(Number);
     seeds = Day.seeds().map(function (n) {
       var b = n.getBoundingClientRect(), x = b.left - o.left + 1, y = b.top - o.top + 1, w = b.width - 2, h = b.height - 2, r = h / 2, f = w - h, L = 2 * f + Math.PI * h, c = Math.max(12, Math.round(L / 4)), p = [], i, d;
       for (i = 0; i < c; i++) {
@@ -216,13 +217,13 @@
       return { p: p, c: getComputedStyle(n).borderTopColor.match(/[\d.]+/g).map(Number) };
     });
   }
-  // t 0 → 1: 제목의 점이 하루 줄로
+  // t 0 → 1: 제목의 점이 제목의 색에서 하루 줄의 색으로
   function fall(t) {
     var x = D.x, P = D.p, i, p, q, k, g, b, set, X, Y, R;
     x.setTransform(D.d, 0, 0, D.d, 0, 0); x.clearRect(0, 0, D.w, D.h);
     for (g = 0; g < 2; g++) for (set = seeds[g], b = 0; b < 5; b++) {
       x.beginPath();
-      x.fillStyle = 'rgb(' + [0, 1, 2].map(function (j) { return Math.round(mix(255, set.c[j], b / 4)); }).join(',') + ')';
+      x.fillStyle = 'rgb(' + [0, 1, 2].map(function (j) { return Math.round(mix(ink[j], set.c[j], b / 4)); }).join(',') + ')';
       for (i = 0; i < P.length; i++) {
         p = P[i];
         if ((p.u + (p.v - 0.5) * 0.2 < 0.5 ? 0 : 1) !== g) continue;
@@ -258,7 +259,6 @@
     var from = cur;
     steps.forEach(function (s, i) { s.classList.toggle('was', i === from); s.classList.toggle('on', i === n); s.classList.remove('press'); });
     clearTimeout(wasT); wasT = setTimeout(function () { steps.forEach(function (s) { s.classList.remove('was'); }); }, 460);
-    stage.dataset.sky = n < 1 ? 'dusk' : n < 4 ? 'noon' : 'night';
     cur = n; act(n, from);
   }
   // 붙은 무대를 풀 때: 손댄 자리를 모두 되돌려 쌓인 판으로
@@ -268,7 +268,7 @@
     slides.forEach(function (n) { n.style.transform = n._t = ''; });
     did(2, true);
     [hero, h1, $('.sub', hero), $('.cta', hero)].forEach(function (n) { n.removeAttribute('style'); });
-    delete stage.dataset.sky; Day.seed(true); Day.first(true);
+    Day.seed(true); Day.first(true);
     stage.classList.remove('short', 'told');
     if (D) { D.on = 0; D.x.setTransform(1, 0, 0, 1, 0, 0); D.x.clearRect(0, 0, D.cv.width, D.cv.height); }
   }
@@ -471,13 +471,15 @@
   var en = document.documentElement.lang === 'en', now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate()), nowMin = now.getHours() * 60 + now.getMinutes();
   var DAYS = en ? ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] : ['일', '월', '화', '수', '목', '금', '토'];
   var T = en ? {
-    today: 'Today', tomorrow: 'Tomorrow', due: function (s) { return 'Due ' + s; }, nodue: 'No due date', min: function (n) { return 'about ' + (n < 60 ? '' : Math.floor(n / 60) + ' hr') + (n > 60 && n % 60 ? ' ' : '') + (n % 60 ? n % 60 + ' min' : ''); },
+    today: 'Today', tomorrow: 'Tomorrow', due: function (s) { return 'Due ' + (s === 'Today' || s === 'Tomorrow' ? s.toLowerCase() : s); }, nodue: 'No due date', min: function (n) { return 'about ' + (n < 60 ? '' : Math.floor(n / 60) + ' hr') + (n > 60 && n % 60 ? ' ' : '') + (n % 60 ? n % 60 + ' min' : ''); },
     noT: 'Nothing here reads as a task.', noE: 'No event with a set time.', noF: 'No free time found',
+    none: 'Write a sentence first.', long: 'You can write up to 200 characters. Please shorten it a little.',
     apply: 'Apply', undo: 'Undo', put: function (s) { return 'Added: ' + s; }, off: 'Undone',
     sum: function (t, e) { return 'Split into ' + t + (t === 1 ? ' task' : ' tasks') + ' and ' + e + (e === 1 ? ' event.' : ' events.'); }
   } : {
     today: '오늘', tomorrow: '내일', due: function (s) { return s + ' 마감'; }, nodue: '마감 없음', min: function (n) { return '약 ' + (n < 60 ? '' : Math.floor(n / 60) + '시간') + (n > 60 && n % 60 ? ' ' : '') + (n % 60 ? n % 60 + '분' : ''); },
     noT: '할 일로 볼 내용이 없어요.', noE: '시간이 정해진 일정이 없어요.', noF: '빈 시간을 찾지 못했어요',
+    none: '먼저 한 문장을 써 주세요.', long: '200자까지 쓸 수 있어요. 조금만 줄여 주세요.',
     apply: '적용', undo: '되돌리기', put: function (s) { return s + '에 넣었어요.'; }, off: '되돌렸어요.',
     sum: function (t, e) { return '할 일 ' + t + '개와 일정 ' + e + '개로 나눴어요.'; }
   };
@@ -601,7 +603,7 @@
     return days.sort(function (a, b) { return most(b) - most(a) || a - b; })[0];
   }
 
-  var form = $('#pg-form'), input = $('#pg-in'), lit = $('.lit'), out = $('#pg-out'), hint = $('#pg-hint'), said = $('#pg-say'), chips = $$('.exs button'), Day = window.__day, last = null, typing = 0, later = 0;
+  var form = $('#pg-form'), input = $('#pg-in'), lit = $('.lit'), out = $('#pg-out'), err = $('#pg-err'), left = $('.left', form), said = $('#pg-say'), chips = $$('.exs button'), Day = window.__day, last = null, typing = 0, later = 0, MAX = 200;
   var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
   function put(n, kids) { kids.forEach(function (k) { if (k) n.appendChild(k); }); return n; }
@@ -662,7 +664,7 @@
     if (!loud) { if (Day) Day.base(data); return; }
     fill($('.ev ul', out), ev.map(function (e) { return put(el('li'), [el('i', 'stem'), put(el('div'), [el('b', '', e.title), el('span', '', dayName(e.day) + ' ' + span(e.s, e.e))])]); }), T.noE);
     fill($('.tk ul', out), tk.map(row), T.noT);
-    out.hidden = false; hint.hidden = true;
+    out.hidden = false;
     said.textContent = T.sum(tk.length, ev.length) + ' ' + data.label + ': ' + data.items.map(function (x) { return x.t + ' ' + span(x.s * 60, x.e * 60); }).join(', ');
     clearTimeout(later);
     later = setTimeout(function () {
@@ -673,26 +675,49 @@
   var auto = window.CSS && CSS.supports('field-sizing', 'content');
   function grow() { if (auto) return; input.style.height = 'auto'; input.style.height = input.scrollHeight + 'px'; }
   function press(b) { chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === b)); }); }
-  function send() { clearTimeout(typing); if (input.value.trim()) show(input.value, true); }
+  // 알릴 것은 칸 바로 아래에 한 줄로. 남은 글자 수는 끝에 가까울 때만 보임
+  function tell(s) {
+    if (err.textContent !== s) err.textContent = s;
+    form.classList.toggle('bad', !!s);
+    if (s) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+  }
+  function count() {
+    var n = input.value.length;
+    left.hidden = n <= MAX - 40; left.textContent = n + ' / ' + MAX;
+    tell(n > MAX ? T.long : '');
+    return n <= MAX;
+  }
+  // 나눌 수 있는 글인지. 아니면 까닭을 알리고 칸으로 돌아감
+  function ready() {
+    if (count() && !input.value.trim()) tell(T.none);
+    if (!err.textContent) return true;
+    input.focus(); return false;
+  }
+  function send() { clearTimeout(typing); if (ready()) show(input.value, true); }
   // 보기를 누르면 글이 쳐지고, 다 쳐지면 보냄
   function type(t) {
     var i = still ? t.length - 1 : 0;
     clearTimeout(typing);
-    (function f() { i++; input.value = t.slice(0, i); grow(); paint(); typing = setTimeout(i < t.length ? f : send, i < t.length ? 20 : still ? 0 : 280); })();
+    (function f() { i++; input.value = t.slice(0, i); grow(); paint(); count(); typing = setTimeout(i < t.length ? f : send, i < t.length ? 20 : still ? 0 : 280); })();
   }
-  chips.forEach(function (b) { b.addEventListener('click', function () { press(b); type(b.dataset.text); }); });
-  input.addEventListener('input', function () { clearTimeout(typing); if (/\n/.test(input.value)) input.value = input.value.replace(/\s*\n\s*/g, ' '); grow(); press(null); paint(); });
+  chips.forEach(function (b) { b.addEventListener('click', function () { press(b); type(b.textContent); }); });
+  input.addEventListener('input', function () { clearTimeout(typing); if (/\n/.test(input.value)) input.value = input.value.replace(/\s*\n\s*/g, ' '); grow(); press(null); paint(); count(); });
   input.addEventListener('keydown', function (e) {
     if (e.key !== 'Enter' || e.shiftKey || e.isComposing || e.keyCode === 229) return;
-    e.preventDefault(); $('button', form).click();
+    e.preventDefault(); $('[type=submit]', form).click();
   });
   form.addEventListener('submit', function (e) {
     e.preventDefault();
+    clearTimeout(typing);
+    if (!ready()) return;
     // 화면 자판이 올라와 있으면 먼저 내리고, 하루 줄이 돌아온 뒤에 날려 보냄
-    if (matchMedia('(pointer: coarse)').matches && document.activeElement === input) { input.blur(); clearTimeout(typing); typing = setTimeout(send, 320); } else send();
+    if (matchMedia('(pointer: coarse)').matches && document.activeElement === input) { input.blur(); typing = setTimeout(send, 320); } else send();
   });
-  out.hidden = true; hint.hidden = false;
-  grow(); paint(); show(input.value, false);
+  // 아래 하루 줄에는 보기 문장의 하루를 깔아 두고, 칸은 비워서 내가 쓰는 자리로
+  show(input.defaultValue, false);
+  out.hidden = true;
+  if (input.value === input.defaultValue) input.value = '';
+  grow(); paint(); count();
   var was = innerWidth;
   addEventListener('resize', function () { if (innerWidth !== was) { was = innerWidth; grow(); } });
 

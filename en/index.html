@@ -29,8 +29,8 @@ if(m&&!m('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in 
 <link rel="alternate" hreflang="x-default" href="https://letsaria.com/">
 <link rel="alternate" type="text/plain" title="LLM summary" href="/llms.txt">
 <meta name="apple-itunes-app" content="app-id=6776524212">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#2458d6">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#050b24">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Aria">
 <meta property="og:locale" content="en_US">
@@ -48,10 +48,10 @@ if(m&&!m('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in 
 <link rel="icon" href="/favicon.ico?v=163b" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=163b">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=163b">
-<link rel="stylesheet" href="/style.css?v=03f4034e">
-<link rel="stylesheet" href="/main.css?v=15c7c001">
+<link rel="stylesheet" href="/style.css?v=47a88e3b">
+<link rel="stylesheet" href="/main.css?v=f4acd324">
 <script src="/site.js?v=5bf60cb7" defer></script>
-<script src="/main.js?v=6461510e" defer></script>
+<script src="/main.js?v=b37342b6" defer></script>
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
@@ -330,7 +330,6 @@ if(m&&!m('(prefers-reduced-motion: reduce)').matches&&'IntersectionObserver' in 
 </nav>
 <main id="main">
 <section class="stage" id="talk" aria-label="From one sentence to a whole day"><span id="preview"></span><div class="pin">
-<div class="sky" aria-hidden="true"><i class="dusk"></i><i class="noon"></i><i class="night"></i></div>
 <div class="hero"><h1><span>Just say it.</span> <span>Tasks and events,</span> <span>sorted.</span></h1><p class="sub">Aria is the AI assistant that turns one sentence into tasks and events, and shows your day on one screen.</p>
 <div class="cta"><a class="badge" href="https://apps.apple.com/app/id6776524212"><img src="/assets/home452/appstore-badge-en.svg" width="144" height="48" alt="Download on the App Store"></a><p class="free">Free to start on iPhone, iPad, Mac and Apple Watch.</p></div></div>
 <article class="step" id="say" data-name="Say it"><div class="say"><h2>Say it all<br>in one go.</h2><p>The meeting goes to your events, the report and the call to your tasks. If one lands in the wrong place, undo it on the card.</p></div><figure class="ph p-say"><div class="ph-b" role="img" aria-label="Aria chat. After sending “Report due Friday, team meeting tomorrow at 3 pm, call Mom”, the meeting is added as an event and the report and the call as tasks. Each card has Undo."><div class="scr" aria-hidden="true">
@@ -411,11 +410,11 @@ for(j=g/2;j<c.height;j+=g)for(i=g/2;i<c.width;i+=g)if(a[((j|0)*c.width+(i|0))*4+
 D.r=g*.36};
 D.size();D.read();
 if(scrollY>60||location.hash)return;
-D.busy=1;h.style.color='rgba(255,255,255,.14)';
+D.busy=1;D.ink=getComputedStyle(h).color;h.style.color='color-mix(in srgb,currentColor 14%,transparent)';
 var t0=0,T=1250;
 (function f(t){
 t0=t0||t;var e=t-t0,z=D.x,i,p,k,s,q,X,Y,R;
-z.setTransform(D.d,0,0,D.d,0,0);z.clearRect(0,0,D.w,D.h);z.fillStyle='#fff';
+z.setTransform(D.d,0,0,D.d,0,0);z.clearRect(0,0,D.w,D.h);z.fillStyle=D.ink;
 for(s=0;s<4;s++){z.beginPath();z.globalAlpha=.35+s*.21;
 for(i=0;i<D.p.length;i++){p=D.p[i];k=(e/T-(p.u*.42+p.v*.1))/.46;k=k<0?0:k>1?1:k;if(Math.min(3,k*4|0)!==s)continue;
 k=1-Math.pow(1-k,4);q=1-k;X=p.x+q*((p.a-.5)*D.w*.62);Y=p.y+q*((p.b-.42)*D.h*.62);R=D.r*(.62+.38*k);z.moveTo(X+R,Y);z.arc(X,Y,R,0,7)}
@@ -430,13 +429,13 @@ setTimeout(function(){z.clearRect(0,0,D.w,D.h);cv.style.transition=cv.style.opac
 </script>
 <section class="sec try" id="try" data-name="Try it" aria-labelledby="try-h"><div class="w">
 <div class="head"><h2 id="try-h">Try a sentence of your own.</h2><p>It splits into tasks and events, and suggests a free time for each task.</p></div>
-<form class="ask" id="pg-form" autocomplete="off"><label class="sr" for="pg-in">Tasks and events in one sentence</label><div class="lit" aria-hidden="true"></div><textarea id="pg-in" name="s" rows="1" enterkeyhint="go" maxlength="200" spellcheck="false">Report due Friday, team meeting tomorrow at 3 pm, call Mom</textarea><button type="submit"><span class="sr">Send</span><svg class="i" aria-hidden="true" focusable="false"><use href="#i-send"/></svg></button></form>
-<div class="exs" role="group" aria-label="Examples"><button type="button" data-name="Work" data-text="Report due Friday, team meeting tomorrow at 3 pm, call Mom" aria-pressed="true">Work</button><button type="button" data-name="Weekend" data-text="Dentist Saturday at 11 am, buy groceries, pack for the trip by Sunday" aria-pressed="false">Weekend</button><button type="button" data-name="Interview" data-text="Interview tomorrow at 2 pm, polish my resume, pick up my suit" aria-pressed="false">Interview</button></div>
+<form class="ask" id="pg-form" autocomplete="off" novalidate><label class="sr" for="pg-in">Tasks and events in one sentence</label><div class="field"><div class="lit" aria-hidden="true"></div><textarea id="pg-in" name="s" rows="2" enterkeyhint="go" spellcheck="false" placeholder="Write your tasks and events in one sentence" aria-describedby="pg-err">Report due Friday, team meeting tomorrow at 3 pm, call Mom</textarea><i class="caret" aria-hidden="true"></i><span class="left" aria-hidden="true" hidden></span></div><p class="err" id="pg-err" role="alert"></p>
+<div class="exs" role="group" aria-label="Examples"><span class="exl" aria-hidden="true">Examples</span><button type="button" aria-pressed="false">Dentist Saturday at 11 am, groceries</button><button type="button" aria-pressed="false">Meeting tomorrow at 3 pm, report due Friday</button><button type="button" aria-pressed="false">Interview tomorrow at 2 pm, pick up suit</button></div>
+<button type="submit" class="btn">Split into tasks and events</button></form>
 <p class="sr" id="pg-say" role="status"></p>
-<div class="res"><p class="hint" id="pg-hint" hidden>Press the arrow. Your events and tasks are listed here, and each one lands at its time on the day line at the bottom.</p>
-<div class="out" id="pg-out">
-<div class="ocard ev"><h3>Events</h3><ul><li><i class="stem" aria-hidden="true"></i><div><b>Team meeting</b><span>Tomorrow 3:00–4:00 pm</span></div></li></ul></div>
-<div class="ocard tk"><h3>Tasks</h3><ul><li><i class="num" aria-hidden="true" style="--c:var(--c1);--cb:var(--cb1)">1</i><div><b>Report</b><span>Due Fri, about 1 hr 30 min</span></div><span class="at">Tomorrow 10:00–⁠11:30 am</span></li><li><i class="num" aria-hidden="true" style="--c:var(--c2);--cb:var(--cb2)">2</i><div><b>Call Mom</b><span>No due date, about 15 min</span></div><span class="at">Tomorrow 8:00–⁠8:15 pm</span></li></ul></div>
+<div class="res"><div class="out" id="pg-out">
+<div class="ocard ev"><h3><i class="ic ev"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-cal"/></svg></i>Events</h3><ul><li><i class="stem" aria-hidden="true"></i><div><b>Team meeting</b><span>Tomorrow 3:00–4:00 pm</span></div></li></ul></div>
+<div class="ocard tk"><h3><i class="ic tk"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-tasks"/></svg></i>Tasks</h3><ul><li><i class="num" aria-hidden="true" style="--c:var(--c1);--cb:var(--cb1)">1</i><div><b>Report</b><span>Due Fri, about 1 hr 30 min</span></div><span class="at">Tomorrow 10:00–⁠11:30 am</span></li><li><i class="num" aria-hidden="true" style="--c:var(--c2);--cb:var(--cb2)">2</i><div><b>Call Mom</b><span>No due date, about 15 min</span></div><span class="at">Tomorrow 8:00–⁠8:15 pm</span></li></ul></div>
 </div></div>
 <p class="note">This demo runs only in your browser, and nothing you type is saved or sent. In the app, AI reads the context and also checks your device calendar.</p>
 </div></section>
