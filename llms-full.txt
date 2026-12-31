@@ -913,7 +913,7 @@ A. 2026년 10월 한국 App Store 설명에는 캘린더 보기, 할 일마다 �
 
 
 **Q. 틱틱 뽀모도로 대신 쓸 방법은?**  
-A. Aria에는 뽀모도로 전용 기능이 없어요. ‘오늘 시작’에서 할 일 하나에 타이머를 걸면 남은 시간이 잠금 화면과 Dynamic Island에 보여요. 25분 집중·5분 휴식 규칙은 뽀모도로 기법에서 볼 수 있어요.
+A. Aria에는 뽀모도로 전용 기능이 없어요. 할 일 하나를 길게 눌러 ‘집중 시작’을 고르면 남은 시간이 잠금 화면과 Dynamic Island에 보여요. 25분 집중·5분 휴식 규칙은 뽀모도로 기법에서 볼 수 있어요.
 
 
 **Q. 틱틱 기록을 그대로 옮길 수 있나요?**  
@@ -3225,7 +3225,7 @@ A. As of October 2026, the US App Store description lists features such as more 
 
 
 **Q. What can I use instead of TickTick’s Pomodoro timer?**  
-A. Aria has no dedicated Pomodoro feature. Put a timer on one task under Start today and the time left shows on the Lock Screen and Dynamic Island. For the 25-minute focus and 5-minute break rule, see the Pomodoro technique.
+A. Aria has no dedicated Pomodoro feature. Touch and hold a task and choose Start Focus, and the time left shows on the Lock Screen and Dynamic Island. For the 25-minute focus and 5-minute break rule, see the Pomodoro technique.
 
 
 **Q. Can I move my TickTick data over as is?**  
