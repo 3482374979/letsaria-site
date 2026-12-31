@@ -773,7 +773,7 @@ A. 네. 옷 입기·양치·가방 확인처럼 단계를 루틴으로 만들고
 - 마지막 확인 2026-10-22 · Aria 1.1.6 기준 · 단추 이름은 2027-01-01에 1.3.6 기준으로 확인 · 립슨 작성
 
 
-핵심 답 Aria에 사진 한 장이나 캡처, PDF를 공유하면 그 안의 날짜를 찾아 일정과 알림을 제안해요. ‘n개 적용’으로 한 번에 담을 수 있고, 첨부한 사진 정리는 무료로도 쓸 수 있어요.
+핵심 답 Aria 대화창에 사진 한 장이나 캡처, PDF를 첨부하고 “일정 뽑아 줘”라고 하면 그 안의 날짜를 찾아 일정과 할 일로 제안해요. ‘n개 적용’으로 한 번에 담을 수 있고, 첨부한 사진 정리는 무료로도 쓸 수 있어요.
 
 
 ### 뽀모도로 기법 하는 법 — 25분 집중·5분 휴식을 아이폰으로
@@ -1848,7 +1848,7 @@ The timetable on top, the day’s tasks and routines below, and free time marked
 
 ### Your notes, connected.
 
-Notes, links and files gather in Scrap, and Synapse maps the people, topics and ideas in them.
+Notes, links and files gather in Scraps, and Synapse maps the people, topics and ideas in them.
 
 - Search the map and jump to anything on it.
 - What you tell Aria carries into later chats. View, edit or delete those memories in Settings.
@@ -3085,7 +3085,7 @@ A. Yes. Make a routine with steps like getting dressed, brushing teeth and check
 - Last checked 2026-10-17 · Based on Aria 1.1.4 · Button names checked in 1.3.6 on 2027-01-01 · Written by LIPSON, the maker of Aria.
 
 
-Key answer Share a photo, screenshot or PDF with Aria and it finds the dates inside and suggests events and reminders. Tap Apply to save them in one go. Sorting attached photos is free to use.
+Key answer Attach a photo, screenshot or PDF in the Aria chat and ask, “Pull out the events.” Aria finds the dates inside and suggests events and tasks. Tap Apply to save them in one go. Sorting attached photos is free to use.
 
 
 ### How to Use the Pomodoro Technique: 25 Minutes of Focus, 5 Minutes of Rest, on iPhone
@@ -3597,7 +3597,7 @@ A. Yes. It can find dates in photos, screenshots and PDFs and turn them into eve
 
 
 **Q. I deleted a scrap in Aria by mistake. Can I get it back?**  
-A. Yes, for 30 days. Look under Recently Deleted in the Scrap tab.
+A. Yes, for 30 days. Look under Recently Deleted in the Scraps tab.
 
 
 ### How do I write a letter to my future self on my iPhone?
@@ -3614,7 +3614,7 @@ A. As long as you like. Three sentences will do: where you are, how things are g
 
 
 **Q. What happens if I miss the alert?**  
-A. Nothing is lost. A paper letter or a note stays where you left it. In Aria, a letter that has arrived stays in Time Capsule in the Scrap tab.
+A. Nothing is lost. A paper letter or a note stays where you left it. In Aria, a letter that has arrived stays in Time Capsule in the Scraps tab.
 
 
 **Q. If I cancel Aria Pro, can I still open my sealed letters?**  
