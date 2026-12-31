@@ -149,6 +149,16 @@
 - [PARA 정리법, 헷갈리는 파일 24개를 직접 나눠 본 예시](https://letsaria.com/ko/guide/para-method/): PARA는 자료를 주제가 아니라 쓸 때에 따라 프로젝트, 영역, 자료, 보관 넷으로 나누는 방법이에요. 헷갈리기 쉬운 파일 24개를 까닭과 함께 나눠 보고, 폴더 옮기는 20분 순서와 단점도 적었어요.
 - [메모 정리 방법, 수백 개 쌓인 아이폰 메모를 30분에 줄이기](https://letsaria.com/ko/guide/organize-notes/): 메모를 하나씩 열어 보면 끝이 안 나요. 안 열고 지우는 메모 다섯 가지, 태그 네 개로 나누는 법, 아이폰 스마트 폴더를 켜는 순서, 다시 쌓이지 않게 하는 제목 짓기를 담았어요.
 - [타임박싱 하는 법, 하루 양식 PDF와 끝나는 시각을 지키는 규칙](https://letsaria.com/ko/guide/timeboxing/): 타임박싱은 일마다 끝나는 시각을 먼저 정하고 그때 멈추는 방법이에요. 인쇄용 하루 양식 PDF, 채워 넣은 예, 넘쳤을 때 규칙 넷을 담고, 일론 머스크가 쓴다는 이야기도 사실인지 찾아봤어요.
+- [물건을 자꾸 잃어버릴 때, 집 안에 자리 다섯 곳만 정하기](https://letsaria.com/ko/guide/adhd-losing-things/): 지갑, 열쇠, 이어폰을 매일 찾고 있다면 기억을 고치려 하지 말고 자리를 정하세요. 집 안 자리 지도, 문 앞에서 묻는 네 가지, 이미 잃어버렸을 때 10분 동안 찾는 순서를 적었어요.
+- [ADHD 직장생활, 부탁받은 일을 흘리지 않는 되묻기 한 문장](https://letsaria.com/ko/guide/adhd-at-work/): 복도에서 받은 부탁을 잊고, 답장을 다 쓰고 안 보내고, 마감 전날에야 시작하나요. 말로 받은 일을 그 자리에서 글로 바꾸는 한 문장, 하루 세 번만 여는 표, 상사에게 부탁하는 말을 적었어요.
+- [브레인덤프할 때 꺼내 쓰는 물음 48개, 막히면 하나씩 읽어요](https://letsaria.com/ko/guide/brain-dump-prompts/): 다 적었다고 생각했는데 침대에 누우면 또 떠오르나요. 집, 돈, 사람, 일, 몸, 마음을 차례로 건드리는 물음 48개를 모았어요. 10분만 있을 때 고르는 법과 실제로 답해 본 예도 있어요.
+- [모닝페이지, 저널링, 브레인덤프는 뭐가 달라요? 같은 아침을 셋으로 써 봤어요](https://letsaria.com/ko/guide/morning-pages/): 셋 다 떠오르는 것을 쓰지만 쓰고 난 뒤가 달라요. 모닝페이지는 덮고, 저널링은 들여다보고, 브레인덤프는 옮겨요. 같은 화요일 아침을 세 방법으로 쓴 예를 보고 나에게 맞는 것을 고르세요.
+- [집중하려는데 딴생각이 날 때, 없애지 말고 종이에 내려놓기](https://letsaria.com/ko/guide/stray-thoughts/): 딴생각은 참을수록 커져요. 옆에 둔 종이에 낱말 하나만 적고 돌아오는 15초 방법, 그 종이를 꺼내 보는 시각을 정하는 까닭, 40분 동안 떠오른 생각 아홉 개가 어디로 갔는지 예로 보여 드려요.
+- [제텔카스텐 방법, 커피 메모 다섯 장이 글 한 편이 되기까지](https://letsaria.com/ko/guide/zettelkasten/): 독일어로 메모 상자라는 뜻이에요. 어렵게 들리지만 규칙은 한 장에 하나, 내 말로, 다른 장과 잇기 셋이에요. 커피 메모 다섯 장이 이어져 글감이 되는 과정과 흔히 막히는 곳을 보여 드려요.
+- [책 읽고 정리하는 법, 덮고 나서 쓰는 한 쪽 독서노트](https://letsaria.com/ko/guide/book-notes/): 밑줄은 많은데 무슨 책이었는지 말하기 어렵나요. 책을 덮고 기억나는 것부터 쓰는 한 쪽 독서노트, 밑줄을 셋만 남기는 법, 소설과 실용서를 다르게 적는 예를 담았어요.
+- [멀티태스킹이 안 되는 까닭과, 끼어든 일 뒤에 돌아오는 쪽지](https://letsaria.com/ko/guide/multitasking/): 두 일을 번갈아 하면 바꿀 때마다 시간이 새요. 어떤 일은 같이 해도 괜찮고 어떤 일은 안 되는지, 갑자기 불려 갔다 와서 1분 안에 이어 하는 쪽지, 자잘한 일을 묶는 하루를 보여 드려요.
+- [자꾸 깜빡할 때, 「무엇을 하면 무엇을」 한 문장으로 적어요](https://letsaria.com/ko/guide/forgetfulness/): 약 먹기, 전화하기, 물건 챙기기를 자꾸 잊는다면 기억하겠다고 다짐하는 대신 이미 하는 일 뒤에 붙여 보세요. 그대로 써도 되는 열두 문장과 알림이 안 듣는 까닭, 병원에 갈 신호를 적었어요.
+- [회의록 쓰는 법, 결정과 할 일만 남기는 다섯 줄 양식](https://letsaria.com/ko/guide/meeting-notes/): 회의에서 나온 말을 다 받아 적느라 정작 무엇을 하기로 했는지 못 적었나요. 다섯 줄 양식과 채운 예, 길게 쓴 회의록을 줄여 고친 과정, 회의가 끝나기 3분 전에 할 말을 적었어요.
 
 ## Guide (English)
 - [Best Calendar and Planner Apps for iPhone: 7 Compared (October 2026)](https://letsaria.com/en/guide/iphone-calendar-app/): Compare Apple Calendar and Reminders, Fantastical, TickTick, Todoist, Things 3 and Aria using US App Store details, and learn how to choose.
