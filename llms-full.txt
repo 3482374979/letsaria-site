@@ -422,7 +422,7 @@ A. 아니요. Aria와 AI 제공자는 내 데이터를 AI 모델 학습에 쓰�
 
 
 **Q. AI를 끄고 쓸 수 있나요?**  
-A. 앱 1.3.2부터는 AI 이용에 동의하지 않아도 할 일과 일정은 그대로 쓸 수 있어요. 설정 › 정보 › ‘AI 동의 철회’에서 언제든 동의를 철회할 수 있고, 할 일·스크랩·대화 같은 기록은 지워지지 않아요.
+A. 앱 1.3.2부터는 AI 이용에 동의하지 않아도 할 일과 일정은 그대로 쓸 수 있어요. 설정 › 정보 › ‘AI 이용 안내’ › ‘AI 동의 철회’에서 언제든 동의를 철회할 수 있고, 할 일·스크랩·대화 같은 기록은 지워지지 않아요.
 
 
 **Q. AI가 기억한 내용을 보거나 지우려면?**  
@@ -1058,7 +1058,7 @@ A. 위 예시처럼 요일 × 고정 일정·꼭 할 일·루틴 세 칸이면 �
 ### Aria는 어떤 앱이고, 나에게 맞을까요?
 
 - URL: https://letsaria.com/ko/guide/what-is-aria/
-- 마지막 확인 2026-12-28 · Aria 1.3.2(iPhone, iPad) 기준 · 립슨 작성
+- 마지막 확인 2026-12-28 · Aria 1.3.2(iPhone, iPad) 기준 · 시작하는 순서는 2027-01-01에 1.3.7 기준으로 확인 · 립슨 작성
 
 
 핵심 답 Aria는 할 일과 일정을 한곳에서 보고, 한 문장으로 적으면 할 일과 일정으로 나눠 담아 주는 플래너 앱이에요. iPhone, iPad, Mac, Apple Watch에서 내 하루를 혼자 정리하는 사람에게 맞고, 안드로이드나 윈도우를 쓰거나 목록을 여럿이 함께 고쳐야 한다면 다른 앱이 더 맞아요.
@@ -1100,14 +1100,14 @@ A. 아니요. 계정 삭제와 구독 해지는 따로예요. 구독은 iPhone �
 ### AI에 동의하지 않아도 Aria를 쓸 수 있나요?
 
 - URL: https://letsaria.com/ko/guide/use-aria-without-ai/
-- 마지막 확인 2026-12-28 · Aria 1.3.2(iPhone, iPad) 기준 · 단추 이름은 2027-01-01에 1.3.6 기준으로 확인 · 립슨 작성
+- 마지막 확인 2026-12-28 · Aria 1.3.2(iPhone, iPad) 기준 · 시작하는 순서와 단추 이름은 2027-01-01에 1.3.7 기준으로 확인 · 립슨 작성
 
 
-핵심 답 네. iPhone과 iPad의 Aria 1.3.2부터는 AI에 동의하지 않아도 할 일과 일정을 쓸 수 있어요. 처음 켤 때 ‘대화 예시 보기’ 다음 화면에서 ‘동의하고 계속하기’ 대신 오른쪽 위의 ‘나중에’를 누르면 돼요. 채팅, AI가 쓰는 브리핑, 사진에서 날짜 찾기 같은 AI 기능은 쓸 수 없어요.
+핵심 답 네. iPhone과 iPad의 Aria 1.3.2부터는 AI에 동의하지 않아도 할 일과 일정을 쓸 수 있어요. 1.3.7에서는 처음 켤 때 ‘시작하기’ 다음 화면에서 ‘동의하고 계속’ 대신 오른쪽 위의 ‘동의 없이 시작’을 누르면 돼요. 채팅, AI가 쓰는 브리핑, 사진에서 날짜 찾기 같은 AI 기능은 쓸 수 없어요.
 
 
 **Q. 나중에 AI를 켤 수 있어요?**  
-A. 네. Aria의 설정 › 정보에서 ‘AI 대화 켜기’를 누르고, 안내를 읽은 뒤 ‘동의하고 켜기’를 누르면 돼요.
+A. 네. Aria의 설정 › 정보 › ‘AI 이용 안내’에서 ‘AI 대화 켜기’를 누르고, 안내를 읽은 뒤 ‘동의하고 켜기’를 누르면 돼요.
 
 
 **Q. 동의하지 않고 채팅에 글을 보내면 어떻게 돼요?**  
@@ -2710,7 +2710,7 @@ A. No. Aria and its AI providers do not use your data to train AI models. Only w
 
 
 **Q. Can I use Aria with AI turned off?**  
-A. From app version 1.3.2, tasks and events keep working even if you don’t agree to AI use. You can withdraw your consent at any time in Settings › Info › Withdraw AI Consent, and your tasks, scraps and chats are not deleted.
+A. From app version 1.3.2, tasks and events keep working even if you don’t agree to AI use. You can withdraw your consent at any time in Settings › Info › About AI › Withdraw AI Consent, and your tasks, scraps and chats are not deleted.
 
 
 **Q. How do I see or delete what the AI remembers?**  
@@ -3382,7 +3382,7 @@ A. As in the example above, three columns beside the day (fixed events, top-3 bl
 ### What is the Aria planner app, and who is it for?
 
 - URL: https://letsaria.com/en/guide/what-is-aria/
-- Last checked 2026-12-28 · Based on Aria 1.3.2 (iPhone and iPad) · Written by LIPSON, the maker of Aria
+- Last checked 2026-12-28 · Based on Aria 1.3.2 (iPhone and iPad) · Setup steps checked in 1.3.7 on 2027-01-01 · Written by LIPSON, the maker of Aria
 
 
 Key answer Aria is a planner app that keeps your to-do list and calendar together and turns a plain sentence into tasks and events. It suits people who plan their own days on an iPhone, iPad, Mac or Apple Watch. If you need Android, Windows or a list you share with someone, choose something else.
@@ -3424,14 +3424,14 @@ A. No. They are separate. You have to cancel the subscription yourself in your i
 ### Can I use Aria as a plain to-do list without AI?
 
 - URL: https://letsaria.com/en/guide/use-aria-without-ai/
-- Last checked 2026-12-28 · Based on Aria 1.3.2 (iPhone and iPad) · Button names checked in 1.3.6 on 2027-01-01 · Written by LIPSON, the maker of Aria
+- Last checked 2026-12-28 · Based on Aria 1.3.2 (iPhone and iPad) · Setup steps and button names checked in 1.3.7 on 2027-01-01 · Written by LIPSON, the maker of Aria
 
 
-Key answer Yes. From version 1.3.2 on iPhone and iPad, you can say no to AI and still use tasks and events. When you first open the app, tap See an example, then tap Not Now in the top right corner of the next screen instead of Agree and Continue. You give up the chat, the AI-written briefing and anything that reads a photo for you.
+Key answer Yes. From version 1.3.2 on iPhone and iPad, you can say no to AI and still use tasks and events. In 1.3.7, tap Get Started when you first open the app, then tap Start Without AI in the top right corner of the next screen instead of Agree and Continue. You give up the chat, the AI-written briefing and anything that reads a photo for you.
 
 
 **Q. Can I turn AI on later?**  
-A. Yes. In Aria, go to Settings › Info and tap Turn On AI Chat. Read the notice, then tap Agree and Turn On.
+A. Yes. In Aria, go to Settings › Info › About AI and tap Turn On AI Chat. Read the notice, then tap Agree and Turn On.
 
 
 **Q. What happens if I type in the chat anyway?**  
