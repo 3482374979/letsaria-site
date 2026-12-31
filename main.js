@@ -36,7 +36,7 @@
     list.slice().sort(function (p, q) { return p.s - q.s; }).forEach(function (x) {
       var px = pos(x.s) * w, at = Math.min(Math.max(px, right + 3), w - x.n1.offsetWidth), s = x.n1.querySelector('span');
       x.n1.style.marginLeft = at - px > 0.5 || at < px ? (at - px).toFixed(1) + 'px' : '';
-      right = at + (x.k === 'ev' ? 5 : x.n1.offsetWidth);
+      right = at + x.n1.offsetWidth;
       s.className = s.offsetWidth && (at < name + 12 || at + s.offsetWidth > w + 24) ? 'no' : '';
       if (!s.className) name = at + s.offsetWidth;
     });
@@ -165,7 +165,7 @@
   // 무대의 눈금(화면 높이 단위): 첫 화면이 일어서는 길이, 걸음마다 바뀌는 자리
   var RISE = 0.86, AT = [0.5, 1.5, 2.42, 3.34, 4.26], END = 5.3, HOURS = [0, 8, 10, 14.8333, 21];
   // 화면이 낮은 휴대폰에서 앱의 속이 굴러 올라가는 것: 보여야 할 곳의 아랫변(pt), 굴리는 길이(pt), 굴리는 때(없으면 처음부터)
-  var NEED = [546, 530, 530, 526, 614], LIFT = [128, 170, 170, 144, 160], WHEN = [0.94, 1.76, 0, 3.6, 0];
+  var NEED = [598, 530, 530, 526, 614], LIFT = [180, 170, 170, 144, 160], WHEN = [0.94, 1.76, 0, 3.6, 0];
   var G = {}, cur = -1, wasT = 0, seeds = [], slides = steps.map(function (s) { return $('.sl', s) || $('.dock', s); });
   function measure() {
     var vh = pin.clientHeight, W = pin.clientWidth, wide = W >= 900, ph = $('.ph', steps[0]), bh = parseFloat(getComputedStyle(root).getPropertyValue('--band')), sayEnd = 0;
