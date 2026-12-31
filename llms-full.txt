@@ -842,7 +842,7 @@ A. 네. iCloud 미리 알림 목록을 공유해 함께 고치고, 항목을 사
 ### 루틴·습관 앱으로 Aria 쓰기 — 연속 기록과 따라 하기
 
 - URL: https://letsaria.com/ko/guide/routine-habit-app/
-- 마지막 확인 2026-10-22 · Aria 1.1.6 기준 · 립슨 작성
+- 마지막 확인 2026-10-22 · Aria 1.1.6 기준 · 단추 이름은 2027-01-01에 1.3.6 기준으로 확인 · 립슨 작성
 
 
 핵심 답 Aria에서는 매일 하는 일을 루틴으로 만들어 연속 기록을 쌓고, 루틴 타이머로 단계를 하나씩 따라 할 수 있어요. 한 주가 끝나면 완료·루틴·기분을 주간 브리핑으로 돌아봐요.
@@ -3091,7 +3091,7 @@ Key answer Share a photo, screenshot or PDF with Aria and it finds the dates ins
 ### How to Use the Pomodoro Technique: 25 Minutes of Focus, 5 Minutes of Rest, on iPhone
 
 - URL: https://letsaria.com/en/guide/pomodoro-technique/
-- Last checked 2026-10-17 · Aria 1.1.4 · Start Focus checked in 1.3.6 on 2027-01-01 · Written by LIPSON
+- Last checked 2026-10-17 · Aria 1.1.4 · Start Focus and other button names checked in 1.3.6 on 2027-01-01 · Written by LIPSON
 
 
 Key answer The Pomodoro technique means choosing one task, working for 25 minutes, resting for 5, repeating, and taking a longer break after the fourth round. The iPhone Clock timer is enough, and a routine timer with preset step lengths saves you from resetting the time each round.
@@ -3154,7 +3154,7 @@ A. Yes. You can share an iCloud Reminders list, edit it together and assign item
 ### Using Aria as a Routine and Habit App: Streaks and Follow Along
 
 - URL: https://letsaria.com/en/guide/routine-habit-app/
-- Last checked 2026-10-17 · Aria 1.1.4 · Written by LIPSON
+- Last checked 2026-10-17 · Aria 1.1.4 · Button names checked in 1.3.6 on 2027-01-01 · Written by LIPSON
 
 
 Key answer In Aria you can turn things you do every day into routines, build a streak, and follow the steps one at a time with a routine timer. At the end of the week, a Weekly Briefing looks back at what you completed, your routines and your mood.
