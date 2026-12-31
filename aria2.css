@@ -60,6 +60,8 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:84px}
 body{margin:0;background:var(--ground);color:var(--ink);font-size:var(--f-b);line-height:var(--lh-b);word-break:keep-all;overflow-wrap:break-word;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+:root:lang(en) :is(body,textarea,.lit,figcaption){word-break:normal}
+:root:lang(en) :lang(ko){word-break:keep-all}
 a{color:var(--link);text-underline-offset:.2em;text-decoration-thickness:1px}
 button,input,textarea{font:inherit;color:inherit}
 button{background:none;border:0;padding:0;cursor:pointer}
