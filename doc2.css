@@ -1,0 +1,277 @@
+/* ---------- 표(web2c). 판 하나에 줄은 선으로만 나눈다. 줄무늬 · 칸 색 0.
+   .table 이 스스로 제 너비를 재서, 칸이 좁아질 만하면 줄마다 「이름표 · 값」으로 접는다(옆으로 미는 표 0).
+   넓은 표(네 칸부터)의 너비는 쪽이 정한 --tw 를 쓴다. 이름: .grid 견줌 표 · .kv 두 칸 표 · .tight 숫자 표 · .long 이름표가 긴 표 · th.slim 18% · th.mid 25%
+   글자 크기 1rem 은 접는 너비(em)의 기준이라 여기서 정한다.
+   이 파일은 web2c/hub/table.py 가 짓는다(접힌 꼴은 너비 셋에 같은 규칙이라) ---------- */
+.table{--tp:20px;font-size:1rem;container:tbl/inline-size;margin:28px 0 36px;padding:6px var(--tp) 8px;border-radius:var(--r-l);background:var(--plate);overflow-x:auto}
+.table table{width:100%;border-collapse:collapse;font-size:var(--f-s);line-height:1.55;font-variant-numeric:tabular-nums}
+.table :is(th,td){padding:15px 20px 15px 0;text-align:left;vertical-align:top;font-weight:var(--w-r);overflow-wrap:break-word;text-wrap:pretty}
+.table :is(th,td):last-child{padding-right:0}
+.table thead th{padding-top:12px;padding-bottom:12px;vertical-align:bottom;font-size:.875rem;line-height:1.4;font-weight:var(--w-b);color:var(--ink2);text-wrap:balance}
+.table tbody tr>*{border-top:1px solid var(--line)}
+.table tbody tr:nth-child(odd)>*{background:none}
+.table tbody tr>:is(:first-child,:last-child,:only-child){border-radius:0}
+.table tbody :is(th,td):first-child{font-weight:var(--w-b);color:var(--ink)}
+.table.kv td+td{color:var(--ink)}
+.table caption{caption-side:bottom;padding:14px 0 10px;border-top:1px solid var(--line);text-align:left;font-size:.875rem;line-height:1.55;color:var(--ink2);text-wrap:pretty}
+.table :is(strong,b){font-weight:var(--w-b)}
+.table :is(td,caption)>a{padding:9px 0}
+/* 이름 아래 따로 놓인 링크 줄: 누르는 높이 36, 「·」이 다음 줄 앞으로 넘어가지 않게 줄 속에 둠(text-wrap:wrap 은 사파리가 낱말을 두 번 그리지 않게) */
+.table td:has(.nw>a){text-wrap:wrap}
+.table td .nw:has(>a){display:inline;white-space:nowrap;line-height:2.4}
+.table td .nw>a{padding:9px 0}
+/* 첫 칸은 줄의 이름: 줄이 꺾이지 않을 만큼만 */
+.table{--w1:28%;--m1:7.5em}
+.table.grid{--w1:30%;--m1:7em}
+.table.grid:has(th:nth-child(3)){--w1:26%}
+.table.grid:has(th:nth-child(4)){--w1:22%}
+.table.grid:has(th:nth-child(5)){--w1:18%;--m1:6.5em}
+.table :is(th,td):first-child{width:var(--w1);min-width:var(--m1)}
+.table.table th.slim{width:18%}
+.table.table th.mid{width:25%}
+/* 다섯 칸부터는 글 칸보다 넓게(--tw 는 쪽이 정함). 왼쪽 끝선은 그대로 두고 오른쪽으로만 */
+.table:has(th:nth-child(4)){width:auto;margin-right:0}
+.table:has(th:nth-child(5)){width:var(--tw,100%);max-width:none}
+@media (max-width:640px){.table{--tp:18px;margin:24px 0 32px}}
+
+/* 접힌 꼴. 두 칸 440, 세 칸 520, 네 칸 600, 다섯 칸부터 720 아래에서 접는다 */
+@container tbl (max-width:27.5em){
+  .table.kv table,.table.kv tbody,.table.kv :is(tr,td,th){display:block;width:auto;min-width:0}
+  .table.kv table{display:flex;flex-direction:column}
+  .table.kv thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .table.kv caption{display:block;order:2}
+  .table.kv tbody tr{padding:15px 0;border-top:1px solid var(--line);border-radius:0}
+  .table.kv tbody tr:first-child{border-top:0}
+  .table.kv tbody tr>*{padding:0;border:0}
+  .table.kv tbody tr>*+*{margin-top:3px}
+}
+@container tbl (max-width:32.5em){
+  .table.grid :is(table,thead,tbody,tr,td,th){display:block;width:auto;min-width:0}
+  .table.grid table{display:flex;flex-direction:column;width:100%}
+  .table.grid thead{position:relative;padding:12px 0 10px}
+  .table.grid thead th:first-child{width:auto;padding:0}
+  .table.grid thead th+th{position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .table.grid thead:has(th:first-child:empty){position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+  .table.grid caption{display:block;order:2}
+  .table.grid tbody tr{padding:18px 0;border-top:1px solid var(--line);border-radius:0;background:none}
+  .table.grid thead:has(th:first-child:empty)+tbody tr:first-child{border-top:0}
+  .table.grid tbody tr>td:empty:not(:first-child){display:none}
+  .table.grid tbody tr>*{padding:0;border:0}
+  .table.grid tbody tr>:first-child{margin-bottom:10px;font-size:var(--f-b);line-height:1.4;letter-spacing:var(--ls-h)}
+  .table.grid tbody tr>td:not(:first-child){--lb:clamp(5rem,31cqw,8.5rem);display:flow-root;margin-top:6px;padding-left:calc(var(--lb) + 12px)}
+  .table.grid tbody tr>td:not(:first-child)::before{content:attr(data-label);float:left;width:var(--lb);margin-left:calc(-1*var(--lb) - 12px);font-size:inherit;line-height:inherit;color:var(--ink2)}
+}
+@container tbl (min-width:32.51em) and (max-width:37.5em){
+  .table.grid:has(th:nth-child(4)):not(.tight) :is(table,thead,tbody,tr,td,th){display:block;width:auto;min-width:0}
+  .table.grid:has(th:nth-child(4)):not(.tight) table{display:flex;flex-direction:column;width:100%}
+  .table.grid:has(th:nth-child(4)):not(.tight) thead{position:relative;padding:12px 0 10px}
+  .table.grid:has(th:nth-child(4)):not(.tight) thead th:first-child{width:auto;padding:0}
+  .table.grid:has(th:nth-child(4)):not(.tight) thead th+th{position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .table.grid:has(th:nth-child(4)):not(.tight) thead:has(th:first-child:empty){position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+  .table.grid:has(th:nth-child(4)):not(.tight) caption{display:block;order:2}
+  .table.grid:has(th:nth-child(4)):not(.tight) tbody tr{padding:18px 0;border-top:1px solid var(--line);border-radius:0;background:none}
+  .table.grid:has(th:nth-child(4)):not(.tight) thead:has(th:first-child:empty)+tbody tr:first-child{border-top:0}
+  .table.grid:has(th:nth-child(4)):not(.tight) tbody tr>td:empty:not(:first-child){display:none}
+  .table.grid:has(th:nth-child(4)):not(.tight) tbody tr>*{padding:0;border:0}
+  .table.grid:has(th:nth-child(4)):not(.tight) tbody tr>:first-child{margin-bottom:10px;font-size:var(--f-b);line-height:1.4;letter-spacing:var(--ls-h)}
+  .table.grid:has(th:nth-child(4)):not(.tight) tbody tr>td:not(:first-child){--lb:clamp(5rem,31cqw,8.5rem);display:flow-root;margin-top:6px;padding-left:calc(var(--lb) + 12px)}
+  .table.grid:has(th:nth-child(4)):not(.tight) tbody tr>td:not(:first-child)::before{content:attr(data-label);float:left;width:var(--lb);margin-left:calc(-1*var(--lb) - 12px);font-size:inherit;line-height:inherit;color:var(--ink2)}
+}
+@container tbl (min-width:37.51em) and (max-width:45em){
+  .table.grid:has(th:nth-child(5)):not(.tight) :is(table,thead,tbody,tr,td,th){display:block;width:auto;min-width:0}
+  .table.grid:has(th:nth-child(5)):not(.tight) table{display:flex;flex-direction:column;width:100%}
+  .table.grid:has(th:nth-child(5)):not(.tight) thead{position:relative;padding:12px 0 10px}
+  .table.grid:has(th:nth-child(5)):not(.tight) thead th:first-child{width:auto;padding:0}
+  .table.grid:has(th:nth-child(5)):not(.tight) thead th+th{position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .table.grid:has(th:nth-child(5)):not(.tight) thead:has(th:first-child:empty){position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+  .table.grid:has(th:nth-child(5)):not(.tight) caption{display:block;order:2}
+  .table.grid:has(th:nth-child(5)):not(.tight) tbody tr{padding:18px 0;border-top:1px solid var(--line);border-radius:0;background:none}
+  .table.grid:has(th:nth-child(5)):not(.tight) thead:has(th:first-child:empty)+tbody tr:first-child{border-top:0}
+  .table.grid:has(th:nth-child(5)):not(.tight) tbody tr>td:empty:not(:first-child){display:none}
+  .table.grid:has(th:nth-child(5)):not(.tight) tbody tr>*{padding:0;border:0}
+  .table.grid:has(th:nth-child(5)):not(.tight) tbody tr>:first-child{margin-bottom:10px;font-size:var(--f-b);line-height:1.4;letter-spacing:var(--ls-h)}
+  .table.grid:has(th:nth-child(5)):not(.tight) tbody tr>td:not(:first-child){--lb:clamp(5rem,31cqw,8.5rem);display:flow-root;margin-top:6px;padding-left:calc(var(--lb) + 12px)}
+  .table.grid:has(th:nth-child(5)):not(.tight) tbody tr>td:not(:first-child)::before{content:attr(data-label);float:left;width:var(--lb);margin-left:calc(-1*var(--lb) - 12px);font-size:inherit;line-height:inherit;color:var(--ink2)}
+}
+/* 다섯 칸부터의 표를 중간 폭에서 접을 때는 값을 두 줄기로 */
+@container tbl (min-width:37.51em) and (max-width:45em){
+  .table.grid:has(th:nth-child(5)):not(.tight) tbody tr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+  .table.grid:has(th:nth-child(5)):not(.tight) tbody tr>:is(:first-child,:last-child:nth-child(even)){grid-column:1/-1}
+}
+/* 숫자처럼 짧은 값만 든 표(.tight): 접으면 「이름표 값」을 한 줄에 이어 놓음 */
+@container tbl (max-width:32.5em){
+  .table.grid.tight tbody tr{display:flex;flex-wrap:wrap;gap:6px 18px}
+  .table.grid.tight tbody tr>:first-child{flex:1 0 100%;margin:0}
+  .table.grid.tight tbody tr>td:not(:first-child,:empty){display:flex;gap:6px;margin:0;padding:0}
+  .table.grid.tight tbody tr>td:not(:first-child)::before{float:none;width:auto;margin:0}
+}
+/* 이름표가 길고 값이 짧은 표(.long): 접으면 이름표를 값 위에 */
+@container tbl (max-width:32.5em){
+  .table.grid.long tbody tr>td:not(:first-child){margin-top:10px;padding-left:0}
+  .table.grid.long tbody tr>td:not(:first-child)::before{display:block;float:none;width:auto;margin:0}
+}
+/* 글자를 두 배로 키운 좁은 폰: 모든 표가 이름표를 값 위에 */
+@container tbl (max-width:12em){
+  .table.grid:not(.tight) tbody tr>td:not(:first-child){margin-top:10px;padding-left:0}
+  .table.grid:not(.tight) tbody tr>td:not(:first-child)::before{display:block;float:none;width:auto;margin:0}
+}
+/* 제 너비를 못 재는 브라우저(사파리 15)는 화면 폭으로 접음 */
+@supports not (container-type:inline-size){
+@media (max-width:640px){
+  .table.grid :is(table,thead,tbody,tr,td,th){display:block;width:auto;min-width:0}
+  .table.grid table{display:flex;flex-direction:column;width:100%}
+  .table.grid thead{position:relative;padding:12px 0 10px}
+  .table.grid thead th:first-child{width:auto;padding:0}
+  .table.grid thead th+th{position:absolute;top:0;left:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .table.grid thead:has(th:first-child:empty){position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+  .table.grid caption{display:block;order:2}
+  .table.grid tbody tr{padding:18px 0;border-top:1px solid var(--line);border-radius:0;background:none}
+  .table.grid thead:has(th:first-child:empty)+tbody tr:first-child{border-top:0}
+  .table.grid tbody tr>td:empty:not(:first-child){display:none}
+  .table.grid tbody tr>*{padding:0;border:0}
+  .table.grid tbody tr>:first-child{margin-bottom:10px;font-size:var(--f-b);line-height:1.4;letter-spacing:var(--ls-h)}
+  .table.grid tbody tr>td:not(:first-child){--lb:7rem;display:flow-root;margin-top:6px;padding-left:calc(var(--lb) + 12px)}
+  .table.grid tbody tr>td:not(:first-child)::before{content:attr(data-label);float:left;width:var(--lb);margin-left:calc(-1*var(--lb) - 12px);font-size:inherit;line-height:inherit;color:var(--ink2)}
+}
+@media (max-width:640px){
+  .table.grid.tight tbody tr{display:flex;flex-wrap:wrap;gap:6px 18px}
+  .table.grid.tight tbody tr>:first-child{flex:1 0 100%;margin:0}
+  .table.grid.tight tbody tr>td:not(:first-child,:empty){display:flex;gap:6px;margin:0;padding:0}
+  .table.grid.tight tbody tr>td:not(:first-child)::before{float:none;width:auto;margin:0}
+  .table.grid.long tbody tr>td:not(:first-child){margin-top:10px;padding-left:0}
+  .table.grid.long tbody tr>td:not(:first-child)::before{display:block;float:none;width:auto;margin:0}
+  .table.kv table,.table.kv tbody,.table.kv :is(tr,td,th){display:block;width:auto;min-width:0}
+  .table.kv table{display:flex;flex-direction:column}
+  .table.kv thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .table.kv caption{display:block;order:2}
+  .table.kv tbody tr{padding:15px 0;border-top:1px solid var(--line);border-radius:0}
+  .table.kv tbody tr:first-child{border-top:0}
+  .table.kv tbody tr>*{padding:0;border:0}
+  .table.kv tbody tr>*+*{margin-top:3px}
+}
+}
+/* 굴려야 하는 표가 하나라도 남으면 초점으로도 닿게(tabindex 가 있을 때) */
+.table:focus-visible{outline-offset:-3px;border-radius:var(--r-l)}
+@media print{.table{overflow:visible;padding:0;background:none}.table tr{break-inside:avoid}}
+/* letsaria.com 2.0 · 방침 류(처리방침 · 약관 · AI 이용 안내, 옛 판까지 208쪽)와 404. aria2.css와 table.css 다음에 읽는다. 고치는 이는 guide139 하나.
+   방침 류의 HTML은 한 글자도 못 바꾸므로 모양은 모두 여기서. 짜임은 가이드 글(article.css)과 같다: 왼쪽 끝선 한 줄에 글 한 칸, 넓은 화면의 오른쪽 칸에 목차. */
+
+/* ---------- 글 ---------- */
+.doc{--col:740px;--side:340px;--tw:100%;max-width:none;margin:0;padding:calc(60px + clamp(32px,4.6vw,72px) + env(safe-area-inset-top)) var(--gx) clamp(72px,9vw,128px)}
+.doc>*{max-width:var(--col)}
+.doc h1{max-width:none;margin:0 0 clamp(24px,3vw,44px);font-size:clamp(min(2.125rem,9.2vw),4.1vw,3.625rem);line-height:1.17}
+.doc h2{margin:clamp(56px,6vw,84px) 0 var(--s4);font-size:clamp(1.5rem,2.3vw,2rem);line-height:1.3}
+.doc h3{margin:clamp(32px,3vw,44px) 0 10px;font-size:clamp(1.125rem,1.4vw,1.25rem)}
+.doc h2+h3{margin-top:var(--s5)}
+.doc p{margin:0 0 14px}
+.doc li{margin:0 0 10px}
+.doc li>:is(ul,ol){margin:10px 0 var(--s4)}
+.doc :is(ul,ol){margin:0 0 var(--s5);padding-left:1.5em}
+.doc li::marker{font-variant-numeric:tabular-nums}
+.doc>:last-child{margin-bottom:0}
+.doc>.notice+h1{margin-top:clamp(24px,3vw,44px)}
+
+/* 알림: 다른 쪽과 같은 판 하나. 색은 누르는 것에만 */
+.doc .notice{margin:0 0 var(--s3);padding:20px var(--s5);background:var(--plate);line-height:1.65}
+.doc .notice p+p{margin-top:var(--s3)}
+.doc .notice+:is(p,ul,ol){margin-top:var(--s5)}
+
+/* 목차: 좁은 화면은 접힌 판, 넓은 화면은 오른쪽에 따라오는 줄 */
+.doc .toc{margin:0 0 var(--s5)}
+.doc .toc ol{padding:0 var(--s2) var(--s2);list-style:""}
+.doc .toc li a{padding:11px var(--s4);border-radius:var(--r-m);color:var(--ink);text-wrap:pretty;transition:background var(--t1)}
+.doc .toc li a:active{background:var(--plate2)}
+@media (hover:hover){.doc .toc li a:hover{background:var(--plate2);text-decoration:none}}
+
+/* AI 안내의 지난 판 한 줄(</main>과 끝 사이). 앞에 이것이 오면 본문의 아래 여백은 이 줄이 가짐 */
+.doc:has(+.past){padding-bottom:0}
+.past{padding:var(--s7) var(--gx) clamp(72px,9vw,128px)}
+.past p{max-width:740px;margin:0;font-size:var(--f-s);line-height:1.6;color:var(--ink2)}
+.past a{display:inline-block;min-width:44px;padding:11px 0;white-space:nowrap}
+
+/* 표: 이천 자를 넘는 칸이 있어 글의 폭을 넘어 끝까지 쓰고, 접힌 꼴은 이름표를 값 위에 얹는다 */
+.doc .table{width:auto;max-width:var(--tw);margin:var(--s5) 0 var(--s6)}
+.doc .table td br{content:"";display:block;margin-top:var(--s2)}
+.doc .table tbody tr{background:none}
+@container tbl (min-width:27.51em){.doc .table.kv :is(th,td):first-child{width:21%}}
+.doc .table.grid tbody tr>td:not(:first-child){padding-left:0}
+.doc .table.grid tbody tr>td:not(:first-child)::before{display:block;float:none;width:auto;margin:0 0 2px;font-size:.875rem;font-weight:var(--w-b)}
+/* 칸 하나가 글 한 편이라, 세 칸부터는 넓은 화면에서도 줄마다 「이름표 · 값」으로 접는다 */
+.doc .table.grid:has(th:nth-child(5)) :is(table,tbody,tr,td,th){display:block;width:auto;min-width:0}
+.doc .table.grid:has(th:nth-child(5)) thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.doc .table.grid:has(th:nth-child(5)):has(th) tbody tr{display:block;padding:18px 0;border-top:1px solid var(--line)}
+.doc .table.grid:has(th:nth-child(5)) tbody tr:first-child{border-top:0}
+.doc .table.grid:has(th:nth-child(5)) tbody tr>*{padding:0;border:0}
+.doc .table.grid:has(th:nth-child(5)) tbody tr>:first-child{margin-bottom:10px;font-size:var(--f-b);line-height:1.4;overflow-wrap:anywhere}
+.doc .table.grid:has(th:nth-child(5)) tbody tr>td:not(:first-child){display:flow-root;margin-top:6px}
+.doc .table.grid:has(th:nth-child(5)) tbody tr>td:not(:first-child)::before{content:attr(data-label);color:var(--ink2)}
+@container tbl (min-width:37.51em){
+  .doc .table.grid:has(th:nth-child(5)) tbody tr>td:not(:first-child){padding-left:9.5rem}
+  .doc .table.grid:has(th:nth-child(5)) tbody tr>td:not(:first-child)::before{float:left;width:8.75rem;margin:0 0 0 -9.5rem;font-size:inherit}
+}
+@container tbl (min-width:32.51em){
+  .doc .table.grid.grid :is(table,tbody,tr,td,th){display:block;width:auto;min-width:0}
+  .doc .table.grid.grid thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .doc .table.grid.grid tbody tr{padding:18px 0;border-top:1px solid var(--line)}
+  .doc .table.grid.grid tbody tr:first-child{border-top:0}
+  .doc .table.grid.grid tbody tr>*{padding:0;border:0}
+  .doc .table.grid.grid tbody tr>:first-child{margin-bottom:10px;font-size:var(--f-b);line-height:1.4;overflow-wrap:anywhere}
+  .doc .table.grid.grid tbody tr>td:not(:first-child){display:flow-root;margin-top:6px}
+  .doc .table.grid.grid tbody tr>td:not(:first-child)::before{content:attr(data-label);color:var(--ink2)}
+}
+@container tbl (min-width:37.51em){
+  .doc .table.grid.grid tbody tr>td:not(:first-child){padding-left:9.5rem}
+  .doc .table.grid.grid tbody tr>td:not(:first-child)::before{float:left;width:8.75rem;margin:0 0 0 -9.5rem;font-size:inherit}
+}
+
+@media (min-width:73.75em){
+  .doc:not(.lost){--side:clamp(290px,24vw,340px);--tw:calc(100vw - var(--gx)*2 - var(--side) - 48px);display:grid;grid-template-columns:minmax(0,var(--col)) var(--side);column-gap:48px;justify-content:space-between;align-content:start;align-items:start}
+  .doc:not(.lost)>*{grid-column:1;min-width:0}
+  .doc:not(.lost)>h1{grid-column:1/-1}
+  .doc:not(.lost)>.table{width:var(--tw)}
+  .doc:not(.lost)>h1+.toc+h2{margin-top:0}
+  .doc>.notice+.toc+:is(p,ul,ol){margin-top:var(--s5)}
+  .doc .toc{grid-column:2;grid-row:2/span 900;position:sticky;top:92px;max-height:calc(100vh - 116px);max-height:calc(100svh - 116px);overflow-y:auto;overscroll-behavior:contain;margin:0;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .doc:has(>.notice+h1)>.toc{grid-row:3/span 900}
+}
+/* 접힌 채로도 속을 보일 수 있는 브라우저: 넓은 화면의 목차는 늘 펴 두고, 누르는 표시를 걷음 */
+@supports selector(::details-content){
+  @media (min-width:73.75em){
+    .doc .toc{max-height:none;overflow:visible;background:none;border-radius:0}
+    .doc .toc::details-content{content-visibility:visible;display:block;height:auto;block-size:auto;opacity:1}
+    .doc .toc summary{visibility:hidden;height:0;min-height:0}
+    .doc .toc::before{display:block;padding:0 0 10px;font-size:var(--f-s);font-weight:var(--w-b);line-height:1.6;color:var(--ink2)}
+    .doc .toc:lang(ko)::before{content:"목차"}
+    .doc .toc:lang(en)::before{content:"Contents"}
+    .doc .toc ol{padding:var(--s2);max-height:calc(100vh - 160px);max-height:calc(100svh - 160px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--line) transparent;border-radius:var(--r-l);background:var(--plate)}
+  }
+  @media (min-width:73.75em) and (pointer:fine){.doc .toc li a{padding:6px 14px}}
+}
+/* 지금 읽는 조항(되는 브라우저에서만) */
+@supports selector(:target-current){
+  .doc .toc ol{scroll-target-group:auto}
+  .doc .toc li a:target-current{background:var(--plate2);font-weight:var(--w-b)}
+}
+
+@media (max-width:640px){
+  .doc .notice{padding:18px 20px}
+  .toc summary{padding:0 20px}
+  .doc .toc li a{padding:12px}
+}
+
+/* ---------- 404: 왼쪽 끝선에 큰 말, 오른쪽에 아이콘 하나 ---------- */
+.doc.lost{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr repeat(3,auto) 1fr;column-gap:var(--s8);align-items:center;justify-items:start;min-height:100vh;min-height:100svh;padding-bottom:calc(60px + clamp(32px,4.6vw,72px));text-align:left}
+.lost>*{grid-column:1}
+.lost .m{grid-column:2;grid-row:1/-1;width:min(30vw,320px);height:auto;margin:0}
+.lost .code{grid-row:1;align-self:end}
+.doc.lost h1{margin:var(--s2) 0 var(--s4);font-size:var(--f-d);line-height:var(--lh-d)}
+.doc.lost h1+p{margin:0;font-size:var(--f-l);line-height:1.5;color:var(--ink2)}
+.doc.lost .go{grid-row:5;align-self:start;justify-content:flex-start;gap:var(--s2);margin:var(--s6) 0 0}
+@media (max-width:56.24em){
+  .doc.lost{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;min-height:calc(100svh - 120px)}
+  .doc.lost>*{align-self:flex-start}
+  .lost .m{width:96px;margin-bottom:var(--s5)}
+}
+@media (prefers-reduced-motion:reduce){.doc .toc li a{transition:none}}
+@media (forced-colors:active){.doc .notice{border:1px solid CanvasText}}
+@media print{.doc,.doc:not(.lost){display:block;padding:0}.doc>*,.doc:not(.lost)>.table{max-width:none;width:auto}.doc h2,.doc h3{break-after:avoid}.doc .notice{background:none;border:1px solid #999}}
