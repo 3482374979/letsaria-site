@@ -144,9 +144,8 @@ html:not(.mo) #evening{max-width:none;padding-inline:max(var(--gut),calc(50vw - 
 .ha-a .sug,.ar-a .sug{opacity:0}.seed :is(.ha-a,.ar-a) .sug{opacity:1}
 .ha-it span{position:absolute;left:0;bottom:calc(100% + 5px);font-weight:var(--w-b);line-height:1.2;white-space:nowrap;color:var(--ink);transition:opacity .25s linear}
 .live .ha-it span,.ha-it .no{opacity:0}
-/* 지나간 때는 옅게: 바탕색 판을 왼쪽에서부터 덮음(scaleX 만 바뀜) */
+/* 지나간 자리에는 판을 깔지 않는다. 지금은 빨간 선만 말한다 */
 .ha-past{position:absolute;left:0;top:28px;width:100%;height:28px;background:var(--plate);opacity:0;transform:scaleX(0);transform-origin:0 50%;transition:opacity .3s linear;will-change:transform}
-.live .ha-past{opacity:.66}
 .ha-now{position:absolute;left:0;top:0;width:0;height:100%;opacity:0;transition:opacity .3s linear;will-change:transform}
 .live .ha-now{opacity:1}
 .ha-now::before{content:"";position:absolute;left:-1.5px;top:26px;width:3px;height:30px;border-radius:2px;background:var(--now);box-shadow:0 0 0 2px var(--plate)}
