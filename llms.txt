@@ -139,6 +139,16 @@
 - [캘린더, 할 일, 루틴, 알람 중 어디에 적어야 해요?](https://letsaria.com/ko/guide/calendar-task-routine-or-alarm/): 약속은 캘린더, 끝내면 사라질 일은 할 일, 빠져도 되는 되풀이는 루틴. 물음 네 개로 가르고, 직장인의 한 주에 든 스무 가지를 나눠 담은 표를 보여 드려요. 공휴일에 루틴을 줄이는 법도 있어요.
 - [이사 준비는 8주 전부터 무엇을 언제 해요?](https://letsaria.com/ko/guide/moving-house-checklist/): 이삿날에서 거꾸로 센 날짜별 표를 가입 없이 글 안에 다 담았어요. 8주 전, 2주 전, 하루 전 할 일과 전입신고, 확정일자, 관리비 정산의 기한을 공식 안내 링크와 함께 정리했어요.
 - [가이드 전체](https://letsaria.com/ko/guide/): 모든 가이드 글 목록
+- [ADHD 플래너, 며칠 쓰다 마는 까닭과 칸 넷짜리 하루 한 장](https://letsaria.com/ko/guide/adhd-planner/): 칸이 많은 플래너를 자꾸 그만둔다면 하루 한 장, 네 칸부터 써 보세요. 바로 인쇄하는 PDF와 채워 넣은 예, 며칠 비운 뒤 다시 펴는 법, 종이와 앱을 나눠 쓰는 법을 담았어요.
+- [시간맹 뜻과, 약속에 늦지 않게 거꾸로 세는 출발표](https://letsaria.com/ko/guide/time-blindness/): 시간맹은 시간이 얼마나 지났는지, 얼마나 걸릴지 감이 잘 안 오는 어려움을 부르는 말이에요. 약속 시각에서 거꾸로 세는 출발표와 어림을 고치는 일주일 기록, 시간을 눈에 보이게 하는 법을 적었어요.
+- [바디더블링이 뭐예요? 혼자서는 시작이 안 될 때 50분 하는 법](https://letsaria.com/ko/guide/body-doubling/): 바디더블링은 누군가 곁에 있는 채로 각자 할 일을 하는 방법이에요. 50분을 나누는 순서, 어색하지 않게 부탁하는 문자, 온라인과 카페에서 하는 법, 효과에 대해 알려진 것과 아닌 것을 적었어요.
+- [ADHD 방 정리, 치우다 딴 데로 새지 않게 다섯 바퀴로 끊는 법](https://letsaria.com/ko/guide/adhd-cleaning/): 방을 치우다 서랍 속 사진을 보고 있다면 순서를 바꿔 보세요. 상자 네 개로 방 밖에 나가지 않는 법, 쓰레기부터 한 종류씩 도는 다섯 바퀴, 요일마다 하나만 하는 집안일표가 있어요.
+- [브레인덤프 양식 세 가지, 인쇄용 PDF와 고르는 법](https://letsaria.com/ko/guide/brain-dump-template/): 빈 종이, 네 칸, 시간표가 붙은 종이. 브레인덤프 양식 세 가지를 A4 PDF로 만들었어요. 어떤 날 어떤 양식이 맞는지, 채우면 어떤 모습인지, 노션이나 메모 앱에 옮기는 법도 함께 봐요.
+- [생각이 많아서 잠이 안 올 때, 자기 전 5분 쪽지 쓰는 법](https://letsaria.com/ko/guide/brain-dump-before-bed/): 누우면 내일 할 일이 떠오르는 밤에는 5분 동안 며칠 안에 할 일을 자세히 적어 보세요. 2018년 수면 실험이 확인한 것과 확인하지 못한 것, 쪽지 쓰는 순서, 누운 뒤 또 떠오를 때 하는 일을 적었어요.
+- [세컨드 브레인이 뭐예요? 메모 열 개로 시작하는 첫 일주일](https://letsaria.com/ko/guide/second-brain/): 세컨드 브레인은 기억하는 일을 머리 밖의 메모 창고에 맡기는 방법이에요. 티아고 포르테의 네 단계를 쉬운 말로 풀고, 앱을 고르기 전에 메모 열 개로 해 보는 7일 순서와 굳이 필요 없는 사람도 적었어요.
+- [PARA 정리법, 헷갈리는 파일 24개를 직접 나눠 본 예시](https://letsaria.com/ko/guide/para-method/): PARA는 자료를 주제가 아니라 쓸 때에 따라 프로젝트, 영역, 자료, 보관 넷으로 나누는 방법이에요. 헷갈리기 쉬운 파일 24개를 까닭과 함께 나눠 보고, 폴더 옮기는 20분 순서와 단점도 적었어요.
+- [메모 정리 방법, 수백 개 쌓인 아이폰 메모를 30분에 줄이기](https://letsaria.com/ko/guide/organize-notes/): 메모를 하나씩 열어 보면 끝이 안 나요. 안 열고 지우는 메모 다섯 가지, 태그 네 개로 나누는 법, 아이폰 스마트 폴더를 켜는 순서, 다시 쌓이지 않게 하는 제목 짓기를 담았어요.
+- [타임박싱 하는 법, 하루 양식 PDF와 끝나는 시각을 지키는 규칙](https://letsaria.com/ko/guide/timeboxing/): 타임박싱은 일마다 끝나는 시각을 먼저 정하고 그때 멈추는 방법이에요. 인쇄용 하루 양식 PDF, 채워 넣은 예, 넘쳤을 때 규칙 넷을 담고, 일론 머스크가 쓴다는 이야기도 사실인지 찾아봤어요.
 
 ## Guide (English)
 - [Best Calendar and Planner Apps for iPhone: 7 Compared (October 2026)](https://letsaria.com/en/guide/iphone-calendar-app/): Compare Apple Calendar and Reminders, Fantastical, TickTick, Todoist, Things 3 and Aria using US App Store details, and learn how to choose.
