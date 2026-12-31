@@ -31,11 +31,11 @@
 <link rel="icon" href="/favicon.ico?v=163b" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=163b">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=163b">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5fa">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
 <script>try{var t=localStorage.getItem('aria-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="/style.css?v=47a88e3b">
-<link rel="stylesheet" href="/guide.css?v=9da449db">
+<link rel="stylesheet" href="/aria2.css?v=fa67b231">
+<link rel="stylesheet" href="/article2.css?v=6833ebc8">
 <script src="/site.js?v=5bf60cb7" defer></script>
 <!--/shell-->
 </head>
@@ -44,10 +44,9 @@
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g></symbol><symbol id="i-moon" viewBox="0 0 24 24"><g fill="currentColor"><path d="M19.600 14.600A8 8 0 0 1 9.400 4.400a8 8 0 1 0 10.200 10.200z"/></g></symbol><symbol id="i-sun" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="12" r="4.300"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v1.800M12 19.200V21M3 12h1.800M19.200 12H21M5.600 5.600l1.300 1.300M17.100 17.100l1.300 1.300M18.400 5.600l-1.300 1.300M6.900 17.100l-1.300 1.300"/></g></symbol><symbol id="i-auto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.500"/></g><g fill="currentColor"><path d="M12 4.500a7.500 7.500 0 0 1 0 15z"/></g></symbol><symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 8h15M4.500 16h15"/></g></symbol></svg>
 <header class="top"><div class="pill">
 <a class="brand" href="/" data-lang="ko"><span class="i" aria-hidden="true"></span><b>Aria</b></a>
-<nav class="docnav" aria-label="가이드"><a href="/ko/guide/">가이드</a><a href="/ko/guide/iphone-calendar-app/">앱 추천</a><a href="/ko/guide/faq/">자주 묻는 질문</a><a href="/ko/support.html">고객지원</a></nav>
-<span class="where on" aria-hidden="true"><b>가이드</b></span>
+<nav class="docnav" aria-label="바로 가기"><a href="/#features">기능</a><a href="/#devices">기기</a><a href="/#pricing">요금</a><a href="/#privacy">개인정보</a><a href="/#faq">질문</a><a href="/ko/guide/">가이드</a><a href="/ko/support.html">고객지원</a></nav>
 <details class="menu"><summary aria-label="메뉴"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="i" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></summary>
-<div class="sheet"><nav aria-label="메뉴"><a href="/#try">체험</a><a href="/#features">기능</a><a href="/#compare">비교</a><a href="/#pricing">요금</a><a href="/#faq">질문</a><a href="/ko/guide/">가이드</a><a href="/ko/support.html">고객지원</a><a href="/en/guide/meeting-notes/" hreflang="en" lang="en" data-lang="en">English</a></nav>
+<div class="sheet"><nav aria-label="메뉴"><a href="/#try">체험</a><a href="/#features">기능</a><a href="/#devices">기기</a><a href="/#compare">비교</a><a href="/#pricing">요금</a><a href="/#privacy">개인정보</a><a href="/#faq">질문</a><a href="/ko/guide/">가이드</a><a href="/ko/guide/iphone-calendar-app/">앱 추천</a><a href="/ko/guide/faq/">자주 묻는 질문</a><a href="/ko/support.html">고객지원</a><a href="/en/guide/meeting-notes/" hreflang="en" lang="en" data-lang="en">English</a></nav>
 <div class="themes" role="group" aria-label="화면 테마" hidden><button type="button" data-v="light" aria-pressed="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><span>라이트</span></button><button type="button" data-v="dark" aria-pressed="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><span>다크</span></button><button type="button" data-v="system" aria-pressed="true"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-auto"/></svg><span>시스템</span></button></div></div></details>
 <a class="get" href="https://apps.apple.com/kr/app/id6776524212">받기</a>
 </div></header>
@@ -56,19 +55,19 @@
 <h1>회의록 쓰는 법, 결정과 할 일만 남기는 다섯 줄 양식</h1>
 <p class="meta">마지막 확인 <time datetime="2027-01-01">2027-01-01</time> · Aria 1.3.6(iPhone, iPad) 기준 · 립슨 작성</p>
 <div class="answer"><p><strong>핵심 답</strong> 회의록에는 다섯 가지만 있으면 돼요. 무엇을 정하려고 모였는지, 정한 것, 누가 언제까지 할지, 못 정한 것, 다음에 볼 날이에요. 말한 순서대로 받아 적지 말고 이 다섯 칸을 채우러 들어가세요.</p></div>
-<figure class="shot" style="max-width:720px"><img src="/assets/guide/meeting-notes-five-lines.webp" width="1440" height="1112" alt="회의록 다섯 줄. 정하려는 것, 정한 것, 누가 언제까지, 못 정한 것, 다음에 볼 날" fetchpriority="high" decoding="async"></figure>
+<figure class="shot draw"><img src="/assets/guide/meeting-notes-five-lines.webp" width="1440" height="1112" alt="회의록 다섯 줄. 정하려는 것, 정한 것, 누가 언제까지, 못 정한 것, 다음에 볼 날" fetchpriority="high" decoding="async"></figure>
 <p class="disclose">이 글은 Aria를 만드는 립슨이 썼어요. 회의 내용은 지어낸 예예요. 법이나 회사 규정으로 정해진 회의록은 그 양식을 따르세요.</p>
-<nav class="disclose" aria-label="목차"><strong>목차</strong><ul style="list-style:none;padding:0;margin:6px 0 0"><li style="margin:0"><a href="#form" style="display:block;padding:9px 0">다섯 줄 양식은 이래요</a></li><li style="margin:0"><a href="#rewrite" style="display:block;padding:9px 0">길게 쓴 회의록을 줄이면?</a></li><li style="margin:0"><a href="#three" style="display:block;padding:9px 0">회의가 끝나기 3분 전에 뭐라고 말해요?</a></li><li style="margin:0"><a href="#during" style="display:block;padding:9px 0">회의 중에는 어떻게 적어요?</a></li><li style="margin:0"><a href="#app" style="display:block;padding:9px 0">녹음하거나 사진으로 찍어 정리해도 돼요?</a></li><li style="margin:0"><a href="#send" style="display:block;padding:9px 0">누구에게 언제 보내요?</a></li><li style="margin:0"><a href="#faq" style="display:block;padding:9px 0">자주 묻는 질문</a></li></ul></nav>
+<nav class="contents" aria-label="목차"><strong>목차</strong><ul><li><a href="#form">다섯 줄 양식은 이래요</a></li><li><a href="#rewrite">길게 쓴 회의록을 줄이면?</a></li><li><a href="#three">회의가 끝나기 3분 전에 뭐라고 말해요?</a></li><li><a href="#during">회의 중에는 어떻게 적어요?</a></li><li><a href="#app">녹음하거나 사진으로 찍어 정리해도 돼요?</a></li><li><a href="#send">누구에게 언제 보내요?</a></li><li><a href="#faq">자주 묻는 질문</a></li></ul></nav>
 <h2 id="form">다섯 줄 양식은 이래요</h2>
 <p>복사해서 메신저나 메모 앱에 붙여 넣으세요. 표로 만들 필요가 없어요.</p>
-<blockquote class="disclose" style="margin:16px 0">정하려는 것:<br>정한 것:<br>누가, 무엇을, 언제까지:<br>못 정한 것과 까닭:<br>다음에 볼 날:</blockquote>
+<blockquote class="sample">정하려는 것:<br>정한 것:<br>누가, 무엇을, 언제까지:<br>못 정한 것과 까닭:<br>다음에 볼 날:</blockquote>
 <p>날짜와 온 사람은 맨 위에 한 줄로 적어요. 영국의 주민 모임을 돕는 기관도 <a href="https://www.resourcecentre.org.uk/information/taking-minutes/" rel="noopener">회의록의 목적은 결정과 하기로 한 일을 남기는 것</a>이고 길거나 어려운 말로 쓸 필요가 없다고 안내해요. 회사 회의도 다르지 않아요.</p>
-<figure class="shot" style="max-width:720px"><img src="/assets/guide/meeting-notes-filled.webp" width="1440" height="1335" alt="채운 회의록. 정하려는 것 봄 행사 장소, 정한 것 2층 강당으로 결정, 누가 언제까지 지수 1월 8일까지 예약과 민호 1월 12일까지 안내문 초안, 못 정한 것 간식 예산은 팀장 확인 필요, 다음 1월 13일 10시" loading="lazy" decoding="async"><figcaption>40분 회의가 이만큼이에요. 안 온 사람도 이것만 보면 돼요.</figcaption></figure>
+<figure class="shot draw"><img src="/assets/guide/meeting-notes-filled.webp" width="1440" height="1335" alt="채운 회의록. 정하려는 것 봄 행사 장소, 정한 것 2층 강당으로 결정, 누가 언제까지 지수 1월 8일까지 예약과 민호 1월 12일까지 안내문 초안, 못 정한 것 간식 예산은 팀장 확인 필요, 다음 1월 13일 10시" loading="lazy" decoding="async"><figcaption>40분 회의가 이만큼이에요. 안 온 사람도 이것만 보면 돼요.</figcaption></figure>
 <h2 id="rewrite">길게 쓴 회의록을 줄이면?</h2>
 <p>흔한 회의록이에요.</p>
-<blockquote class="disclose" style="margin:16px 0">지수: 강당이 넓어서 좋을 것 같다고 함. 민호: 작년에 강당이 추웠다고 함. 팀장: 난방은 되는지 물음. 지수: 시설팀에 물어보니 작년에 고쳤다고 함. 팀장: 그럼 강당으로 하자고 함. 간식 이야기 나옴. 예산이 얼마인지 아무도 모름. 다음에 다시 이야기하기로 함.</blockquote>
+<blockquote class="sample">지수: 강당이 넓어서 좋을 것 같다고 함. 민호: 작년에 강당이 추웠다고 함. 팀장: 난방은 되는지 물음. 지수: 시설팀에 물어보니 작년에 고쳤다고 함. 팀장: 그럼 강당으로 하자고 함. 간식 이야기 나옴. 예산이 얼마인지 아무도 모름. 다음에 다시 이야기하기로 함.</blockquote>
 <p>틀린 말은 없어요. 그런데 지수가 뭘 해야 하는지, 언제까지인지가 없어요. 이렇게 고쳐요.</p>
-<div class="table grid"><table><caption>무엇을 버리고 무엇을 남겼나</caption><thead><tr><th scope="col">있던 말</th><th scope="col">어떻게</th><th scope="col">까닭</th></tr></thead><tbody>
+<div class="table grid c3"><table><caption>무엇을 버리고 무엇을 남겼나</caption><thead><tr><th scope="col">있던 말</th><th scope="col">어떻게</th><th scope="col">까닭</th></tr></thead><tbody>
 <tr><td>넓어서 좋을 것 같다</td><td data-label="어떻게">버림</td><td data-label="까닭">이미 강당으로 정했어요</td></tr>
 <tr><td>작년에 추웠다, 난방 고쳤다</td><td data-label="어떻게">한 줄로</td><td data-label="까닭">나중에 누가 또 물어볼 말이에요</td></tr>
 <tr><td>강당으로 하자</td><td data-label="어떻게">정한 것</td><td data-label="까닭">가장 위로 올려요</td></tr>
@@ -76,23 +75,24 @@
 <tr><td>다음에 다시</td><td data-label="어떻게">날짜로</td><td data-label="까닭">‘다음에’는 오지 않아요</td></tr>
 </tbody></table></div>
 <p>까닭 한 줄은 남겨 두는 편이 좋아요. “강당으로 정함(난방은 작년에 고침)”이라고 적어 두면 다음 달에 같은 이야기를 다시 하지 않아요.</p>
-<figure class="shot" style="max-width:720px"><img src="/assets/guide/meeting-notes-before-after.webp" width="1440" height="955" alt="여덟 문장짜리 받아쓰기가 정한 것 하나, 할 일 둘, 못 정한 것 하나로 줄어드는 그림" loading="lazy" decoding="async"><figcaption>줄이는 동안 빠진 사람과 날짜가 눈에 띄어요.</figcaption></figure>
+<figure class="shot draw"><img src="/assets/guide/meeting-notes-before-after.webp" width="1440" height="955" alt="여덟 문장짜리 받아쓰기가 정한 것 하나, 할 일 둘, 못 정한 것 하나로 줄어드는 그림" loading="lazy" decoding="async"><figcaption>줄이는 동안 빠진 사람과 날짜가 눈에 띄어요.</figcaption></figure>
 <h2 id="three">회의가 끝나기 3분 전에 뭐라고 말해요?</h2>
 <p>회의록은 끝나고 쓰는 것이 아니라 끝나기 전에 읽는 거예요. 일어서기 전에 이 말을 하세요.</p>
-<blockquote class="disclose" style="margin:16px 0">정리하면 강당으로 정했고, 지수 님이 8일까지 예약, 제가 12일까지 안내문 초안 맞죠? 예산은 누가 여쭤볼까요?</blockquote>
+<blockquote class="sample">정리하면 강당으로 정했고, 지수 님이 8일까지 예약, 제가 12일까지 안내문 초안 맞죠? 예산은 누가 여쭤볼까요?</blockquote>
 <p>이 순간에 틀린 것이 잡혀요. “아, 8일은 휴가예요.” 메일로 돌린 뒤에 알게 되면 하루가 더 걸려요. 하기로 한 일에 이름이 없으면 모두가 남이 하겠거니 하니, 이름이 빈 줄은 그 자리에서 물어보세요.</p>
 <h2 id="during">회의 중에는 어떻게 적어요?</h2>
 <p>듣기와 쓰기를 함께 하느라 놓친다면 적는 양을 줄여요. 낱말 옆에 표시만 해요.</p>
-<figure class="shot" style="max-width:720px"><img src="/assets/guide/meeting-notes-marks.webp" width="1440" height="756" alt="회의 중에 쓰는 표시 셋. 네모는 할 일, 별은 정한 것, 물음표는 못 정한 것" loading="lazy" decoding="async"><figcaption>끝나고 표시한 줄만 다섯 칸으로 옮기면 5분이면 끝나요.</figcaption></figure>
+<figure class="shot draw"><img src="/assets/guide/meeting-notes-marks.webp" width="1440" height="756" alt="회의 중에 쓰는 표시 셋. 네모는 할 일, 별은 정한 것, 물음표는 못 정한 것" loading="lazy" decoding="async"><figcaption>끝나고 표시한 줄만 다섯 칸으로 옮기면 5분이면 끝나요.</figcaption></figure>
 <p>내가 말하고 이끄는 회의라면 적는 사람을 따로 정하세요. 둘을 다 하면 <a href="/ko/guide/multitasking/">둘 다 느려져요</a>.</p>
 <p>칠판에 쓴 것은 베끼지 말고 찍어요. 다만 사진만 남기면 아무도 다시 안 보니, 거기서 정한 것과 할 일은 글로 옮겨요.</p>
 <h2 id="app">녹음하거나 사진으로 찍어 정리해도 돼요?</h2>
 <p>녹음하려면 모인 사람 모두에게 먼저 말하고 괜찮은지 물어보세요. 회사가 녹음이나 외부 AI를 막아 두었는지도 확인하고요. 아이폰의 <a href="https://support.apple.com/ko-kr/guide/iphone/iph4d2a39a3b/ios" rel="noopener">음성 메모 앱</a>으로도 녹음할 수 있어요. 들으면서 다시 쓰면 회의를 두 번 하는 셈이니, 헷갈린 대목을 찾아 듣는 데만 쓰는 편이 나아요.</p>
 <p>Aria는 녹음한 회의를 글로 옮기고 요약해 할 일을 찾아 줘요. 사람 이름과 숫자는 자주 틀리니 보내기 전에 확인하세요. 자세한 순서는 <a href="/ko/guide/meeting-recording-summary/">회의 녹음 요약</a>에 있어요. 회의 공지나 일정이 적힌 종이는 사진으로 찍어 날짜를 뽑을 수도 있고요.</p>
-<figure class="shot"><img src="/assets/home/home-photo-schedule.webp" width="800" height="1353" alt="Aria 앱 화면: 공유한 안내문 사진에서 찾은 일정 3개와 한 번에 담는 버튼" loading="lazy" decoding="async"><figcaption>화면은 안내문 사진의 예예요. 날짜가 적힌 회의 공지도 같은 방법으로 넣어요.</figcaption></figure>
+<figure class="shot app"><img src="/assets/home/home-photo-schedule.webp" width="800" height="1353" alt="Aria 앱 화면: 공유한 안내문 사진에서 찾은 일정 3개와 한 번에 담는 버튼" loading="lazy" decoding="async"><figcaption>화면은 안내문 사진의 예예요. 날짜가 적힌 회의 공지도 같은 방법으로 넣어요.</figcaption></figure>
 <h2 id="send">누구에게 언제 보내요?</h2>
 <p>그날 안에 보내요. 하루가 지나면 사람마다 기억이 달라져요. 받는 사람은 온 사람 모두와, 안 왔지만 할 일이 생긴 사람이에요. 뒤쪽을 자주 빠뜨려요.</p>
 <p>제목에는 ‘회의록’ 말고 정한 것을 적어요. “봄 행사는 2층 강당, 예약 1/8까지”처럼 쓰면 열지 않아도 반은 전해져요. 보낸 다음 내 이름이 붙은 줄은 바로 내 할 일로 옮기세요. 회의록에 있는 할 일은 아무도 다시 열어 보지 않아요.</p>
+<section class="faq">
 <h2 id="faq">자주 묻는 질문</h2>
 <h3>말한 내용을 다 남겨야 하는 회의도 있지 않나요?</h3>
 <p>있어요. 이사회나 공공기관 회의처럼 법이나 규정으로 정해진 자리는 정해진 항목을 채워야 해요. 그럴 때는 다섯 줄을 맨 앞 요약으로 붙이고 아래에 자세히 적으면 읽는 사람이 편해요.</p>
@@ -102,7 +102,8 @@
 <p>서로 하기로 한 일과 날짜만 적어 상대에게 보내 확인받으세요. 개인적인 이야기는 적지 않는 편이 좋아요.</p>
 <h3>회의에서 들은 것을 금세 잊어요.</h3>
 <p>회의실 문을 나서면서 한 줄 적는 버릇이 도움이 돼요. <a href="/ko/guide/adhd-at-work/">부탁받은 일을 되묻는 문장</a>도 함께 써 보세요.</p>
-<div class="cta"><a class="appstore" href="https://apps.apple.com/kr/app/id6776524212" rel="noopener">App Store에서 무료로 받기</a><p>iPhone · iPad · Mac · Apple Watch · iOS 26.0 이상 · 한국어 · 영어</p></div>
+</section>
+<div class="cta"><a class="appstore" href="https://apps.apple.com/kr/app/id6776524212" rel="noopener">App Store에서 무료로 받기</a><p>iPhone · iPad · Mac · Apple Watch · <span class="nw">iOS 26.0 이상</span> · 한국어 · 영어</p></div>
 <section class="related"><h2>함께 보면 좋은 글</h2><ul><li><a href="/ko/guide/meeting-recording-summary/">회의·강의 녹음 요약, Aria로 받아쓰고 할 일까지</a></li><li><a href="/ko/guide/office-worker-schedule/">직장인 일정 관리법 — 회의·업무·개인 일을 한 화면에서</a></li><li><a href="/ko/guide/adhd-at-work/">ADHD 직장생활, 부탁받은 일을 흘리지 않는 되묻기 한 문장</a></li><li><a href="/ko/guide/photo-to-schedule/">사진·캡처·PDF로 일정 등록하기</a></li><li><a href="/ko/guide/">가이드 전체 보기</a></li></ul></section>
 </main>
 <footer class="foot"><div class="w"><nav aria-label="바닥글"><a href="/ko/guide/">가이드</a><a href="/ko/support.html">고객지원</a><a href="/ko/privacy.html">개인정보 처리방침</a><a href="/ko/terms.html">이용약관</a><a href="/ko/ai-notice.html">AI 이용 안내</a><a href="/en/guide/meeting-notes/" hreflang="en" lang="en" data-lang="en">English</a></nav>

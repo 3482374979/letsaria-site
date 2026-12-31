@@ -31,11 +31,11 @@
 <link rel="icon" href="/favicon.ico?v=163b" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=163b">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=163b">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5fa">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
 <script>try{var t=localStorage.getItem('aria-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="/style.css?v=03f4034e">
-<link rel="stylesheet" href="/guide.css?v=02bcdc4f">
+<link rel="stylesheet" href="/aria2.css?v=fa67b231">
+<link rel="stylesheet" href="/article2.css?v=6833ebc8">
 <script src="/site.js?v=5bf60cb7" defer></script>
 <!--/shell-->
 </head>
@@ -44,10 +44,9 @@
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g></symbol><symbol id="i-moon" viewBox="0 0 24 24"><g fill="currentColor"><path d="M19.600 14.600A8 8 0 0 1 9.400 4.400a8 8 0 1 0 10.200 10.200z"/></g></symbol><symbol id="i-sun" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="12" r="4.300"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v1.800M12 19.200V21M3 12h1.800M19.200 12H21M5.600 5.600l1.300 1.300M17.100 17.100l1.300 1.300M18.400 5.600l-1.300 1.300M6.900 17.100l-1.300 1.300"/></g></symbol><symbol id="i-auto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.500"/></g><g fill="currentColor"><path d="M12 4.500a7.500 7.500 0 0 1 0 15z"/></g></symbol><symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 8h15M4.500 16h15"/></g></symbol></svg>
 <header class="top"><div class="pill">
 <a class="brand" href="/en/" data-lang="en"><span class="i" aria-hidden="true"></span><b>Aria</b></a>
-<nav class="docnav" aria-label="Guides"><a href="/en/guide/">Guides</a><a href="/en/guide/faq/">FAQ</a><a href="/en/support.html">Support</a></nav>
-<span class="where on" aria-hidden="true"><b>Guides</b></span>
+<nav class="docnav" aria-label="Quick links"><a href="/en/#features">Features</a><a href="/en/#devices">Devices</a><a href="/en/#pricing">Pricing</a><a href="/en/#privacy">Privacy</a><a href="/en/#faq">Questions</a><a href="/en/guide/">Guides</a><a href="/en/support.html">Support</a></nav>
 <details class="menu"><summary aria-label="Menu"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="i" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></summary>
-<div class="sheet"><nav aria-label="Menu"><a href="/en/#try">Try it</a><a href="/en/#features">Features</a><a href="/en/#compare">Compare</a><a href="/en/#pricing">Pricing</a><a href="/en/#faq">Questions</a><a href="/en/guide/">Guides</a><a href="/en/support.html">Support</a><a href="/ko/guide/calendar-access-privacy/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></nav>
+<div class="sheet"><nav aria-label="Menu"><a href="/en/#try">Try it</a><a href="/en/#features">Features</a><a href="/en/#devices">Devices</a><a href="/en/#compare">Compare</a><a href="/en/#pricing">Pricing</a><a href="/en/#privacy">Privacy</a><a href="/en/#faq">Questions</a><a href="/en/guide/">Guides</a><a href="/en/guide/faq/">FAQ</a><a href="/en/support.html">Support</a><a href="/ko/guide/calendar-access-privacy/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></nav>
 <div class="themes" role="group" aria-label="Appearance" hidden><button type="button" data-v="light" aria-pressed="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><span>Light</span></button><button type="button" data-v="dark" aria-pressed="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><span>Dark</span></button><button type="button" data-v="system" aria-pressed="true"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-auto"/></svg><span>System</span></button></div></div></details>
 <a class="get" href="https://apps.apple.com/app/id6776524212">Get</a>
 </div></header>
@@ -58,7 +57,7 @@
 <div class="answer"><p><strong>Key answer</strong> With Full Access, an app can read, change and delete every event in the calendars on your iPhone, including titles, times, places, notes and guests. With Add Events Only, it can put new events in but can’t see anything that’s already there.</p></div>
 <p class="disclose">Lipson, the maker of Aria, wrote this guide. Aria asks for calendar access too, so we answer the same questions about ourselves below. We checked Apple’s documents and the Settings screens of an iPhone simulator running iOS 27.2 on <time datetime="2026-12-28">December 28, 2026</time>.</p>
 <h2 id="levels">What’s the difference between Full Access and Add Events Only?</h2>
-<div class="table grid"><table><caption>Based on Apple’s developer documentation and the iPhone Settings screen, checked December 28, 2026</caption><thead><tr><th scope="col">Can the app…</th><th scope="col">None</th><th scope="col">Add Events Only</th><th scope="col">Full Access</th></tr></thead><tbody>
+<div class="table grid c4"><table><caption>Based on Apple’s developer documentation and the iPhone Settings screen, checked December 28, 2026</caption><thead><tr><th scope="col">Can the app…</th><th scope="col">None</th><th scope="col">Add Events Only</th><th scope="col">Full Access</th></tr></thead><tbody>
 <tr><td>Read your events?</td><td data-label="None">No</td><td data-label="Add Events Only">No</td><td data-label="Full Access">Yes</td></tr>
 <tr><td>Add an event?</td><td data-label="None">Not by itself</td><td data-label="Add Events Only">Yes</td><td data-label="Full Access">Yes</td></tr>
 <tr><td>Change or delete events?</td><td data-label="None">No</td><td data-label="Add Events Only">No</td><td data-label="Full Access">Yes</td></tr>
@@ -73,7 +72,7 @@
 <p>You can’t limit it to one calendar, either. Settings offers None, Add Events Only and Full Access, and we saw no way to pick calendars there. If your work account or a shared family calendar is on the phone, those events are included.</p>
 <h2 id="ask">What should I ask before I tap Allow?</h2>
 <p>You’ll find the first two answers by using the app. For the rest, open its privacy policy and search for “calendar.”</p>
-<div class="table grid"><table><caption>Six questions to ask before you allow calendar access</caption><thead><tr><th scope="col">Question</th><th scope="col">A good sign</th><th scope="col">A reason to pause</th></tr></thead><tbody>
+<div class="table grid c3"><table><caption>Six questions to ask before you allow calendar access</caption><thead><tr><th scope="col">Question</th><th scope="col">A good sign</th><th scope="col">A reason to pause</th></tr></thead><tbody>
 <tr><td>1. Does it need to show me my events?</td><td data-label="A good sign">Yes, that’s the point of the app.</td><td data-label="A reason to pause">It only adds events but asks for Full Access.</td></tr>
 <tr><td>2. Can I say no and keep using it?</td><td data-label="A good sign">The calendar part is empty and everything else works.</td><td data-label="A reason to pause">It locks you out and doesn’t say why.</td></tr>
 <tr><td>3. Do my events leave the phone?</td><td data-label="A good sign">The policy says what goes and to which company.</td><td data-label="A reason to pause">It says only “to improve our services.”</td></tr>
@@ -100,6 +99,7 @@
 <ul><li><strong>Learning from Reminders and Calendar.</strong> With Full Access, the titles, times and repeat type of events from the past few weeks (8 by default, up to 13) go to our server once to work out your daily patterns. The result is saved as up to three lines of AI memory, which may be sent to Anthropic. Notes, locations and attendees aren’t sent. What was sent is deleted after a year.</li><li><strong>First Synapse groups.</strong> Titles of unfinished reminders and of events in the next 14 days, up to 60 in total, go to Anthropic to be grouped. The group names and some titles are saved in Synapse and synced to our server. Times and locations aren’t sent.</li></ul>
 <p>You do have some control. In Aria, Settings › Connections › Calendar › Calendars in Aria lets you turn off a work calendar, which keeps it out of Aria and out of AI answers. It doesn’t narrow the iPhone permission. If you don’t agree to AI use, nothing is sent to an AI provider. To erase what’s on our server, delete your account in Settings › Account.</p>
 <p>If you don’t want any event details on our server, don’t give Aria Full Access. You can keep your schedule in Apple’s Calendar and use Aria just for tasks.</p>
+<section class="faq">
 <h2 id="faq">FAQ</h2>
 <h3>Does calendar access include my reminders?</h3>
 <p>No. Reminders is a separate permission with its own row in Privacy &amp; Security.</p>
@@ -107,9 +107,10 @@
 <p>Maybe not. App Privacy Report shows the past 7 days of access to things like location, photos and contacts, along with the web domains an app contacted. Apple’s description doesn’t say whether calendar access is logged, so don’t count on seeing it there.</p>
 <h3>Where is this setting on a Mac?</h3>
 <p>In System Settings, open Privacy &amp; Security and click Calendars. Turn each app on or off, then click Options to choose full access or adding events only.</p>
-<h3>Is connecting ChatGPT to my to-do list the same permission?</h3>
+<h3>Is connecting ChatGPT to my <span class="nw">to-do</span> list the same permission?</h3>
 <p>No. That links two online accounts and has nothing to do with this iPhone setting. We cover it in <a href="/en/guide/connect-chatgpt-to-do-list/">connecting ChatGPT or Claude to your to-do list</a>.</p>
-<div class="cta"><a class="appstore" href="https://apps.apple.com/app/id6776524212" rel="noopener">Get Aria on the App Store</a><p>iPhone · iPad · Mac · Apple Watch · iOS 26.0 or later · English · Korean</p></div>
+</section>
+<div class="cta"><a class="appstore" href="https://apps.apple.com/app/id6776524212" rel="noopener">Get Aria on the App Store</a><p>iPhone · iPad · Mac · Apple Watch · <span class="nw">iOS 26.0 or later</span> · English · Korean</p></div>
 <section class="related"><h2>Related guides</h2><ul><li><a href="/en/guide/connect-chatgpt-to-do-list/">If I connect ChatGPT or Claude to my to-do list, what can it see?</a></li><li><a href="/en/guide/use-aria-without-ai/">Can I use Aria as a plain to-do list without AI?</a></li><li><a href="/en/guide/import-vs-sync/">Import or sync: if I delete a task in one app, does it disappear in the other?</a></li><li><a href="/en/guide/calendar-not-showing/">iPhone Calendar Events Not Showing in Aria: How to Fix It</a></li><li><a href="/en/guide/">See all guides</a></li></ul></section>
 </main>
 <footer class="foot"><div class="w"><nav aria-label="Footer"><a href="/en/guide/">Guides</a><a href="/en/support.html">Support</a><a href="/en/privacy.html">Privacy Policy</a><a href="/en/terms.html">Terms of Service</a><a href="/en/ai-notice.html">AI Notice</a><a href="/ko/guide/calendar-access-privacy/" hreflang="ko" lang="ko" data-lang="ko">한국어</a></nav>

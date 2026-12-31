@@ -31,11 +31,11 @@
 <link rel="icon" href="/favicon.ico?v=163b" sizes="48x48">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=163b">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=163b">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f3f5fa">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f5f7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000">
 <script>try{var t=localStorage.getItem('aria-theme');if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
-<link rel="stylesheet" href="/style.css?v=47a88e3b">
-<link rel="stylesheet" href="/guide.css?v=9da449db">
+<link rel="stylesheet" href="/aria2.css?v=fa67b231">
+<link rel="stylesheet" href="/article2.css?v=6833ebc8">
 <script src="/site.js?v=5bf60cb7" defer></script>
 <!--/shell-->
 </head>
@@ -44,10 +44,9 @@
 <svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false"><symbol id="i-close" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></g></symbol><symbol id="i-moon" viewBox="0 0 24 24"><g fill="currentColor"><path d="M19.600 14.600A8 8 0 0 1 9.400 4.400a8 8 0 1 0 10.200 10.200z"/></g></symbol><symbol id="i-sun" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="12" r="4.300"/></g><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v1.800M12 19.200V21M3 12h1.800M19.200 12H21M5.600 5.600l1.300 1.300M17.100 17.100l1.300 1.300M18.400 5.600l-1.300 1.300M6.900 17.100l-1.300 1.300"/></g></symbol><symbol id="i-auto" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.500"/></g><g fill="currentColor"><path d="M12 4.500a7.500 7.500 0 0 1 0 15z"/></g></symbol><symbol id="i-menu" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.500 8h15M4.500 16h15"/></g></symbol></svg>
 <header class="top"><div class="pill">
 <a class="brand" href="/" data-lang="ko"><span class="i" aria-hidden="true"></span><b>Aria</b></a>
-<nav class="docnav" aria-label="가이드"><a href="/ko/guide/">가이드</a><a href="/ko/guide/iphone-calendar-app/">앱 추천</a><a href="/ko/guide/faq/">자주 묻는 질문</a><a href="/ko/support.html">고객지원</a></nav>
-<span class="where on" aria-hidden="true"><b>가이드</b></span>
+<nav class="docnav" aria-label="바로 가기"><a href="/#features">기능</a><a href="/#devices">기기</a><a href="/#pricing">요금</a><a href="/#privacy">개인정보</a><a href="/#faq">질문</a><a href="/ko/guide/">가이드</a><a href="/ko/support.html">고객지원</a></nav>
 <details class="menu"><summary aria-label="메뉴"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-menu"/></svg><svg class="i" aria-hidden="true" focusable="false"><use href="#i-close"/></svg></summary>
-<div class="sheet"><nav aria-label="메뉴"><a href="/#try">체험</a><a href="/#features">기능</a><a href="/#compare">비교</a><a href="/#pricing">요금</a><a href="/#faq">질문</a><a href="/ko/guide/">가이드</a><a href="/ko/support.html">고객지원</a><a href="/en/guide/multitasking/" hreflang="en" lang="en" data-lang="en">English</a></nav>
+<div class="sheet"><nav aria-label="메뉴"><a href="/#try">체험</a><a href="/#features">기능</a><a href="/#devices">기기</a><a href="/#compare">비교</a><a href="/#pricing">요금</a><a href="/#privacy">개인정보</a><a href="/#faq">질문</a><a href="/ko/guide/">가이드</a><a href="/ko/guide/iphone-calendar-app/">앱 추천</a><a href="/ko/guide/faq/">자주 묻는 질문</a><a href="/ko/support.html">고객지원</a><a href="/en/guide/multitasking/" hreflang="en" lang="en" data-lang="en">English</a></nav>
 <div class="themes" role="group" aria-label="화면 테마" hidden><button type="button" data-v="light" aria-pressed="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-sun"/></svg><span>라이트</span></button><button type="button" data-v="dark" aria-pressed="false"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-moon"/></svg><span>다크</span></button><button type="button" data-v="system" aria-pressed="true"><svg class="i" aria-hidden="true" focusable="false"><use href="#i-auto"/></svg><span>시스템</span></button></div></div></details>
 <a class="get" href="https://apps.apple.com/kr/app/id6776524212">받기</a>
 </div></header>
@@ -56,19 +55,19 @@
 <h1>멀티태스킹이 안 되는 까닭과, 끼어든 일 뒤에 돌아오는 쪽지</h1>
 <p class="meta">마지막 확인 <time datetime="2027-01-01">2027-01-01</time> · Aria 1.3.6(iPhone, iPad) 기준 · 립슨 작성</p>
 <div class="answer"><p><strong>핵심 답</strong> 머리를 쓰는 일 둘은 대개 동시에 되지 않아요. 빠르게 번갈아 하게 되고, 바꿀 때마다 시간을 조금씩 잃어요. 다 끊을 수는 없으니 바꾸는 횟수를 줄이고, 꼭 바꿔야 할 때는 돌아올 자리를 한 줄 적고 일어나세요.</p></div>
-<figure class="shot" style="max-width:720px"><img src="/assets/guide/multitasking-switch-gaps.webp" width="1440" height="827" alt="두 일을 번갈아 한 줄과 하나씩 한 줄을 견준 그림. 번갈아 한 줄에는 사이마다 빈틈이 있어 더 늦게 끝남" fetchpriority="high" decoding="async"></figure>
+<figure class="shot draw"><img src="/assets/guide/multitasking-switch-gaps.webp" width="1440" height="827" alt="두 일을 번갈아 한 줄과 하나씩 한 줄을 견준 그림. 번갈아 한 줄에는 사이마다 빈틈이 있어 더 늦게 끝남" fetchpriority="high" decoding="async"></figure>
 <p class="disclose">이 글은 Aria를 만드는 립슨이 썼어요. 연구는 초록을 읽고 확인한 만큼만 적었어요. 하루 예시와 시간은 지어낸 것이에요.</p>
-<nav class="disclose" aria-label="목차"><strong>목차</strong><ul style="list-style:none;padding:0;margin:6px 0 0"><li style="margin:0"><a href="#test" style="display:block;padding:9px 0">1분 만에 직접 해 볼 수 있어요</a></li><li style="margin:0"><a href="#ok" style="display:block;padding:9px 0">같이 해도 되는 일도 있잖아요?</a></li><li style="margin:0"><a href="#note" style="display:block;padding:9px 0">불려 갔다 오면 다시 시작하기가 왜 힘들어요?</a></li><li style="margin:0"><a href="#batch" style="display:block;padding:9px 0">바꾸는 횟수는 어떻게 줄여요?</a></li><li style="margin:0"><a href="#cannot" style="display:block;padding:9px 0">혼자 정할 수 없는 자리라면요?</a></li><li style="margin:0"><a href="#faq" style="display:block;padding:9px 0">자주 묻는 질문</a></li></ul></nav>
+<nav class="contents" aria-label="목차"><strong>목차</strong><ul><li><a href="#test">1분 만에 직접 해 볼 수 있어요</a></li><li><a href="#ok">같이 해도 되는 일도 있잖아요?</a></li><li><a href="#note">불려 갔다 오면 다시 시작하기가 왜 힘들어요?</a></li><li><a href="#batch">바꾸는 횟수는 어떻게 줄여요?</a></li><li><a href="#cannot">혼자 정할 수 없는 자리라면요?</a></li><li><a href="#faq">자주 묻는 질문</a></li></ul></nav>
 <h2 id="test">1분 만에 직접 해 볼 수 있어요</h2>
 <p>종이를 꺼내 두 가지를 해 보세요.</p>
 <p>먼저 1부터 10까지 쓰고, 이어서 가부터 차까지 써요. 가나다라마바사아자차. 걸린 시간을 재요.</p>
 <p>이번에는 1, 가, 2, 나, 3, 다 하고 번갈아 써요. 쓰는 글자는 똑같은 스무 개예요.</p>
-<figure class="shot" style="max-width:720px"><img src="/assets/guide/multitasking-paper-test.webp" width="1440" height="1073" alt="두 줄의 시험. 위는 1에서 10, 가에서 차를 차례로, 아래는 1 가 2 나 3 다로 번갈아 씀. 글자 수는 같음" loading="lazy" decoding="async"><figcaption>대개 둘째가 더 오래 걸려요. 내 시간을 적어 보세요.</figcaption></figure>
+<figure class="shot draw"><img src="/assets/guide/multitasking-paper-test.webp" width="1440" height="1073" alt="두 줄의 시험. 위는 1에서 10, 가에서 차를 차례로, 아래는 1 가 2 나 3 다로 번갈아 씀. 글자 수는 같음" loading="lazy" decoding="async"><figcaption>대개 둘째가 더 오래 걸려요. 내 시간을 적어 보세요.</figcaption></figure>
 <p>둘째 줄에서 “어디까지 했지” 하고 멈칫한 순간이 있었다면, 그게 하루 종일 메일과 보고서 사이에서 일어나는 일이에요.</p>
 <p>2001년 미국 연구진은 <a href="https://pubmed.ncbi.nlm.nih.gov/11518143/" rel="noopener">도형을 가르는 규칙이나 셈하는 규칙을 번갈아 바꾸게 한 네 실험</a>에서, 일을 바꿀 때마다 시간이 더 들고 규칙이 복잡할수록 그 값이 커진다는 것을 보였어요. 다만 다음에 무엇을 할 차례인지 알려 주는 표시가 있으면 값이 줄었어요. 뒤에 나올 쪽지가 그 표시예요.</p>
 <h2 id="ok">같이 해도 되는 일도 있잖아요?</h2>
 <p>있어요. 하나가 몸에 익어서 생각이 필요 없으면 돼요.</p>
-<div class="table grid"><table><caption>같이 해도 될까?</caption><thead><tr><th scope="col">둘을 함께</th><th scope="col">괜찮나요</th><th scope="col">까닭</th></tr></thead><tbody>
+<div class="table grid c3"><table><caption>같이 해도 될까?</caption><thead><tr><th scope="col">둘을 함께</th><th scope="col">괜찮나요</th><th scope="col">까닭</th></tr></thead><tbody>
 <tr><td>설거지와 라디오</td><td data-label="괜찮나요">네</td><td data-label="까닭">손은 알아서 움직여요</td></tr>
 <tr><td>산책과 전화</td><td data-label="괜찮나요">대체로</td><td data-label="까닭">길을 건널 때는 멈춰요</td></tr>
 <tr><td>빨래 돌리기와 글쓰기</td><td data-label="괜찮나요">네</td><td data-label="까닭">기계가 일하고 나는 하나만 해요</td></tr>
@@ -79,18 +78,19 @@
 <p>가르는 물음은 하나예요. “둘 다 말이나 생각이 필요한가?” 그렇다면 하나씩이에요.</p>
 <h2 id="note">불려 갔다 오면 다시 시작하기가 왜 힘들어요?</h2>
 <p>앞의 일이 머리에 남아 있어서예요. <a href="https://ideas.repec.org/a/eee/jobhdp/v109y2009i2p168-181.html" rel="noopener">주의 잔여</a>라는 이름으로 연구된 적이 있어요. 하던 일을 마음에서 내려놓지 못한 채 넘어가면 다음 일의 결과가 나빠졌어요. 그러니 일어나기 전 20초를 써서 내려놓을 자리를 만들어요.</p>
-<figure class="shot" style="max-width:720px"><img src="/assets/guide/multitasking-return-note.webp" width="1440" height="904" alt="돌아올 자리 쪽지. 하던 일 3쪽 표, 다음 손동작 12월 숫자 넣기, 막힌 것 환율 어느 날 것인지" loading="lazy" decoding="async"><figcaption>세 줄이면 돼요. 화면을 끄지 말고 그 위에 붙여요.</figcaption></figure>
+<figure class="shot draw"><img src="/assets/guide/multitasking-return-note.webp" width="1440" height="904" alt="돌아올 자리 쪽지. 하던 일 3쪽 표, 다음 손동작 12월 숫자 넣기, 막힌 것 환율 어느 날 것인지" loading="lazy" decoding="async"><figcaption>세 줄이면 돼요. 화면을 끄지 말고 그 위에 붙여요.</figcaption></figure>
 <p>가운데 줄이 가장 중요해요. “보고서 계속”이 아니라 “12월 칸에 숫자 넣기”라고 적어요. 돌아와서 생각하지 않고 손부터 움직일 수 있어야 하거든요.</p>
 <p>전화가 울리는 중이라 세 줄을 못 쓰겠으면 가운데 줄만 쓰세요. 그것도 못 하겠으면 커서를 다음에 쓸 칸에 놓아두고 일어나요.</p>
 <h2 id="batch">바꾸는 횟수는 어떻게 줄여요?</h2>
 <p>자잘한 일은 하나하나는 짧은데 큰 일을 토막 내요. 비슷한 것끼리 모아서 하루 두 번만 해요.</p>
-<figure class="shot" style="max-width:720px"><img src="/assets/guide/multitasking-day-compare.webp" width="1440" height="960" alt="같은 하루 두 줄. 위는 보고서 사이사이에 메일과 메신저가 열두 번 끼고, 아래는 메일과 메신저를 11시 30분과 4시 30분 두 묶음으로 모음" loading="lazy" decoding="async"><figcaption>한 일은 똑같고 순서만 바꿨어요.</figcaption></figure>
+<figure class="shot draw"><img src="/assets/guide/multitasking-day-compare.webp" width="1440" height="960" alt="같은 하루 두 줄. 위는 보고서 사이사이에 메일과 메신저가 열두 번 끼고, 아래는 메일과 메신저를 11시 30분과 4시 30분 두 묶음으로 모음" loading="lazy" decoding="async"><figcaption>한 일은 똑같고 순서만 바꿨어요.</figcaption></figure>
 <p>묶기 좋은 것은 메일과 메신저 답장, 결재, 전화 걸기, 영수증 정리, 예약이에요. 같은 묶음 안에서는 같은 창만 열어 둬요.</p>
 <p>“급한 연락이 오면 어떡해요?”라는 걱정에는 통로를 하나만 열어 두는 것이 답이에요. 급하면 전화해 달라고 말해 두고, 나머지 알림은 꺼요. 하루의 어디에 묶음을 둘지는 <a href="/ko/guide/time-blocking/">시간 블로킹 방법</a>에 예시가 있어요.</p>
 <h2 id="cannot">혼자 정할 수 없는 자리라면요?</h2>
 <p>고객 응대나 아이 돌보기처럼 끼어드는 일이 일 자체인 자리도 있어요. 그럴 때는 길게 집중하려 하지 말고 일을 작게 만들어요. 15분에 끝나는 조각이면 끊겨도 한 조각만 다시 하면 돼요.</p>
 <p>그리고 하루에 한 번, 25분만 지켜 보세요. 문을 닫거나 자리를 옮기거나 동료와 번갈아 전화를 받아요. 매일 두 시간을 비우려다 하루도 못 하는 것보다 나아요.</p>
 <p>Aria를 쓴다면 끼어든 부탁은 할 일에 넣어 두기만 하고 하던 일로 돌아오세요. 하던 일을 길게 눌러 ‘집중 시작’을 켜 두면 남은 시간이 잠금 화면에 보여서, 휴대폰을 들었을 때 무엇을 하던 중이었는지 떠올리기 쉬워요.</p>
+<section class="faq">
 <h2 id="faq">자주 묻는 질문</h2>
 <h3>멀티태스킹을 잘하는 사람도 있지 않나요?</h3>
 <p>익숙한 일이 많아서 그렇게 보이는 때가 많아요. 요리사가 냄비 셋을 보는 것은 각각이 손에 익었기 때문이에요. 처음 해 보는 요리 셋이라면 그 사람도 하나씩 해요.</p>
@@ -100,7 +100,8 @@
 <p>안에서 끼어드는 일이라는 점이 비슷해요. 푸는 방법은 조금 달라서 <a href="/ko/guide/stray-thoughts/">딴생각을 종이에 내려놓는 법</a>에 따로 적었어요.</p>
 <h3>ADHD가 있으면 멀티태스킹이 더 잘 맞는다는 말이 있던데요?</h3>
 <p>사람마다 느끼는 것이 달라서 그렇다고 말씀드리기 어려워요. 자극이 필요해서 둘을 켜는 것이라면, 생각이 필요 없는 쪽을 하나 골라 붙여 보세요. 서서 읽기나 음악이 그런 예예요. 회사에서 놓치는 일이 걱정이면 <a href="/ko/guide/adhd-at-work/">직장에서 쓰는 장치</a>도 있어요.</p>
-<div class="cta"><a class="appstore" href="https://apps.apple.com/kr/app/id6776524212" rel="noopener">App Store에서 무료로 받기</a><p>iPhone · iPad · Mac · Apple Watch · iOS 26.0 이상 · 한국어 · 영어</p></div>
+</section>
+<div class="cta"><a class="appstore" href="https://apps.apple.com/kr/app/id6776524212" rel="noopener">App Store에서 무료로 받기</a><p>iPhone · iPad · Mac · Apple Watch · <span class="nw">iOS 26.0 이상</span> · 한국어 · 영어</p></div>
 <section class="related"><h2>함께 보면 좋은 글</h2><ul><li><a href="/ko/guide/stray-thoughts/">집중하려는데 딴생각이 날 때, 없애지 말고 종이에 내려놓기</a></li><li><a href="/ko/guide/timeboxing/">타임박싱 하는 법, 하루 양식 PDF와 끝나는 시각을 지키는 규칙</a></li><li><a href="/ko/guide/time-blocking/">시간 블로킹(타임 블로킹) 방법 — 하루를 블록으로 나누는 5단계와 예시</a></li><li><a href="/ko/guide/adhd-at-work/">ADHD 직장생활, 부탁받은 일을 흘리지 않는 되묻기 한 문장</a></li><li><a href="/ko/guide/">가이드 전체 보기</a></li></ul></section>
 </main>
 <footer class="foot"><div class="w"><nav aria-label="바닥글"><a href="/ko/guide/">가이드</a><a href="/ko/support.html">고객지원</a><a href="/ko/privacy.html">개인정보 처리방침</a><a href="/ko/terms.html">이용약관</a><a href="/ko/ai-notice.html">AI 이용 안내</a><a href="/en/guide/multitasking/" hreflang="en" lang="en" data-lang="en">English</a></nav>
