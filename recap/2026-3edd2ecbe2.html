@@ -1,0 +1,1217 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:var(--floor);color:var(--ink);font-family:-apple-system,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:none;touch-action:none}
+#stage,.card,.sky,.sky i,.picture,.picture canvas{position:absolute;inset:0}
+.sky i{display:block}
+.card{opacity:0;transition:opacity .35s ease}
+.card.on{opacity:1}
+.card>:where(.words,.face,.send,.veil,.told){opacity:0;transition:opacity .12s linear}
+.card.on>:where(.words,.face,.send,.veil,.told){opacity:1;transition:opacity .24s ease .12s}
+.card:not(.on)>.send{opacity:0!important}
+.card.on>.send{transition:none}
+.still .card,.still .card>*,.stopped .card,.stopped .card>*{transition:none}
+.picture canvas{width:100%;height:100%}
+.words{position:absolute;left:calc(var(--left) + 24px);right:calc(var(--right) + 24px);bottom:calc(var(--bottom) + 30px)}
+.num{font-family:ui-rounded,"SF Pro Rounded",-apple-system,system-ui,sans-serif;font-weight:600}
+.head{font-size:calc(28px * var(--title));line-height:1.21;font-weight:700}
+.words{word-break:keep-all;overflow-wrap:anywhere}
+html[lang=ko] .words :is(.body,.line){text-wrap-style:balance}
+.veil{position:absolute;left:0;right:0;bottom:0}
+.veil[hidden]{display:none}
+.name{font-weight:600}
+.row{white-space:nowrap}
+.row .unit{margin-left:6px}
+.line{font-size:calc(20px * (1 + (var(--text) - 1) * .83));line-height:1.45;font-weight:600;white-space:pre-line;margin-top:2px}
+.body{font-size:calc(17px * var(--text));line-height:1.3}
+#bars{position:absolute;display:flex;gap:4px;top:calc(var(--top) + var(--lift));left:calc(var(--left) + var(--start));right:calc(var(--right) + 16px);height:3px}
+#bars i{flex:1;border-radius:2px;overflow:hidden;position:relative}
+#bars i::before,#bars b{content:"";position:absolute;inset:0;background:var(--ink)}
+#bars i::before{opacity:var(--rest)}
+#bars b{opacity:.92;border-radius:2px;transform-origin:left;transform:scaleX(0)}
+.turn{position:absolute;top:0;bottom:0;border:0;background:none;color:transparent;font-size:1px;-webkit-appearance:none;appearance:none}
+.turn:focus-visible{outline:3px solid var(--ink);outline-offset:-6px;border-radius:24px}
+#back{left:0;width:33%}#next{right:0;width:67%}
+.button .turn{bottom:calc(var(--bottom) + 110px)}
+.mascot{position:absolute;object-fit:contain}
+.face{position:absolute;width:360px;height:640px;border-radius:28px;overflow:hidden;transform-origin:left bottom;background:var(--floor)}
+.face::after{content:"";position:absolute;inset:0;border-radius:28px;box-shadow:inset 0 0 0 .7px var(--ink);opacity:.14}
+.facts{position:absolute;left:26px;right:26px;bottom:28px;white-space:nowrap}
+.year{margin:0 0 -10px -5px;font-size:28px;font-weight:700}
+.year .num{font-size:116px;line-height:1.19;letter-spacing:-3.5px}
+.year .unit{margin-left:5px}
+.three{display:flex;margin-top:14px}
+.three>div{flex:1;min-width:0}
+.three .num{font-size:31px;line-height:1.19}
+.small{font-size:13px;font-weight:600;margin-left:1px}
+.label{font-size:12px;line-height:1.33;opacity:.78;margin-top:2px}
+.mark{font-size:17px;font-weight:600;margin-top:30px}
+.send{position:absolute;left:24px;right:24px;bottom:calc(var(--bottom) + 20px);min-height:50px;padding:8px 20px;border:0;border-radius:999px;font:600 calc(17px * (1 + (var(--text) - 1) * .6)) -apple-system,system-ui,sans-serif;-webkit-appearance:none;appearance:none}
+.send:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+
+:lang(en) .line{text-wrap:balance}
+</style></head>
+<body><main id="stage" aria-live="polite"></main><div id="bars" aria-hidden="true"></div>
+<button class="turn" id="back"></button><button class="turn" id="next"></button>
+<script>'use strict';
+const mayAsk = false;
+'use strict';
+const Y = window.ariaYear, cards = [];
+const root = document.documentElement, $ = id => document.getElementById(id);
+const say = word => { try { webkit.messageHandlers.aria.postMessage(word); } catch (_) {} };
+const ready = !!Y && Y.version === 1 && Array.isArray(Y.months) && !!Y.look;
+if (ready && !mayAsk) Y.can = (Y.can || []).filter(word => word !== 'ask');
+const ko = Y && Y.language === 'ko';
+const still = !!(Y && Y.isStill), scheme = matchMedia('(prefers-color-scheme: dark)');
+const place = { top: 0, right: 0, bottom: 0, left: 0, low: false, w: 0, h: 0 };
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const glide = t => { const x = clamp(t); return x * x * (3 - 2 * x); };
+const ease = (t, a, b) => glide((t - a) / (b - a));
+const rgba = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n >> 16},${n >> 8 & 255},${n & 255},${a.toFixed(4)})`; };
+function stops(hex, keys, steps = 32) {
+const runs = keys.slice(1).map((k, i) => ({ wide: k[0] - keys[i][0], rise: k[1] - keys[i][1] }));
+const lean = i => {
+if (i < 1 || i >= runs.length) return 0;
+const a = runs[i - 1], b = runs[i];
+if (!(a.wide > 0 && b.wide > 0 && a.rise * b.rise > 0)) return 0;
+const p = 2 * b.wide + a.wide, q = b.wide + 2 * a.wide;
+return (p + q) / (p * a.wide / a.rise + q * b.wide / b.rise);
+};
+const out = [[keys[0][0], keys[0][1]]];
+runs.forEach((run, i) => {
+if (!run.rise) { out.push([keys[i + 1][0], keys[i + 1][1]]); return; }
+const enter = lean(i) * run.wide, leave = lean(i + 1) * run.wide;
+for (let n = 1; n <= steps; n++) {
+const t = n / steps, back = 1 - t;
+out.push([keys[i][0] + run.wide * t, clamp(keys[i][1] + run.rise * glide(t) + enter * t * back * back - leave * t * t * back)]);
+}
+});
+return out.map(([at, a]) => `${rgba(hex, a)} ${(at * 100).toFixed(3)}%`).join(',');
+}
+const fall = (hex, keys) => `linear-gradient(to bottom,${stops(hex, keys)})`;
+const M64 = (1n << 64n) - 1n, known = new Map();
+function rand(n, salt = 0) {
+const key = n * 16 + salt;
+if (known.has(key)) return known.get(key);
+let z = (BigInt(n) * 7919n + BigInt(salt) * 104729n + 17n + 0x9E3779B97F4A7C15n) & M64;
+z = ((z ^ (z >> 30n)) * 0xBF58476D1CE4E5B9n) & M64; z = ((z ^ (z >> 27n)) * 0x94D049BB133111EBn) & M64; z ^= z >> 31n;
+const out = Number(z % 100000n) / 100000;
+known.set(key, out);
+return out;
+}
+function make(kind, name, text, into) {
+const el = document.createElement(kind);
+if (name) el.className = name;
+if (text != null) el.textContent = text;
+if (into) into.append(el);
+return el;
+}
+
+const days = [];
+let firstMonth = 0;
+const lead = ready && ['done', 'kept', 'notes'].includes(Y.lead) ? Y.lead : 'done';
+if (ready) {
+let n = 0;
+const rows = Y.months.map(m => m.days.map((d, i) => ({ month: m.month - 1, day: i + 1, days: m.days.length, index: n++, done: d[0], kept: d[1], notes: d[2], all: d[0] + d[1] + d[2] })));
+const from = rows.findIndex(r => r.some(d => d.all));
+firstMonth = from < 0 ? 0 : rows[from][0].month;
+rows.slice(Math.max(0, from)).forEach(r => days.push(...r));
+}
+
+class Picture {
+constructor(into, blur, rests = true, area = place, isTold = false) {
+this.rests = rests; this.area = area;
+this.box = make('div', isTold ? 'picture told' : 'picture', null, into);
+this.glow = make('canvas', null, null, this.box); this.glow.style.filter = `blur(${blur}px)`;
+this.ink = make('canvas', null, null, this.box);
+this.box.setAttribute('aria-hidden', 'true');
+}
+size() {
+this.isLit = false;
+for (const [c, k] of [[this.glow, 1], [this.ink, Math.min(3, devicePixelRatio || 1)]]) {
+c.width = Math.round(this.area.w * k); c.height = Math.round(this.area.h * k); c.k = k;
+}
+}
+paint(draw, dark, share) {
+if (share != null) this.glow.style.opacity = ease(share, 0.35, 1);
+for (const c of [this.glow, this.ink]) {
+const g = c.getContext('2d'), isGlow = c === this.glow;
+if (isGlow && share != null) { if (this.isLit) continue; this.isLit = true; }
+g.setTransform(c.k, 0, 0, c.k, 0, 0);
+g.globalCompositeOperation = 'source-over';
+g.clearRect(0, 0, this.area.w, this.area.h);
+if (isGlow && !dark) continue;
+draw(g, isGlow);
+if (this.rests && place.low && place.right > 0) this.rest(g, c.k);
+}
+}
+rest(g, k) {
+const w = 128, h = 212, x = place.w - 48 - w / 2, y = 88 - h / 2, off = place.w * 2;
+g.save();
+g.globalCompositeOperation = 'destination-out';
+g.shadowColor = '#000'; g.shadowBlur = 30 * k; g.shadowOffsetX = off * k;
+g.fillStyle = '#000';
+g.beginPath(); g.arc(x + w / 2 - off, y + w / 2, w / 2, Math.PI, 0); g.arc(x + w / 2 - off, y + h - w / 2, w / 2, 0, Math.PI); g.closePath(); g.fill();
+g.restore();
+}
+}
+
+const tints = {
+night: dark => dark ? { top: '#0C1030', mid: '#2C3684', lit: '#C9D3FF', peak: '#FFE3A8' } : { top: '#A9B8F2', mid: '#D6DEFB', lit: '#3A48A6', peak: '#B0670A' },
+dusk: dark => dark ? { top: '#1A1538', mid: '#8E4423', lit: '#FFC08A', peak: '#FFE9C4' } : { top: '#D9CDF3', mid: '#FFDDBE', lit: '#C96A16', peak: '#A84B00' },
+green: dark => dark ? { top: '#02130D', mid: '#09422B', lit: '#9AE6A2', peak: '#BEEFC2' } : { top: '#BDEBC2', mid: '#D9F4DB', lit: '#1F7836', peak: '#258E40' },
+blue: dark => dark ? { top: '#020B1E', mid: '#062C5A', lit: '#86C2FF', peak: '#B1D7FF', moon: ['#DCEDFF', '#95C9FF'], sea: '#3B5E87' }
+: { top: '#AFD4FF', mid: '#D1E7FF', lit: '#0065BD', peak: '#006FD0', moon: ['#FFFFFF', '#E1EFFF'], sea: '#0065BD' },
+magenta: dark => dark ? { top: '#14031D', mid: '#431356', lit: '#EF98FB', peak: '#F6BDFE', far: '#5C276E', near: '#370E47', front: '#08010D', sun: ['#FFF1DC', '#FFC9B8'] }
+: { top: '#EFBAF6', mid: '#F7D7FB', lit: '#A71EBA', peak: '#B123C5', far: '#EBBDF1', near: '#E0A6E9', front: '#C674D3', sun: ['#FFE3B8', '#FFB98A'] },
+};
+function soft(g, sigma, color, shape) {
+const off = place.w * 3, k = g.canvas.k;
+g.save(); g.shadowColor = color; g.shadowBlur = sigma * 2 * k; g.shadowOffsetX = off * k; g.fillStyle = '#000';
+g.beginPath(); shape(off); g.fill(); g.restore();
+}
+function fade(g, hex, keys, y0, y1) {
+const out = g.createLinearGradient(0, y0, 0, y1);
+for (let i = 0; i <= 32; i++) {
+const at = i / 32, n = Math.max(0, keys.findIndex(k => k[0] >= at) - 1), a = keys[n], b = keys[n + 1];
+out.addColorStop(at, rgba(hex, a[1] + (b[1] - a[1]) * glide((at - a[0]) / (b[0] - a[0]))));
+}
+return out;
+}
+
+const grouped = n => n.toLocaleString('en-US');
+function big({ tint, x, y, blur, rests, isTold, name, count, text, unit, line, draw }) {
+const el = make('section', 'card'), fill = sky(el), picture = new Picture(el, blur, rests, place, isTold), words = make('div', 'words', null, el);
+make('h2', 'body name', name, words);
+const row = make('p', 'row', null, words), n = make('span', 'num', count == null ? text : grouped(count), row);
+if (unit) make('span', 'head unit', unit, row);
+row.setAttribute('role', 'text'); row.setAttribute('aria-label', (count == null ? text : grouped(count)) + (unit || ''));
+const tail = make('p', 'line', line, words);
+let look, floor;
+return {
+el, words,
+fit(dark) {
+look = tints[tint](dark); floor = dark ? '#000000' : Y.look.background.light;
+fill(look, dark, x, y); picture.size();
+let size = place.h < 760 ? 104 : 116;
+const room = place.w - place.left - place.right - 48, set = () => {
+n.style.cssText = `font-size:${size}px;line-height:1.193;letter-spacing:${-size * 0.03}px`;
+row.style.cssText = `margin:${-size * 0.10}px 0 ${-size * 0.08}px ${-size * 0.03}px`;
+};
+if (count != null) n.textContent = grouped(count);
+set();
+const wide = row.scrollWidth; row.style.width = 'max-content';
+const need = row.offsetWidth; row.style.width = '';
+if (Math.max(wide, need) > room) { size = Math.max(40, size * room / Math.max(wide, need) * 0.98); set(); }
+},
+draw(t, dark) {
+if (count != null) { const now = grouped(Math.round(count * ease(t, 0, 0.9))); if (n.textContent !== now) n.textContent = now; }
+picture.paint((g, glow) => draw(g, glow, t, dark, look, floor), dark);
+tail.style.opacity = ease(t, 0.55, 0.9);
+},
+};
+}
+const numbers = text => (String(text).match(/\d+(?:[.,\u00A0\u202F ]\d{3})*/g) || []).map(n => Number(n.replace(/\D/g, '')));
+const dated = d => ko ? `${d.month + 1}월 ${d.day}일` : new Intl.DateTimeFormat(/^en\b/.test(navigator.language) ? navigator.language : 'en-US', { month: 'long', day: 'numeric' }).format(new Date(Y.year, d.month, d.day, 12));
+function bestDay() {
+const most = Math.max(0, ...days.map(d => d[lead])), found = days.filter(d => d[lead] === most);
+return most > 2 && found.length === 1 ? found[0] : null;
+}
+const firstDay = () => days.find(d => d.all) || null;
+function topTopic() {
+const web = Y.synapse;
+if (!web || web.names.length !== web.topics) return null;
+const count = web.names.map((_, i) => web.pairs.filter(p => p.includes(i)).length), most = Math.max(...count);
+return count.filter(c => c === most).length === 1 ? { name: web.names[count.indexOf(most)], count: most } : null;
+}
+function mostly(n, all) {
+const r = n / all, tenth = Math.round(r * 10);
+if (n === all) return 'All';
+if (r >= 0.95) return 'Nearly all';
+if (r >= 0.55) return `${tenth} in 10`;
+return n * 2 > all ? 'More than half' : 'Exactly half';
+}
+function object(name) {
+const last = name.charCodeAt(name.length - 1) - 0xAC00;
+return last >= 0 && last < 11172 ? name + (last % 28 ? '을' : '를') : `${name} 루틴을`;
+}
+function trails(g, glow, t, dark, tint, { x, y, first, step }) {
+const met = days.filter(d => d.all).length, k = clamp((170 - met) / 130), few = firstMonth > 6, bold = 1 + 0.7 * k, turn = glow ? 1 : 1 - Math.pow(1 - t, 3), rad = Math.PI / 180, wide = glow ? 2.4 : 1, ink = glow ? 0.42 : dark ? 0.95 : 0.80;
+g.lineCap = 'round';
+for (const d of days) {
+const some = d.all > 0, r = Math.max(2, first + step * (d.month - firstMonth) + (rand(d.index) - 0.5) * step * (few ? 0.95 : 0.62));
+const base = (d.day - 0.5) / d.days * 360 + d.month * 47, reach = some ? 10 + 16 * k + 9 * Math.sqrt(d.all) + (8 + 26 * k) * rand(d.index, 1) : 2.2;
+const start = base - 60 * (1 - turn), sweep = some ? reach * Math.max(0.04, turn) : reach;
+g.strokeStyle = rgba(d.notes > 0 && d.all >= 3 ? tint.peak : tint.lit, (some ? 0.34 + 0.66 * Math.min(1, d.all / 5) : 0.20) * ink);
+g.lineWidth = (some ? 1.1 + 0.42 * Math.min(d.all, 5) : 1) * wide * bold;
+g.beginPath(); g.arc(x, y, r, start * rad, (start + sweep) * rad); g.stroke();
+}
+}
+function sky(into, area = place) {
+const box = make('div', 'sky', null, into), top = make('i', null, null, box), mid = make('i', null, null, box);
+return (tint, dark, x, y) => {
+top.style.background = fall(tint.top, [[0, 1], [0.40, dark ? 0.92 : 0.80], [0.80, 0]]);
+mid.style.background = `radial-gradient(circle ${Math.max(area.w, area.h) * 0.62}px at ${x * 100}% ${y * 100}%,${stops(tint.mid, [[0, dark ? 0.95 : 0.9], [1, 0]])})`;
+mid.style.webkitMaskImage = mid.style.maskImage = fall('#000000', [[0, 1], [0.48, 1], [0.84, 0]]);
+};
+}
+
+const stage = $('stage'), bars = $('bars'), wait = 500, long = 6500;
+const lost = [];
+let shown = [], timer = 0, at = 0, clock = 0, last = 0, held = false, focused = false, isOpen = false;
+let isStopped = false, isWhole = false, seen = 0, missed = 0;
+
+function measure() {
+const [top, right, bottom, left] = window.ariaInsets || [0, 0, 0, 0], look = Y.look, dark = scheme.matches, set = (k, v) => root.style.setProperty(k, v), text = look.textScale || 1;
+Object.assign(place, { top, right, bottom, left, low: top < 30, w: innerWidth, h: innerHeight, title: 1 + (text - 1) * 0.5 });
+set('--top', top + 'px'); set('--right', right + 'px'); set('--bottom', bottom + 'px'); set('--left', left + 'px');
+set('--lift', place.low ? '18px' : '10px'); set('--start', place.low ? '30px' : '16px');
+set('--text', text); set('--title', place.title);
+set('--ink', dark ? look.ink.dark : look.ink.light); set('--floor', dark ? '#000000' : look.background.light);
+set('--rest', look.isHighContrast ? 0.45 : 0.22);
+root.classList.toggle('still', still);
+shown.forEach(c => { c.isFit = false; });
+}
+function prepare(c) {
+if (c.isFit) return true;
+try { c.fit(scheme.matches); settle(c, Y.look.textScale || 1); return c.isFit = true; } catch (e) { lost.push(e); }
+const i = shown.indexOf(c);
+shown.splice(i, 1); c.el.remove(); bars.lastChild.remove();
+if (i < at) at--;
+if (shown.length) ends(); else say('more');
+return false;
+}
+const ends = () => { $('back').disabled = at === 0; $('next').hidden = at === shown.length - 1; };
+function rest() {
+clearTimeout(timer);
+const c = shown.find((c, i) => i > at && !c.isFit) || shown.find(c => !c.isFit);
+if (c) timer = setTimeout(() => { prepare(c); rest(); }, 0);
+}
+function fit() {
+const now = shown[at];
+measure();
+while (shown.length && !prepare(shown[at])) at = Math.min(at, Math.max(0, shown.length - 1));
+if (!shown.length) return;
+if (shown[at] === now) paint(); else go(at);
+rest();
+}
+function settle(c, text) {
+if (c.isFree) return;
+const s = c.el.style;
+for (let k = text; ; k = Math.max(1, k * 0.92)) {
+s.setProperty('--text', k); s.setProperty('--title', 1 + (k - 1) * 0.5);
+if (k <= 1 || c.words.offsetTop > place.top + (place.low ? 92 : 84)) break;
+}
+if (!c.veil) { c.veil = make('div', 'veil'); c.el.insertBefore(c.veil, c.words); }
+c.veil.hidden = text < 1.3;
+if (!c.veil.hidden) { c.veil.style.height = place.h - c.words.offsetTop + 70 + 'px'; c.veil.style.background = fall(getComputedStyle(root).getPropertyValue('--floor').trim(), [[0, 0], [0.24, 0.80], [1, 0.92]]); }
+}
+const share = () => still || isStopped || isWhole ? 1 : clamp((clock - wait) / 2600);
+function paint() {
+if (!shown.length) return;
+shown[at].draw(share(), scheme.matches);
+[...bars.children].forEach((b, i) => { b.firstChild.style.transform = `scaleX(${i < at ? 1 : i > at ? 0 : still || at === shown.length - 1 ? 1 : clamp(clock / long)})`; });
+}
+function go(next, byHand) {
+if (next < 0 || next >= shown.length) { if (byHand && next < 0) { clock = 0; paint(); } return; }
+const before = next < at ? next - 1 : next;
+if (!prepare(shown[next])) { go(before, byHand); return; }
+at = next; clock = 0; isWhole = false;
+shown.forEach((c, i) => { c.el.classList.toggle('on', i === at); c.el.setAttribute('aria-hidden', i === at ? 'false' : 'true'); c.el.inert = i !== at; });
+ends(); root.classList.toggle('button', !!shown[at].hasButton);
+if (byHand) say('tap');
+paint();
+}
+function guard() {
+if (isStopped) return;
+if (seen !== last) { seen = last; missed = 0; return; }
+if (++missed < 4) return;
+isStopped = true;
+root.classList.add('stopped'); paint();
+}
+function tick(now) {
+const step = Math.min(50, now - last); last = now;
+if (isStopped) { isStopped = false; isWhole = true; root.classList.remove('stopped'); }
+if (isOpen && !held && !still) {
+const before = clock; clock += step;
+if (clock >= long && at < shown.length - 1 && !focused) go(at + 1);
+else if (before < Math.max(wait + 2600, long)) paint();
+}
+requestAnimationFrame(tick);
+}
+function turns() {
+let since = 0;
+for (const [id, by] of [['back', -1], ['next', 1]]) {
+const b = $(id);
+b.setAttribute('aria-label', ko ? (by < 0 ? '이전' : '다음') : (by < 0 ? 'Previous' : 'Next'));
+b.addEventListener('pointerdown', () => { held = true; since = performance.now(); });
+b.addEventListener('click', e => { const wasHeld = e.detail && performance.now() - since > 350; if (!wasHeld) go(at + by, true); });
+b.addEventListener('focus', () => { focused = b.matches(':focus-visible'); });
+b.addEventListener('blur', () => { focused = false; });
+}
+for (const up of ['pointerup', 'pointercancel']) addEventListener(up, () => { held = false; });
+}
+function open() {
+addEventListener('error', () => say('more'));
+if (!ready || !days.some(d => d.all)) { say('more'); return; }
+shown = cards.reduce((made, c) => { let card = null; try { card = c(made); } catch (e) { lost.push(e); } return card ? [...made, card] : made; }, []);
+if (!shown.length) { say('more'); return; }
+shown.forEach(c => { stage.append(c.el); make('b', null, null, make('i', null, null, bars)); });
+root.lang = ko ? 'ko' : 'en';
+turns(); measure(); go(0);
+if (!shown.length) return;
+addEventListener('ariainsets', fit); addEventListener('resize', fit); scheme.addEventListener('change', fit);
+isOpen = true; last = performance.now(); requestAnimationFrame(tick); setInterval(guard, 250);
+say('ready'); rest();
+}
+
+const TAU = Math.PI * 2;
+function wisp(g, pts, wide, hex, a, { head = 0.78, tail = 0.10, from = 0 } = {}) {
+const n = pts.length - 1;
+if (n < 1 || a <= 0) return;
+const [x0, y0] = pts[0], [x1, y1] = pts[n], light = g.createLinearGradient(x0, y0, x1, y1);
+for (const [at, k] of Array.from({ length: 11 }, (_, i) => { const at = i / 10; return [at, at <= head ? from + (1 - from) * Math.pow(glide(at / head * 0.86) / glide(0.86), 1.15) : 1 - glide((at - head) / (1 - head))]; })) light.addColorStop(at, rgba(hex, a * k));
+const left = [], right = [];
+for (let i = 0; i <= n; i++) {
+const u = i / n, [px, py] = pts[Math.max(0, i - 1)], [qx, qy] = pts[Math.min(n, i + 1)], len = Math.hypot(qx - px, qy - py) || 1;
+const w = wide / 2 * (u <= head ? tail + (1 - tail) * Math.sin(u / head * Math.PI / 2) : tail + (1 - tail) * Math.sqrt(Math.max(0, 1 - Math.pow((u - head) / (1 - head), 2)))), nx = -(qy - py) / len * w, ny = (qx - px) / len * w;
+left.push([pts[i][0] + nx, pts[i][1] + ny]); right.push([pts[i][0] - nx, pts[i][1] - ny]);
+}
+g.fillStyle = light; g.beginPath();
+left.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y));
+for (let i = n; i >= 0; i--) g.lineTo(right[i][0], right[i][1]);
+g.closePath(); g.fill();
+}
+function comet(g, cx, cy, r, from, to, wide, hex, a, how) {
+const n = Math.max(8, Math.min(26, Math.ceil(Math.abs(to - from) * r / 6)));
+wisp(g, Array.from({ length: n + 1 }, (_, i) => { const at = from + (to - from) * i / n; return [cx + r * Math.cos(at), cy + r * Math.sin(at)]; }), wide, hex, a, how);
+}
+function orb(g, x, y, r, hex, a, blur = 0) {
+if (a <= 0 || r <= 0) return;
+const b = Math.max(0.06, blur), far = r * (1 + b), light = g.createRadialGradient(x, y, 0, x, y, far), edge = Math.max(0, (1 - b) / (1 + b));
+for (let i = 0; i <= 8; i++) light.addColorStop(edge + (1 - edge) * i / 8, rgba(hex, a * (1 - glide(i / 8))));
+g.fillStyle = light; g.beginPath(); g.arc(x, y, far, 0, TAU); g.fill();
+}
+function mist(g, x, y, w, h, hex, a) {
+if (a <= 0) return;
+const light = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+for (let i = 0; i <= 12; i++) light.addColorStop(i / 12, rgba(hex, a * Math.pow(1 - glide(i / 12), 1.4)));
+g.save(); g.translate(x, y); g.scale(w / 2, h / 2); g.fillStyle = light; g.beginPath(); g.arc(0, 0, 1, 0, TAU); g.fill(); g.restore();
+}
+class Haze {
+constructor(blur) { this.blur = blur; this.box = document.createElement('canvas'); this.key = null; }
+make(key, w, h, draw) {
+if (this.key === key) return this;
+this.key = key; this.w = w; this.h = h;
+const k = Math.min(1, 2 / this.blur), c = this.box, wide = c.width = Math.ceil(w * k), high = c.height = Math.ceil(h * k), g = c.getContext('2d');
+c.k = k; g.setTransform(k, 0, 0, k, 0, 0); draw(g);
+const taps = [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5].map(i => [i, Math.exp(-i * i / 8)]), all = taps.reduce((s, t) => s + t[1], 0), other = document.createElement('canvas');
+other.width = wide; other.height = high;
+for (const [src, out, x, y] of [[c, other, 1, 0], [other, c, 0, 1]]) {
+const o = out.getContext('2d'); o.setTransform(1, 0, 0, 1, 0, 0); o.globalCompositeOperation = 'source-over'; o.globalAlpha = 1; o.clearRect(0, 0, wide, high); o.globalCompositeOperation = 'lighter';
+for (const [i, a] of taps) { o.globalAlpha = a / all; o.drawImage(src, i * x, i * y); }
+}
+return this;
+}
+stamp(g, a = 1, x = 0, y = 0) {
+if (a <= 0 || !this.key) return;
+g.save(); g.globalAlpha = a; g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; g.drawImage(this.box, x, y, this.w, this.h); g.restore();
+}
+}
+function orbit(g, glow, t, dark, tint, { x, y, first, step }) {
+const met = days.filter(d => d.all).length, k = clamp((170 - met) / 130), few = firstMonth > 6, turn = glow ? 1 : 1 - Math.pow(1 - t, 3), rad = Math.PI / 180;
+for (const d of days) {
+const r = Math.max(2, first + step * (d.month - firstMonth) + (rand(d.index) - 0.5) * step * (few ? 0.95 : 0.62)), base = (d.day - 0.5) / d.days * 360 + d.month * 47;
+if (!d.all) { if (!glow) orb(g, x + r * Math.cos(base * rad), y + r * Math.sin(base * rad), 0.7, tint.lit, dark ? 0.26 : 0.30, 0.6); continue; }
+const reach = 24 + 20 * k + 13 * Math.sqrt(d.all) + (16 + 26 * k) * rand(d.index, 1), start = (base - 60 * (1 - turn)) * rad, much = Math.min(1, d.all / 5);
+const wide = (1.35 + 0.42 * Math.min(d.all, 5)) * (1 + 0.6 * k), a = (0.46 + 0.54 * much) * (dark ? 1 : 0.92);
+comet(g, x, y, r, start, start + reach * rad * Math.max(0.04, turn), glow ? wide * 2.6 : wide, d.notes > 0 && d.all >= 3 ? tint.peak : tint.lit, glow ? a * 0.5 : a);
+}
+const on = glow ? 1 : ease(t, 0, 0.35), white = dark ? '#FFFFFF' : tint.lit;
+if (glow) { orb(g, x, y, 9, tint.lit, 0.9, 1); return; }
+orb(g, x, y, 2.3, white, on, 0.35);
+for (const a of [0, Math.PI / 2]) for (const s of [-1, 1]) wisp(g, [[x + s * 13 * Math.cos(a), y + s * 13 * Math.sin(a)], [x + s * 6 * Math.cos(a), y + s * 6 * Math.sin(a)], [x, y]], 1.1, white, 0.55 * on, { head: 0.98 });
+}
+function besideClock(words) {
+words.parentNode.style.removeProperty('--text'); words.parentNode.style.removeProperty('--title');
+words.style.right = '24px';
+if (place.low && place.right > 40 && words.offsetTop < 196) words.style.right = place.right + 24 + 'px';
+}
+(() => {
+if (!ready || Y.look.isHighContrast) return;
+const tile = document.createElement('canvas'), n = tile.width = tile.height = 160, t = tile.getContext('2d'), data = t.createImageData(n, n);
+for (let i = 0, seed = 7; i < n * n; i++) { seed = (seed * 16807) % 2147483647; const v = seed / 2147483647; data.data.set([v > 0.5 ? 255 : 0, v > 0.5 ? 255 : 0, v > 0.5 ? 255 : 0, Math.abs(v - 0.5) * 12], i * 4); }
+t.putImageData(data, 0, 0);
+const veil = make('canvas', null, null, stage), lay = () => {
+const k = Math.min(3, devicePixelRatio || 1), g = veil.getContext('2d'); veil.width = innerWidth * k; veil.height = innerHeight * k; g.fillStyle = g.createPattern(tile, 'repeat'); g.fillRect(0, 0, veil.width, veil.height);
+};
+veil.setAttribute('aria-hidden', 'true'); veil.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;-webkit-mask-image:linear-gradient(#000 45%,transparent 72%);mask-image:linear-gradient(#000 45%,transparent 72%)';
+lay(); addEventListener('resize', lay);
+})();
+
+const yearEnd = { month: 11, day: 31 };
+const began = (() => { const at = /^(\d{4})-(\d{2})-(\d{2})$/.exec(Y.began || ''); return at && Number(at[1]) === Y.year ? { month: Number(at[2]) - 1, day: Number(at[3]) } : null; })();
+const isBrought = !!began && !!firstDay() && (firstDay().month - began.month || firstDay().day - began.day) < 0;
+cards.push(() => {
+const el = make('section', 'card'), fill = sky(el), picture = new Picture(el, 5), words = make('div', 'words', null, el);
+const rings = 12 - firstMonth, few = firstMonth > 6;
+picture.box.style.webkitMaskImage = picture.box.style.maskImage = fall('#000000', few ? [[0, 0], [0.05, 0], [0.17, 1], [0.36, 1], [0.72, 0]] : [[0, 0.30], [0.16, 1], [0.36, 1], [0.72, 0]]);
+const title = make('h1', 'cover', null, words), year = make('span', 'num', String(Y.year), title);
+if (ko) make('span', 'head unit', '년', title);
+make('span', 'head', ko ? '돌아보기' : 'in review', title).style.display = 'block';
+const early = firstDay(), isWhole = early.month === 0 && early.day <= 7;
+const line = make('p', 'body', isBrought ? (ko ? `${dated(began)}에 Aria를 시작했어요.` : `You started using Aria on ${dated(began)}.`)
+: began ? (ko ? `Aria를 시작한 ${dated(began)}부터\n12월 31일까지의 기록이에요.` : `You started using Aria on ${dated(began)}.\nThis review runs from then to ${dated(yearEnd)}.`)
+: isWhole ? (ko ? `1월 1일부터 12월 31일까지의 기록이에요.` : `This review runs from\n${dated({ month: 0, day: 1 })} to ${dated(yearEnd)}.`)
+: (ko ? `${Y.year}년 첫 기록은 ${dated(early)}에 남겼어요.` : `Your first record of ${Y.year}\nwas on ${dated(early)}.`), words);
+line.style.whiteSpace = 'pre-line';
+line.style.paddingTop = '10px';
+let tint;
+return {
+el, words,
+fit(dark) {
+tint = tints.night(dark);
+fill(tint, dark, 0.6, 0.44);
+picture.size();
+const short = place.h < 760, size = short ? 104 : 116, cover = Math.min(short ? 134 : 176, (place.w - place.left - place.right - 58 - 28 * place.title) / 2.44);
+year.style.cssText = `font-size:${cover}px;line-height:1.19;letter-spacing:${-cover * 0.03}px`;
+title.style.cssText = `margin-left:${-size * 0.04}px`;
+title.lastChild.style.cssText = `display:block;margin-left:${size * 0.04}px;margin-top:${-size * 0.12}px`;
+if (ko) title.children[1].style.marginLeft = '6px';
+},
+draw(t, dark) {
+const step = Math.max(place.w, place.h) * Math.min(0.17, 0.444 / rings);
+picture.paint((g, glow) => orbit(g, glow, t, dark, tint, { x: place.w * 0.66, y: place.h * 0.34, first: 26 + 34 * (12 - rings) / 10, step }), dark, t);
+line.style.opacity = ease(t, 0.6, 0.95);
+},
+};
+});
+
+const amount = (n, unit) => grouped(n) + unit;
+const isSparse = days.reduce((n, d) => n + d[lead], 0) < 30;
+cards.push(() => {
+const count = days.reduce((n, d) => n + d[lead], 0), late = firstMonth > 6;
+if (count < 4) return null;
+const said = {
+done: ko ? ['완료한 할 일', '개', '가장 바빴어요.', n => `할 일 ${grouped(n)}개를 끝냈어요.`, '하나씩 끝낸 할 일이 모여\n풀밭이 됐어요.'] : ['Tasks done', '', 'finished', 'task'],
+kept: ko ? ['완료한 루틴', '회', '가장 많이 했어요.', n => `루틴을 ${grouped(n)}번 완료했어요.`, '하루하루 해낸 루틴이 모여\n풀밭이 됐어요.'] : ['Routines done', '', 'did', 'time you did a routine'],
+notes: ko ? ['저장한 스크랩', '개', '가장 많이 저장했어요.', n => `스크랩 ${grouped(n)}개를 모았어요.`, '하나씩 모은 스크랩이\n풀밭이 됐어요.'] : ['Scraps saved', '', 'saved', 'scrap'],
+}[lead];
+const from = late ? Math.max(0, days.findIndex(d => d.all) - 5) : 0, span = days.slice(from), every = Math.max(1, Math.ceil(count / 700)), stems = [];
+let seen = 0;
+span.forEach((d, i) => { for (let k = 0; k < d[lead]; k++) if (seen++ % every === 0) stems.push([i / span.length, d.index * 7 + k]); });
+const best = bestDay(), line = best ? (ko ? `${dated(best)}에 ${said[2]}\n하루에 ${said[3](best[lead])}` : `Your busiest day was ${dated(best)},\nwhen you ${said[2]} ${best[lead]}.`)
+: every === 1 ? (ko ? said[4] : `Each blade of grass is one ${said[3]}.`) : '';
+const wide = 1 + 0.9 * clamp((80 - count) / 60), few = 0.35 + 0.35 * clamp((80 - count) / 60), thin = 1 - 0.38 * clamp((stems.length - 250) / 450), isOn = n => !!best && Math.floor(n / 7) === best.index, top = stems.filter(s => isOn(s[1])).pop() || null;
+const blades = stems.map(stem => {
+const [at, n] = stem, z = rand(n, 3), u = rand(n, 2), isTop = stem === top, layer = isOn(n) ? 1 : z < 0.40 ? 0 : z < 0.88 ? 1 : 2, wind = 0.55 + 0.30 * Math.sin(at * 8.2 + 0.9) + 0.15 * Math.sin(at * 21 + 2);
+const tall = isTop ? 0.455 : [0.15 + 0.15 * u, 0.20 + 0.22 * u, 0.30 + 0.16 * u][layer], bend = isTop ? 0.15 : (0.05 + 0.34 * wind) * (0.5 + rand(n, 5));
+return { n, layer, isTop, tall, bend, late: at * 0.60, x: at + (rand(n) - 0.5) * 0.02, base: [0.545, 0.62, 0.675][layer] + (rand(n, 7) - 0.5) * 0.03,
+thick: [1.5, 1.9 + 1.2 * rand(n, 4), 6 + 5 * rand(n, 4)][layer] * wide, ink: (few + (1 - few) * rand(n, 6)) * thin };
+});
+const card = big({ tint: 'green', x: 0.5, y: 0.56, blur: 6, name: said[0], count, unit: ko ? said[1] : '', line, draw() {} }), { fit, draw } = card;
+const box = make('div', 'picture'), layers = [1.2, 0, 4.5].map(blur => { const c = make('canvas', null, null, box); if (blur) c.style.filter = `blur(${blur}px)`; c.most = blur ? 1 : 3; return c; });
+box.setAttribute('aria-hidden', 'true'); card.el.insertBefore(box, card.words);
+card.fit = dark => {
+fit(dark);
+for (const c of layers) { c.k = Math.min(c.most, devicePixelRatio || 1); c.width = Math.round(place.w * c.k); c.height = Math.round(place.h * c.k); }
+};
+card.draw = (t, dark) => {
+draw(t, dark);
+const tint = tints.green(dark), w = place.w, h = place.h, white = '#FFFFFF', air = dark ? tint.lit : white, seen = ease(t, 0, 0.7);
+const spine = (b, tall) => {
+const lean = Math.min(tall * b.bend, w * 0.30), x = 16 + (w - 32 - lean) * clamp(b.x), y = h * b.base, px = [x, x + lean * 0.03, x + lean * 0.42, x + lean], py = [y, y - tall * 0.46, y - tall * 0.92, y - tall * (1 - 0.16 * b.bend)];
+return Array.from({ length: 21 }, (_, i) => { const s = i / 20, q = 1 - s, k = [q*q*q, 3*q*q*s, 3*q*s*s, s*s*s], sum = p => k[0]*p[0] + k[1]*p[1] + k[2]*p[2] + k[3]*p[3]; return [sum(px), sum(py)]; });
+};
+const tall = b => {
+const high = h * b.tall;
+if (!(place.low && place.right > 0) || count >= 80) return high;
+const lean = Math.min(high * b.bend, w * 0.30), tip = 16 + (w - 32 - lean) * clamp(b.x) + lean, room = (h * b.base - 214) * (b.isTop ? 1 : 0.70 + 0.30 * rand(b.n, 2));
+return high + (Math.min(high, room) - high) * clamp((80 - count) / 40) * glide((tip - (w - (b.isTop ? 226 : 262))) / (b.isTop ? 24 : 66));
+};
+const gleam = (g, x, y, r, hex, a) => {
+const c = g.createRadialGradient(x, y, 0, x, y, r);
+for (const [at, k] of [[0, 1], [0.12, 0.70], [0.28, 0.35], [0.5, 0.13], [0.75, 0.03], [1, 0]]) c.addColorStop(at, rgba(hex, a * k));
+g.fillStyle = c; g.fillRect(x - r, y - r, r * 2, r * 2);
+};
+const blade = (g, b) => {
+const grown = ease(t, b.late, b.late + 0.38);
+if (tall(b) * grown <= 1) return;
+const pts = spine(b, tall(b) * grown), [x, y] = pts[20], left = [], right = [], wet = ease(grown, 0.72, 1);
+pts.forEach(([px, py], i) => {
+const s = i / 20, a = pts[Math.max(0, i - 1)], c = pts[Math.min(20, i + 1)], len = Math.hypot(c[0] - a[0], c[1] - a[1]) || 1, half = b.thick / 2 * Math.pow(1 - s, 0.62) * (0.55 + 0.45 * Math.sin(Math.PI * Math.min(1, s + 0.2)));
+left.push([px - (c[1] - a[1]) / len * half, py + (c[0] - a[0]) / len * half]); right.unshift([px + (c[1] - a[1]) / len * half, py - (c[0] - a[0]) / len * half]);
+});
+const body = g.createLinearGradient(0, pts[0][1], 0, y), a = [0.55, 0.95, dark ? 0.46 : 0.34][b.layer] * (b.isTop ? 1 : 0.40 + 0.60 * b.ink) * ease(grown, 0, 0.45);
+for (const [at, k] of [[0, 0], [0.14, 0.05], [0.40, 0.30], [0.72, 0.74], [1, 1]]) body.addColorStop(at, rgba(tint.lit, a * k));
+g.fillStyle = body; g.beginPath(); left.concat(right).forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.closePath(); g.fill();
+if (wet <= 0 || b.isTop) return;
+if (b.layer === 2) { const bare = (few - 0.35) / 0.35; orb(g, x, y, (5 + 4 * rand(b.n, 4)) * (wide - 0.7 * bare), tint.lit, ((dark ? 0.34 : 0.26) * b.ink * (1 - bare) + 0.95 * bare) * wet, 0.5); return; }
+if (dark) gleam(g, x, y, (b.layer ? 7 + 8 * b.ink : 6) * wide, tint.lit, (b.layer ? 0.60 : 0.40) * b.ink * wet);
+orb(g, x, y, (b.layer ? 1.0 + 0.9 * b.ink : 1.0) * wide, dark ? tint.peak : tint.lit, (b.layer ? 1 : 0.7) * wet * (0.45 + 0.55 * b.ink), 0.25);
+};
+layers.forEach((c, i) => {
+const g = c.getContext('2d');
+g.setTransform(c.k, 0, 0, c.k, 0, 0); g.globalCompositeOperation = 'source-over'; g.clearRect(0, 0, w, h);
+if (i === 1) mist(g, w * 0.5, h * 0.53, w * 1.7, h * 0.24, air, (dark ? 0.17 : 0.62) * seen);
+for (const b of blades) if (b.layer === i) blade(g, b);
+if (i === 1) mist(g, w * 0.42, h * 0.60, w * 1.9, h * 0.17, air, (dark ? 0.10 : 0.50) * seen);
+const b = i === 1 && blades.find(b => b.isTop), on = ease(t, 0.78, 1);
+if (b && on > 0) {
+const [x, y] = spine(b, tall(b))[20];
+gleam(g, x, y, 58, dark ? tint.lit : white, (dark ? 0.62 : 0.95) * on); gleam(g, x, y, dark ? 18 : 11, dark ? white : tint.lit, (dark ? 0.95 : 0.70) * on); orb(g, x, y, dark ? 2.5 : 3, dark ? white : tint.lit, on, 0.3);
+}
+if (place.low && place.right > 0) Picture.prototype.rest(g, c.k);
+});
+};
+return card;
+});
+
+cards.push(() => {
+const said = Y.insights.find(i => i.id === 'lookback.hours'), h = said && said.hours;
+if (!h || h.length !== 12) return null;
+const all = h.reduce((a, b) => a + b, 0), sum = (a, b) => h.slice(a, b + 1).reduce((x, y) => x + y, 0);
+const parts = [[0, 2, sum(0, 1), sum(0, 2)], [3, 5, sum(3, 5), sum(2, 5)], [6, 8, sum(6, 8), sum(6, 8)], [9, 11, sum(9, 11), sum(9, 11)]];
+const told = numbers(said.note), found = [];
+parts.forEach((p, i) => { const n = told.find(v => v !== all && v * 2 >= all && v >= p[2] && v <= p[3]) || (told.length === 2 && told[0] === told[1] && p[3] === all ? all : 0); if (n) found.push([i, n]); });
+if (found.length !== 1) return null;
+const [part, count] = found[0], [a, b] = parts[part];
+const when = ['새벽', '오전', '오후', '저녁'][part];
+const name = ko ? `${when}에 끝낸 할 일` : 'Tasks done ' + ['after midnight', 'in the morning', 'in the afternoon', 'in the evening'][part];
+const line = ko ? (count === all ? `할 일을 모두 ${when}에 끝냈어요.`
+: count / all >= 0.95 ? `거의 모든 할 일을 ${when}에 끝냈어요.`
+: count * 2 === all ? `할 일의 절반을 ${when}에 끝냈어요.`
+: `하루 중 ${when}에 가장 많이 끝냈어요.\n전체의 ${Math.round(count * 100 / all)}%예요.`) : count === all ? 'That’s every task you finished.' : `That’s ${mostly(count, all).toLowerCase().replace(/^\d/, 'about $&')} of the tasks you finished.`;
+const most = Math.max(...h), blend = (p, q, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(p.slice(i, i + 2), 16) * (1 - k) + parseInt(q.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
+const sheet = (w, h, k, draw) => { const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = Math.ceil(w * k); c.height = Math.ceil(h * k); c.k = k; g.scale(k, k); draw(g); return c; };
+const strand = (near, far) => sheet(160, 20, 1, g => {
+const out = g.createImageData(160, 20);
+for (let x = 0; x < 160; x++) {
+const u = (x + 0.5) / 160, wide = 0.30 * (1 - 0.66 * u), along = Math.min(1, 1.05 * glide(u / 0.30) * Math.pow(1 - u, 1.25)), hex = parseInt(blend(near, far, glide(u * 1.15)).slice(1), 16);
+for (let y = 0; y < 20; y++) { const v = Math.abs((y + 0.5) / 10 - 1); out.data.set([hex >> 16, hex >> 8 & 255, hex & 255, 255 * along * Math.exp(-v * v / (2 * wide * wide)) * glide((1 - v) * 4)], (y * 160 + x) * 4); }
+}
+g.putImageData(out, 0, 0);
+});
+let baked;
+const bake = (key, w, r, dark) => {
+const { hot, warm, rim, air, deep } = dark ? { hot: '#FFFAEC', warm: '#FFE6B4', rim: '#FFBE70', air: '#FF8A48', deep: '#C65A2A' } : { hot: '#FFFEFA', warm: '#FFF0CC', rim: '#FFCB80', air: '#FFA65E', deep: '#F58B4C' };
+const tall = r * 2.4, far = w * 0.5 / r;
+const sky = sheet(w, tall, 1, g => {
+if (dark) g.globalCompositeOperation = 'lighter';
+mist(g, w / 2, tall, w * 1.06, r * 2.2, air, dark ? 0.52 : 0.62);
+const light = g.createRadialGradient(w / 2, tall, r * 0.9, w / 2, tall, w * 0.5);
+for (let i = 0; i <= 24; i++) { const d = i / 24 * (far - 0.9); light.addColorStop(i / 24, rgba(blend(rim, air, glide(d / 0.9)), ((dark ? 0.66 : 0.80) * Math.exp(-d / 0.20) + 0.26 * Math.exp(-d / 0.60)) * (1 - glide(i / 24)))); }
+g.fillStyle = light; g.fillRect(0, 0, w, tall);
+});
+return {
+key, tall,
+core: dark ? [strand('#FFF4D6', '#FFC469'), strand('#FFB07A', '#EE8450')] : [strand('#FFA216', '#FFB64A'), strand('#EF9A58', '#F0AC7C')],
+halo: dark ? [strand('#FFF4D6', '#FFC469'), strand('#FFB07A', '#EE8450')] : [strand('#FF9417', '#FFAA40'), strand('#EF9A58', '#F0AC7C')],
+sun: sheet(r * 2.2, r * 1.1 + 2, 2, g => {
+const disc = g.createRadialGradient(r * 1.1, r * 1.1, 0, r * 1.1, r * 1.1, r * 1.07), low = g.createLinearGradient(0, r * 0.3, 0, r * 1.1);
+for (const [at, hex, a] of [[0, hot, 1], [0.70, hot, 1], [0.88, warm, 1], [0.925, blend(warm, rim, 0.6), 0.94], [0.95, rim, 0.66], [0.975, rim, 0.24], [1, rim, 0]]) disc.addColorStop(at, rgba(hex, a));
+for (let i = 0; i <= 16; i++) low.addColorStop(i / 16, rgba(air, 0.80 * Math.pow(i / 16, 2.4)));
+g.fillStyle = disc; g.fillRect(0, 0, r * 2.2, r * 1.1 + 2); g.globalCompositeOperation = 'source-atop'; g.fillStyle = low; g.fillRect(0, 0, r * 2.2, r * 1.1 + 2);
+}),
+air: sky,
+foot: sheet(w, 64, 1, g => {
+const n = sky.width, row = sky.getContext('2d').getImageData(0, sky.height - 1, n, 1).data, edge = sheet(n, 1, 1, () => {}), pen = edge.getContext('2d'), even = pen.createImageData(n, 1), side = r * 1.12;
+const from = x => 4 * Math.round(clamp(Math.abs(x - n / 2) < side ? (n / 2 - side) / (n - 1) : x / (n - 1)) * (n - 1));
+for (let x = 0; x < n; x++) for (let c = 0; c < 4; c++) { let sum = 0; for (let o = -18; o <= 18; o++) sum += row[from(x + o) + c]; even.data[4 * x + c] = sum / 37; }
+pen.putImageData(even, 0, 0);
+for (let j = 0; j < 64; j++) { const u = j / 64, k = 1 - 0.42 * Math.pow(u, 1.5); g.globalAlpha = 0.80 * Math.exp(-3 * u) * (1 - glide(u)); g.drawImage(edge, w / 2 * (1 - k), j, w * k, 1); }
+}),
+haze: sheet(w, 60, 1, g => {
+mist(g, w / 2, 20, w * 0.98, 30, deep, dark ? 0.70 : 0.55);
+g.beginPath(); g.rect(0, 20, w, 40); g.clip(); mist(g, w / 2, 20, r * 2.4, 54, rim, dark ? 0.24 : 0.34);
+}),
+};
+};
+return big({
+tint: 'dusk', x: 0.5, y: 0.56, blur: 12, name, count, unit: ko ? '개' : '', line,
+draw(g, glow, t, dark) {
+const w = place.w, cx = w / 2, cy = Math.round(place.h * 0.60), r = Math.min(w * 0.24, place.h * 0.165) - 14, base = r + 7, room = Math.min(w / 2, place.h * 0.60 - 76) - base, up = ease(t, 0, 0.45), under = r * 1.1 * (1 - up), lit = ease(t, 0.80, 1), key = `${dark} ${w} ${r}`;
+if (!baked || baked.key !== key) baked = bake(key, w, r, dark);
+const isBusy = i => i >= a && i <= b, ray = (light, i, back, more, wide, ink) => {
+const on = ease(t, 0.22 + i / 12 * 0.40, 0.50 + i / 12 * 0.40); if (on <= 0 || !h[i]) return;
+const at = Math.PI * (1 - (i + 0.5) / 12), c = Math.cos(at), s = -Math.sin(at), k = g.canvas.k, from = base - back, reach = (8 + (room - 8) * h[i] / most) * on, long = reach + back + more * Math.min(1, reach / 44), thick = wide * clamp(long / 44, 0.42, 1);
+g.globalAlpha = ink; g.setTransform(k * c * long / 160, k * s * long / 160, -k * s * thick / 20, k * c * thick / 20, k * (cx + c * from), k * (cy + under + s * from)); g.drawImage(light[isBusy(i) ? 0 : 1], 0, -10);
+};
+g.save();
+if (dark) g.globalCompositeOperation = 'lighter';
+if (glow) { for (let i = a; i <= b; i++) ray(baked.halo, i, 12, 6, 50, 0.44 * lit); g.restore(); return; }
+g.save(); g.beginPath(); g.rect(0, 0, w, cy); g.clip();
+g.globalAlpha = up; g.drawImage(baked.air, 0, cy - baked.tall + under, w, baked.tall);
+for (let i = 0; i < 12; i++) { const gold = isBusy(i), more = !dark && gold ? 1.15 : 1; ray(baked.halo, i, 6, 12, gold ? 24 : 18, (gold ? 0.32 + 0.22 * lit : 0.34) * more); ray(baked.core, i, 0, 0, gold ? 6.4 : 5.0, gold ? 0.60 + 0.24 * lit : 0.80); }
+g.restore();
+g.globalAlpha = up * up; g.drawImage(baked.foot, 0, cy, w, 64);
+g.restore();
+g.save(); g.beginPath(); g.rect(0, 0, w, cy); g.clip(); g.drawImage(baked.sun, cx - r * 1.1, cy - r * 1.1 + under, r * 2.2, r * 1.1 + 2); g.restore();
+g.save(); g.globalAlpha = up; g.drawImage(baked.haze, 0, cy - 20, w, 60); g.restore();
+},
+});
+});
+
+cards.push(() => {
+const kept = Y.routine, run = kept ? kept.run : 0;
+if (run < 5) return null;
+const title = kept.title.length > 24 ? kept.title.slice(0, 23) + '…' : kept.title, n = Math.min(run, 30);
+const isTold = kept.days <= run;
+const line = ko ? `‘${title}’ 루틴이에요.${isTold ? '' : `\n${Y.year}년에 총 ${kept.days}일 완료했어요.`}` : isTold ? `“${title}”` : `“${title}”\nYou did it on ${kept.days} days in ${Y.year}.`;
+const seas = [[-0.27, -0.50, 0.31, 0.27, 0.62], [0.27, -0.44, 0.21, 0.20, 0.66], [0.42, -0.13, 0.27, 0.20, 0.78], [0.79, -0.29, 0.08, 0.13, 0.80], [0.72, 0.12, 0.13, 0.20, 0.58], [0.52, 0.27, 0.10, 0.10, 0.52],
+[-0.66, -0.16, 0.25, 0.42, 0.60], [-0.60, 0.40, 0.11, 0.12, 0.70], [-0.24, 0.36, 0.23, 0.17, 0.50], [-0.38, 0.13, 0.20, 0.14, 0.52], [0.05, -0.22, 0.12, 0.08, 0.42], [0.00, -0.83, 0.46, 0.05, 0.36]];
+const rays = [[-0.13, 0.68, 0.050, 0.85, 0.30], [-0.33, -0.17, 0.040, 0.24, 0.40], [-0.60, -0.14, 0.024, 0.15, 0.36], [-0.67, -0.40, 0.022, 0.12, 0.50], [0.84, -0.02, 0.024, 0.20, 0.26], [0.60, -0.62, 0.024, 0.20, 0.22]];
+const dice = Float32Array.from({ length: 4096 }, (_, i) => rand(i, 11));
+const grain = (x, y, salt) => {
+const i = Math.floor(x), j = Math.floor(y), u = x - i, v = y - j, p = u * u * (3 - 2 * u), q = v * v * (3 - 2 * v), a = (i + salt * 17) & 63, b = (a + 1) & 63, c = (j & 63) << 6, d = ((j + 1) & 63) << 6;
+return (dice[c + a] * (1 - p) + dice[c + b] * p) * (1 - q) + (dice[d + a] * (1 - p) + dice[d + b] * p) * q;
+};
+const maps = {};
+const map = (m, rows) => {
+const kept = maps[m] || (maps[m] = { out: new Float32Array(m * m), row: 0 }), out = kept.out, to = Math.min(m, kept.row + rows);
+for (let j = kept.row; j < to; j++) for (let i = 0; i < m; i++) {
+const x = (i + 0.5) / m * 2 - 1, y = (j + 0.5) / m * 2 - 1;
+if (x * x + y * y > 1.08) continue;
+const wide = grain(x * 3.2 + 9, y * 3.2 + 9, 1) - 0.5, mid = grain(x * 8 + 20, y * 8 + 20, 2) - 0.5, fine = grain(x * 21 + 50, y * 21 + 50, 3) - 0.5, tiny = grain(x * 46 + 99, y * 46 + 99, 4) - 0.5;
+const px = x + wide * 0.16 + mid * 0.10 + fine * 0.05, py = y + mid * 0.12 - wide * 0.10 + tiny * 0.04;
+let dry = 1;
+for (const [cx, cy, rx, ry, deep] of seas) { const qx = (px - cx) / rx, qy = (py - cy) / ry, qq = qx * qx + qy * qy; if (qq > 1.69) continue; const q = Math.sqrt(qq); dry *= 1 - deep * (1 - glide((q - 0.62) / 0.68)); }
+let v = 0.20 + 0.66 * dry + wide * 0.10 + mid * 0.10 + (fine * 0.13 + tiny * 0.10) * (0.35 + 0.65 * dry);
+for (const [cx, cy, core, far, bright] of rays) {
+const dx = x - cx, dy = y - cy, qq = dx * dx + dy * dy, q = Math.sqrt(qq);
+if (qq > far * far) continue;
+const spoke = Math.pow(grain(Math.atan2(dy, dx) * 2.6 + 40, 3, 5), 2) * 1.1;
+v += bright * (q < core ? 0.9 - 0.7 * glide((core * 0.7 - q) / core) : Math.pow(1 - q / far, 1.6) * spoke * 0.8);
+}
+out[j * m + i] = clamp(v);
+}
+kept.row = to;
+return out;
+};
+const moons = {}, hue = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+const moon = (m, turn, dark, tint) => {
+const key = m + '/' + turn.toFixed(3) + dark;
+if (moons[key]) return moons[key];
+const size = m > 100 ? m : 48, tex = map(size, size), c = document.createElement('canvas'), g = c.getContext('2d'), data = g.createImageData(c.width = c.height = m, m), sin = Math.sin(turn), cos = Math.cos(turn);
+const high = hue(dark ? '#F4F9FF' : '#FFFFFF'), low = hue(dark ? '#5C86B8' : '#78A9DC'), dim = hue(dark ? tint.lit : '#3F7FC4'), R = m / 2, full = turn === 0;
+for (let j = 0; j < m; j++) for (let i = 0; i < m; i++) {
+const x = (i + 0.5 - R) / R, y = (j + 0.5 - R) / R, q = Math.sqrt(x * x + y * y), edge = full ? 1 : clamp((1 - q) * R);
+if (edge <= 0 || q > 1.03) continue;
+const z = Math.sqrt(Math.max(0.0004, 1 - q * q)), sun = x * sin + z * cos, day = full ? 1 : glide((sun + 0.05) / 0.26), u = Math.min(size - 1.001, (x + 1) / 2 * size), v = Math.min(size - 1.001, (y + 1) / 2 * size), a = Math.max(0, Math.floor(u - 0.5)), b = Math.max(0, Math.floor(v - 0.5)), f = clamp(u - 0.5 - a), h = clamp(v - 0.5 - b), at = b * size + a;
+const land = (tex[at] * (1 - f) + tex[at + 1] * f) * (1 - h) + (tex[Math.min(tex.length - 1, at + size)] * (1 - f) + tex[Math.min(tex.length - 1, at + size + 1)] * f) * h;
+const round = Math.sqrt(z), limb = dark ? 0.62 + 0.38 * round : 0.92 + 0.08 * round, tone = (m > 100 ? land : 0.45 + 0.55 * land) * (0.52 + 0.48 * round) * 1.06, ash = (dark ? 0.20 : 0.46) * (0.6 + 0.4 * land), o = (j * m + i) * 4;
+for (let k = 0; k < 3; k++) data.data[o + k] = (low[k] + (high[k] - low[k]) * tone) * limb * day + dim[k] * (1 - day);
+data.data[o + 3] = 255 * edge * (day + (1 - day) * ash);
+}
+g.putImageData(data, 0, 0);
+return moons[key] = c;
+};
+const card = big({
+tint: 'blue', x: 0.70, y: 0.30, blur: 5, name: ko ? '연속 기록' : 'Days in a row', count: run, unit: ko ? '일' : '', line,
+draw(g, glow, t, dark, tint) {
+const w = place.w, h = place.h, small = Math.min(w, h), R = small * 0.132, X = w * 0.62, top = card.words.offsetTop - 21, Y0 = Math.min(h * 0.325, Math.max(place.top + R + 44, top - h * 0.111)), dpr = Math.min(3, devicePixelRatio || 1);
+const path = [], press = clamp((top - Y0) / (h * 0.602 - Y0), -0.16, 1);
+for (let i = 0, far = 0; i <= 90; i++) {
+const s = i / 90, u = 1 - s, mix = (a, b, c, d) => u*u*u*a + 3*u*u*s*b + 3*u*s*s*c + s*s*s*d, x = w * mix(0.085, 0.30, 0.60, 0.62), y = Y0 + (h * mix(0.585, 0.62, 0.57, Y0 / h) - Y0) * press, was = path[i - 1];
+if (was) far += Math.hypot(x - was[0], y - was[1]);
+if (Math.hypot(x - X, y - Y0) < R + small * 0.040) break;
+path.push([x, y, far]);
+}
+const end = path[path.length - 1][2], gap = end / Math.max(1, n - 2), spot = far => { let i = 1; while (i < path.length - 1 && path[i][2] < far) i++; const a = path[i - 1], b = path[i], k = clamp((far - a[2]) / (b[2] - a[2] || 1)); return [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k]; };
+if (!glow) map(176, 4);
+const grown = ease(t, 0, 0.72);
+if (!glow && grown > 0.02) wisp(g, Array.from({ length: 25 }, (_, i) => spot(end * grown * i / 24)), 1.5, tint.lit, dark ? 0.34 : 0.40, { head: 0.86 });
+for (let i = 0; i < n - 1; i++) {
+const k = i / (n - 1), on = ease(t, k * 0.62, k * 0.62 + 0.16), r = Math.min(small * (0.0125 + 0.019 * k), gap * 0.47);
+if (on <= 0) continue;
+const [x, y] = spot(gap * i), m = Math.max(8, Math.round(r * 2 * dpr));
+g.save(); g.globalAlpha = on * (0.62 + 0.38 * Math.pow(k, 0.7)) * (glow ? 0.55 : 1); g.drawImage(moon(m, Math.PI * 0.80 * (1 - k), dark, tint), x - r, y - r, r * 2, r * 2); g.restore();
+}
+const on = ease(t, 0.70, 1);
+if (glow || on <= 0) return;
+const far = R * 2.7, halo = g.createRadialGradient(X, Y0, R * 0.9, X, Y0, far);
+for (let i = 0; i <= 12; i++) halo.addColorStop(i / 12, rgba(dark ? tint.lit : '#FFFFFF', (dark ? 0.42 : 0.55) * on * Math.pow(1 - i / 12, 2.6)));
+g.fillStyle = halo; g.fillRect(X - far, Y0 - far, far * 2, far * 2);
+g.save(); g.globalAlpha = on; g.imageSmoothingQuality = 'high'; g.beginPath(); g.arc(X, Y0, R, 0, TAU); g.clip(); g.drawImage(moon(176, 0, dark, tint), X - R, Y0 - R, R * 2, R * 2); g.restore();
+},
+});
+return card;
+});
+
+cards.push(() => {
+const row = Y.months.find(m => m.month === Y.peak);
+if (!row || days.length < 59 || isSparse) return null;
+const count = row.totals[lead], peak = Y.peak - 1, n = days.length, others = ['notes', 'kept', 'done'].filter(k => k !== lead);
+const name = ko ? { done: '할 일을 가장 많이 끝낸 달', kept: '루틴을 가장 많이 완료한 달', notes: '스크랩을 가장 많이 저장한 달' }[lead] : { done: 'Busiest month for tasks', kept: 'Busiest month for routines', notes: 'Busiest month for scraps' }[lead];
+const line = ko ? `한 달 동안\n${amount(count, { done: '개를 끝냈어요', kept: '번 완료했어요', notes: '개를 저장했어요' }[lead])}.` : { done: `You finished ${grouped(count)} tasks that month.`, kept: `You did your routines ${grouped(count)}\u00A0times that month.`, notes: `You saved ${grouped(count)} scraps that month.` }[lead];
+const from = days[0].month, months = Y.months.filter(m => m.month - 1 >= from);
+const spans = months.map(m => { const i = days.findIndex(d => d.month === m.month - 1); return (i * 2 + m.days.length) / 2 / n; });
+const ridge = kind => {
+const v = months.map(m => m.totals[kind]), end = (a, b) => a + (b - a) * 0.22, m = v.length;
+const x = [0, ...spans, 1], y = [end(v[0], v[1]), ...v, end(v[m - 1], v[m - 2])];
+const run = x.slice(1).map((at, i) => at - x[i]), lean = run.map((w, i) => (y[i + 1] - y[i]) / w);
+const tilt = x.map((_, i) => {
+if (i === 0) return lean[0];
+if (i === x.length - 1) return lean[i - 1];
+const a = lean[i - 1], b = lean[i];
+if (a * b <= 0) return 0;
+const p = 2 * run[i] + run[i - 1], q = run[i] + 2 * run[i - 1];
+return (p + q) / (p / a + q / b);
+});
+return Array.from({ length: 241 }, (_, k) => {
+const at = k / 240, i = Math.min(run.length - 1, Math.max(0, x.findIndex(e => e >= at) - 1)), w = run[i], u = (at - x[i]) / w, r = 1 - u;
+return y[i] * (1 + 2 * u) * r * r + tilt[i] * w * u * r * r + y[i + 1] * u * u * (3 - 2 * u) - tilt[i + 1] * w * u * u * r;
+});
+};
+const lines = [ridge(others[0]), ridge(others[1]), ridge(lead)];
+const middle = spans[months.findIndex(m => m.month === Y.peak)];
+const blend = (p, q, k) => '#' + [1, 3, 5].map(i => Math.round(parseInt(p.slice(i, i + 2), 16) * (1 - k) + parseInt(q.slice(i, i + 2), 16) * k).toString(16).padStart(2, '0')).join('');
+const sheet = (w, h, k, draw) => { const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = Math.ceil(w * k); c.height = Math.ceil(h * k); c.k = k; g.scale(k, k); draw(g); return c; };
+const ramp = (light, n, hex, a) => { for (let i = 0; i <= n; i++) light.addColorStop(i / n, rgba(typeof hex === 'string' ? hex : hex(i / n), clamp(a(i / n)))); return light; };
+let baked;
+const bake = (g, key, w, r, dark) => {
+const c = dark ? { top: '#FFF7EA', low: '#FFC3B4', near: '#FFB4B4', air: '#B24CC8', fog: '#D3A6D2' } : { top: '#FFFFFF', low: '#FFEFD6', near: '#FFE1BD', air: '#FFEDEE', fog: '#FFF8FF' };
+const far = Math.round(w * 0.66);
+return {
+key, far,
+sun: sheet(r * 2.2, r * 2.2, 3, g => {
+const o = r * 1.1;
+g.fillStyle = ramp(g.createRadialGradient(o, o, r * 0.88, o, o, r * 1.06), 10, '#000000', u => 1 - glide(u)); g.fillRect(0, 0, o * 2, o * 2);
+g.globalCompositeOperation = 'source-in'; g.fillStyle = ramp(g.createLinearGradient(0, o - r, 0, o + r), 12, u => blend(c.top, c.low, Math.pow(u, 1.6)), () => 1); g.fillRect(0, 0, o * 2, o * 2);
+}),
+air: g.createPattern(sheet(far * 2, far * 2, 0.5, g => {
+g.fillStyle = ramp(g.createRadialGradient(far, far, r * 0.9, far, far, far), 28, u => blend(c.near, c.air, glide(u * (far / r - 0.9) / 1.5)), u => { const d = u * (far / r - 0.9); return ((dark ? 0.50 : 0.52) * Math.exp(-d / 0.42) + 0.46 * Math.exp(-d / 1.5)) * (1 - glide(u)); }); g.fillRect(0, 0, far * 2, far * 2);
+}), 'no-repeat'),
+fog: g.createPattern(sheet(600, 120, 0.5, g => { for (let i = 0; i < 6; i++) mist(g, 600 * (0.06 + 0.176 * i + 0.09 * (rand(i, 3) - 0.5)), 60 + 26 * (rand(i, 4) - 0.5), 460 * (0.46 + 0.34 * rand(i, 5)), 64 + 40 * rand(i, 6), c.fog, 0.45 + 0.5 * rand(i, 7)); }), 'no-repeat'),
+};
+};
+return big({ isTold: true,
+tint: 'magenta', x: 0.46, y: 0.30, blur: 0, rests: false, name, line, unit: ko ? '월' : '', text: ko ? String(Y.peak) : row.name,
+draw(g, glow, t, dark, tint, floor) {
+if (glow) return;
+const w = place.w, y0 = place.h * 0.535, yb = place.h * 0.86, lit = ease(t, 0.72, 1);
+const low = place.low && place.right > 0 && w * middle > w - place.right - 60, unit = place.h * 0.36 * (low ? 0.70 : 1);
+const r = unit * 0.19, px = clamp(w * middle, r, w - r), up = ease(t, 0.45, 1), sy = y0 - unit * (1.16 * up - 0.30), key = `${dark} ${w} ${place.h} ${r}`;
+if (!baked || baked.key !== key) baked = bake(g, key, w, r, dark);
+const shine = (light, a, x, y, kx = 1, ky = kx) => { if (a <= 0) return; g.save(); g.globalAlpha = a; g.translate(x, y); g.scale(kx, ky); g.fillStyle = light; g.fill(); g.restore(); };
+const layer = (row, high, lift, from, sink, foot, [top, low], { base, blur = 0, haze = 0, fog: [fx, fy, tall, thick] }) => {
+const v = lines[row], max = Math.max(...v), min = Math.min(...v) * 0.7, crest = y0 - high - lift, last = v.length - 1;
+if (!(max > 0)) return null;
+const line = t => v.map((n, i) => { const k = i / last; return [w * k, y0 - (lift + high * (max > min ? (n - min) / (max - min) : 0)) * ease(t, from + k * 0.12, from + k * 0.12 + 0.53)]; });
+const now = line(t), ink = blend(top, low, ease(t, from + 0.1, from + 0.6)), fill = g.createLinearGradient(0, crest, 0, yb), spot = y => clamp((y - crest) / (yb - crest));
+fill.addColorStop(0, top); for (let i = 0; i <= 12; i++) fill.addColorStop(spot(sink + (foot - sink) * i / 12), base ? blend(base, ink, 1 - glide(i / 12)) : ink);
+const dusk = base ? 1 - ease(t, from + 0.12, from + 0.65) : 0;
+if (dusk > 0) { const deep = unit * 0.62; g.fillStyle = ramp(g.createLinearGradient(0, y0 - deep, 0, y0), 12, blend(base, ink, 1 - glide((y0 - sink) / (foot - sink))), u => dusk * glide(u)); g.fillRect(0, y0 - deep, w, deep + 1); }
+g.beginPath(); for (const [x, y] of now) g.lineTo(x, y); g.lineTo(w, place.h); g.lineTo(0, place.h); g.closePath();
+g.fillStyle = fill; g.fill();
+shine(baked.air, haze * up, px - baked.far, sy - baked.far, 2); shine(baked.fog, thick * ease(t, from + 0.2, from + 0.7), fx * w, y0 - fy * unit - tall / 2, w * 1.3 / 300, tall / 60);
+if (blur) { g.save(); g.strokeStyle = fill; g.lineJoin = 'round'; g.beginPath(); for (const [x, y] of now) g.lineTo(x, y); const ply = [0.09, 0.22, 0.40, 0.60], draw = (much, k) => ply.forEach((a, i) => { g.globalAlpha = a * much; g.lineWidth = blur * 2 / k * (1 - i / 4); g.stroke(); }); draw(1, 1);
+if (haze * up > 0) { g.translate(px - baked.far, sy - baked.far); g.scale(2, 2); g.strokeStyle = baked.air; draw(haze * up, 2); } g.restore(); }
+return line;
+};
+g.beginPath(); g.rect(0, 0, w, y0); shine(baked.air, up, px - baked.far, sy - baked.far, 2);
+g.drawImage(baked.sun, px - r * 1.1, sy - r * 1.1, r * 2.2, r * 2.2);
+const crest = y0 - unit * 0.76, c = dark ? [['#4C2160', '#774489'], ['#300F42', '#5B2E6E'], ['#0E0317', '#1B0A27']] : [['#DFA9E8', '#EBCBF2'], ['#D391DF', '#F1D2F6'], ['#BC64CB', '#CD84DA']];
+layer(0, unit * 0.30, unit * 0.38, 0, y0 - unit * 0.32, yb, c[0], { blur: 2.4, haze: dark ? 0.50 : 0.42, fog: [-0.22, 0.32, unit * 0.42, dark ? 0.24 : 0.34] });
+layer(1, unit * 0.34, unit * 0.22, 0.08, y0 - unit * 0.10, yb, c[1], { blur: 1.0, haze: dark ? 0.26 : 0.22, fog: [-0.04, 0.14, unit * 0.48, dark ? 0.20 : 0.56] });
+const front = layer(2, unit * 0.76, 0, 0.18, dark ? y0 - unit * 0.14 : crest + (yb - crest) * 0.30, dark ? y0 + unit * 0.42 : yb, c[2], { base: floor, fog: [-0.16, 0.02, unit * 0.62, dark ? 0.085 : 0.30] });
+if (front) {
+const reach = unit * 0.58, x0 = w * middle - reach, wide = reach * 2, tall = unit * 0.76 + 4;
+const trace = (g, line, thick, hex) => { g.strokeStyle = ramp(g.createRadialGradient(w * middle, crest, 0, w * middle, crest, reach), 16, hex, u => Math.pow(1 - u * u, 2)); g.lineWidth = thick; g.lineJoin = 'round'; g.beginPath(); for (const [x, y] of line) g.lineTo(x, y); g.stroke(); };
+baked.wrap = baked.wrap || sheet(wide, tall, 2, g => {
+const rest = front(1); g.translate(-x0, tall - y0); g.beginPath(); for (const [x, y] of rest) g.lineTo(x, y); g.lineTo(w, y0); g.lineTo(0, y0); g.closePath(); g.clip();
+for (const [blur, thick, a] of [[5, 7, dark ? 0.34 : 0.50], [16, 22, dark ? 0.26 : 0.46]]) new Haze(blur).make('rim', wide, tall, g => { g.translate(-x0, tall - y0); trace(g, rest, thick, dark ? '#EE9AC4' : '#FFD0F4'); }).stamp(g, a, x0, y0 - tall);
+});
+if (lit > 0) { g.save(); g.globalAlpha = lit; g.drawImage(baked.wrap, x0, y0 - tall, wide, tall); g.globalAlpha = (dark ? 0.92 : 0.95) * lit; trace(g, front(t), 1.2, dark ? '#FFD2C0' : '#FFF6EC'); g.restore(); }
+}
+g.textAlign = 'center'; g.textBaseline = 'middle';
+const ink = dark ? Y.look.ink.dark : Y.look.ink.light;
+months.forEach((m, i) => {
+const on = m.month - 1 === peak;
+g.fillStyle = rgba(ink, on ? 1 : 0.66); g.font = `${on ? '700 17px' : '400 13px'} ui-rounded,-apple-system,sans-serif`;
+g.fillText(ko || /^[^A-Za-z]|\d/.test(m.name) ? String(m.month) : m.name.slice(0, 1), clamp(w * spans[i], 12, w - 12), y0 + 34);
+});
+},
+});
+});
+
+cards.push(() => {
+const count = days.filter(d => d.all > 0).length, n = count;
+if (!isSparse || count < 3) return null;
+let face = null;
+const card = big({
+tint: 'blue', x: 0.5, y: 0.40, blur: 5, name: ko ? '기록을 남긴 날' : 'Active days', count, unit: ko ? '일' : '',
+line: ko ? '하루하루가 점으로 모였어요.' : 'Each dot is a day\nyou finished or saved something.',
+draw(g, glow, t, dark, tint) {
+const w = place.w, y = place.h * 0.40, r = Math.min(w * 0.36, place.h * 0.235), dot = Math.min(5.5, Math.PI * 1.16 * r / n * 0.34);
+if (!glow) { mist(g, w / 2, y + 6, r * 1.9, r * 1.7, dark ? tint.lit : '#FFFFFF', (dark ? 0.20 : 0.75) * ease(t, 0, 0.5)); mist(g, w / 2, y + Math.min(w * 0.22, place.h * 0.135) - 6, r * 0.95, 22, dark ? tint.peak : tint.lit, (dark ? 0.42 : 0.22) * ease(t, 0.1, 0.6)); }
+for (let i = 0; i < n; i++) {
+const k = n > 1 ? i / (n - 1) : 1, a = Math.PI * (1.08 - 1.16 * k), from = i * 0.85 / n, on = ease(t, from, from + 0.25), px = w / 2 + r * Math.cos(a), py = y + 26 - r * Math.sin(a), size = dot * (0.72 + 0.34 * k) * (0.5 + 0.5 * on);
+if (glow) orb(g, px, py, size * 2.6, tint.lit, (0.35 + 0.45 * k) * on, 1);
+else { orb(g, px, py, size, tint.lit, 0.12 + (0.52 + 0.36 * k) * on, 0.28); if (dark) orb(g, px, py, size * 0.45, '#FFFFFF', (0.45 + 0.45 * k) * on, 0.7); }
+}
+},
+});
+if (typeof Y.look.mascot === 'string' && Y.look.mascot.startsWith('data:image/png;base64,')) {
+face = new Image(); face.src = Y.look.mascot; face.alt = ''; face.className = 'mascot';
+card.el.insertBefore(face, card.words);
+const fit = card.fit;
+card.fit = dark => { fit(dark); const side = Math.min(place.w * 0.44, place.h * 0.27); face.style.cssText = `width:${side}px;height:${side}px;left:${(place.w - side) / 2}px;top:${place.h * 0.40 - side / 2}px`; };
+}
+return card;
+});
+
+tints.teal = dark => dark ? { top: '#04121F', mid: '#0B4A55', lit: '#9BE4E4', peak: '#FFE9B8' } : { top: '#A9DDE4', mid: '#D8F3F2', lit: '#0F7480', peak: '#A85F00' };
+cards.push(() => {
+const web = Y.synapse, names = web && Array.isArray(web.names) ? web.names.filter(n => typeof n === 'string' && n).slice(0, 8) : [];
+if (names.length < 3 || !(web.topics >= names.length)) return null;
+const pairs = (web.pairs || []).filter(([a, b]) => a !== b && a < names.length && b < names.length);
+if (pairs.length < 2) return null;
+const spots = [[0.47, 0.335], [0.25, 0.225], [0.72, 0.42], [0.21, 0.445], [0.61, 0.185], [0.86, 0.315], [0.45, 0.495], [0.10, 0.335]];
+const weight = names.map((_, i) => pairs.filter(p => p.includes(i)).length), most = Math.max(...weight, 1);
+const dust = Array.from({ length: Math.min(150, web.topics - names.length) }, (_, i) => ({ i, x: (0.21 + i * 0.7549 + 0.12 * rand(i, 1)) % 1, y: (0.43 + i * 0.5698 + 0.12 * rand(i, 2)) % 1, z: rand(i, 3), near: Math.floor(rand(i, 4) * rand(i, 5) * names.length) }));
+const cells = s => [...s].reduce((n, c) => n + (c.codePointAt(0) < 0x1100 ? 0.6 : 1), 0);
+const short = name => { if (cells(name) <= 9) return name; const cut = [...name]; while (cells(cut.join('')) > 8) cut.pop(); return cut.join('').trimEnd() + '…'; };
+const tail = name => { const n = name.charCodeAt(name.length - 1) - 0xAC00; return n >= 0 && n < 11172 && name.length <= 10 ? (n % 28 ? 2 : 1) : 0; };
+const cut = name => name.length > 18 ? name.slice(0, 17).trimEnd() + '…' : name, best = topTopic(), [a, b] = names, first = best ? best.name : a;
+const line = !ko ? (best ? `“${cut(first)}” is your\nmost connected topic.` : `“${cut(a)}” and “${cut(b)}” are among your most connected topics.`)
+: best ? (tail(first) ? `‘${first}’${tail(first) === 2 ? '이' : '가'} 다른 주제와\n가장 많이 연결돼 있어요.` : `‘${cut(first)}’ 주제가\n가장 많이 연결돼 있어요.`)
+: tail(a) && tail(b) ? `‘${a}’${['', '와', '과'][tail(a)]} ‘${b}’${['', '가', '이'][tail(b)]}\n많이 연결돼 있어요.` : `‘${cut(a)}’ 주제가\n많이 연결돼 있어요.`;
+return big({ isTold: true,
+tint: 'teal', x: 0.5, y: 0.40, blur: 7, rests: false, name: ko ? '서로 연결된 주제' : 'Topics connected', count: web.topics, unit: ko ? '개' : '',
+line,
+draw(g, glow, t, dark, tint) {
+const w = place.w, h = place.h, at = i => [w * spots[i][0], h * spots[i][1]], full = Math.PI * 2;
+const come = i => ease(t, i * 0.07, i * 0.07 + 0.22), isTaken = (x, y) => (x < 78 && y < place.top + 96) || (place.low && place.right > 0 && x > w - 104 && y < 190);
+const thread = ([x0, y0], [x1, y1], on, a, wide, hex, bend, end = 0.6) => {
+if (on <= 0) return;
+const n = 14, dx = x1 - x0, dy = y1 - y0, cx = (x0 + x1) / 2 - dy * bend, cy = (y0 + y1) / 2 + dx * bend, top = [], low = [];
+for (let i = 0; i <= n; i++) {
+const u = on * i / n, v = 1 - u, px = v * v * x0 + 2 * v * u * cx + u * u * x1, py = v * v * y0 + 2 * v * u * cy + u * u * y1;
+const tx = 2 * v * (cx - x0) + 2 * u * (x1 - cx), ty = 2 * v * (cy - y0) + 2 * u * (y1 - cy), len = Math.hypot(tx, ty) || 1, half = wide / 2 * (0.24 + 0.76 * Math.pow(Math.abs(1 - 2 * Math.min(u * 0.72, 0.5)), 1.5) + (u > 0.8 ? (u - 0.8) * 1.2 : 0));
+top.push([px - ty / len * half, py + tx / len * half]); low.push([px + ty / len * half, py - tx / len * half]);
+}
+const light = g.createLinearGradient(x0, y0, x1, y1);
+for (const [at, k] of [[0, 1], [0.22, 0.62], [0.55, 0.30], [0.80, 0.36], [1, end]]) light.addColorStop(at, rgba(hex, a * k));
+g.fillStyle = light; g.beginPath(); top.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); for (let i = n; i >= 0; i--) g.lineTo(low[i][0], low[i][1]); g.closePath(); g.fill();
+};
+if (!glow) for (const d of dust) {
+let x, y, tries = 0;
+do { x = w * (0.03 + 0.94 * ((d.x + tries * 0.37) % 1)); y = h * (0.05 + 0.50 * ((d.y + tries * 0.23) % 1)); } while ((isTaken(x, y) || names.some((_, i) => Math.hypot(at(i)[0] - x, at(i)[1] + 8 - y) < 26)) && ++tries < 24);
+const on = ease(t, 0.35 + 0.35 * d.x, 0.60 + 0.35 * d.x), sink = 1 - 0.8 * glide((y / h - 0.44) / 0.12);
+if (on <= 0) continue;
+const [nx, ny] = at(d.near);
+if (Math.hypot(nx - x, ny - y) < w * 0.34) thread([nx, ny], [x, y], on, 0.26 * sink * (1 - 0.5 * d.z), 0.9, tint.lit, 0.05, 0.10);
+orb(g, x, y, 0.9 + 1.5 * d.z, tint.lit, (0.34 + 0.46 * d.z) * on * sink, 1 - 0.8 * d.z);
+}
+pairs.forEach(([a, b], i) => {
+const from = Math.min(a, b), to = Math.max(a, b), on = ease(t, 0.12 + to * 0.07, 0.40 + to * 0.07), isHub = from === 0;
+thread(at(from), at(to), on, glow ? 0.55 : isHub ? 0.95 : 0.72, (isHub ? 2.6 : 1.7) * (glow ? 2.2 : 1), isHub ? tint.peak : tint.lit, (i % 2 ? 1 : -1) * 0.045);
+});
+names.forEach((name, i) => {
+const [x, y] = at(i), on = come(i), r = (i ? 3.2 + 3.4 * weight[i] / most : 8.5) * (0.4 + 0.6 * on);
+if (on <= 0) return;
+if (glow) { orb(g, x, y, r * (i ? 2.1 : 2.8), i ? tint.lit : tint.peak, (i ? 0.60 : 0.95) * on, 1); return; }
+const lit = g.createRadialGradient(x - r * 0.2, y - r * 0.25, 0, x, y, r), hex = i ? tint.lit : tint.peak;
+lit.addColorStop(0, rgba(dark ? '#FFFFFF' : hex, on)); lit.addColorStop(dark ? 0.45 : 0.01, rgba(hex, on)); lit.addColorStop(1, rgba(hex, (i ? 0.62 : 0.78) * on));
+g.fillStyle = lit; g.beginPath(); g.arc(x, y, r, 0, full); g.fill();
+if (glow) return;
+const text = short(name), px = i ? 13 : 16;
+g.font = `600 ${px}px -apple-system,system-ui,sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle';
+const half = g.measureText(text).width / 2, tx = clamp(x, half + 12, w - half - 12), ty = y + r + 6 + px * 0.62;
+g.fillStyle = rgba(dark ? Y.look.ink.dark : Y.look.ink.light, (i ? 0.86 : 1) * on);
+g.save(); g.globalCompositeOperation = 'destination-out'; g.globalAlpha = on; g.fillStyle = '#000'; g.shadowColor = '#000'; g.shadowBlur = 11 * g.canvas.k; g.shadowOffsetX = 4000 * g.canvas.k; for (let k = i ? 1 : 3; k; k--) g.fillRect(tx - half - 3 - 4000, ty - px * 0.62, half * 2 + 6, px * 1.24); g.restore();
+g.fillText(text, tx, ty);
+});
+},
+});
+});
+
+tints.lamp = dark => dark ? { top: '#0A0E22', mid: '#5B341C', lit: '#FFC67A', peak: '#FFF1D2', rim: '#F59A3C' } : { top: '#BFD3EE', mid: '#FFE6BE', lit: '#F2A33A', peak: '#FFF6DC', rim: '#E07F1C' };
+cards.push(() => {
+const kept = Y.memories, lines = kept && Array.isArray(kept.lines) ? kept.lines.filter(l => typeof l === 'string' && l.trim()).slice(0, 3) : [];
+if (!lines.length || !(kept.count >= lines.length)) return null;
+const rest = Math.min(240, kept.count - lines.length), tight = 1 - 0.45 * clamp((rest - 30) / 170);
+const small = Array.from({ length: rest }, (_, i) => {
+const mid = i % 4 === 1 && i % 11 !== 5, u = rand(i, 3);
+return { r: (mid ? 6.5 + 4 * u : 2.4 + 2.6 * u) * tight, a: mid ? 0.50 + 0.22 * rand(i, 4) : 0.34 + 0.30 * rand(i, 4), lag: rand(i, 5), rise: mid ? 0.20 : 0.11 };
+});
+const spots = [[0.30, 0.34, 25], [0.58, 0.215, 19], [0.76, 0.41, 22]];
+const soft = new Haze(3);
+let seat = null, floor = null, stands = [];
+const clear = (foot, end) => { const from = Math.max(end, floor - 60), to = Math.max(end + 12, floor - 10); return 1 - glide((foot - from) / (to - from)); };
+const lantern = (g, r, dark, tint, isSharp, isFirst) => {
+const body = () => { g.beginPath(); g.moveTo(-0.60 * r, 1.10 * r); g.bezierCurveTo(-0.86 * r, 0.55 * r, -1.04 * r, 0.05 * r, -1.0 * r, -0.42 * r); g.bezierCurveTo(-0.95 * r, -1.02 * r, -0.50 * r, -1.26 * r, 0, -1.26 * r); g.bezierCurveTo(0.50 * r, -1.26 * r, 0.95 * r, -1.02 * r, 1.0 * r, -0.42 * r); g.bezierCurveTo(1.04 * r, 0.05 * r, 0.86 * r, 0.55 * r, 0.60 * r, 1.10 * r); g.quadraticCurveTo(0, 1.24 * r, -0.60 * r, 1.10 * r); g.closePath(); };
+const deep = dark ? '#B4591C' : '#E08A2C', core = isSharp || !dark ? tint.peak : '#FFDDA6', light = g.createRadialGradient(0, 0.72 * r, 0, 0, 0.45 * r, 1.85 * r);
+for (const [at, hex, a] of [[0, core, 1], [0.16, core, 0.98], [0.42, tint.lit, 0.96], [0.72, tint.rim, 0.90], [1, deep, 0.84]]) light.addColorStop(at, rgba(hex, a));
+body(); g.fillStyle = light; g.fill();
+if (!isSharp) return;
+g.save(); body(); g.clip();
+const side = g.createLinearGradient(-r, 0, r, 0);
+for (const [at, a] of [[0, 0.55], [0.16, 0.24], [0.34, 0.05], [0.5, 0], [0.66, 0.05], [0.84, 0.24], [1, 0.55]]) side.addColorStop(at, rgba(deep, a));
+g.fillStyle = side; g.fillRect(-1.1 * r, -1.3 * r, 2.2 * r, 2.6 * r);
+const rib = g.createLinearGradient(0, -1.26 * r, 0, 1.1 * r); rib.addColorStop(0, rgba(deep, 0.30)); rib.addColorStop(0.6, rgba(deep, 0.11)); rib.addColorStop(1, rgba(deep, 0));
+g.strokeStyle = rib; g.lineWidth = Math.max(0.5, r * 0.028);
+for (const k of [-0.62, -0.22, 0.22, 0.62]) { g.beginPath(); g.moveTo(k * 0.20 * r, -1.26 * r); g.bezierCurveTo(k * 1.25 * r, -0.95 * r, k * 1.18 * r, 0.1 * r, k * 0.94 * r, 1.12 * r); g.stroke(); }
+const flame = g.createRadialGradient(0, 0.78 * r, 0, 0, 0.62 * r, 0.80 * r);
+for (const [at, a] of [[0, 1], [0.2, 0.86], [0.5, 0.34], [0.8, 0.07], [1, 0]]) flame.addColorStop(at, rgba('#FFFFFF', a * (isFirst ? 1 : 0.62)));
+g.fillStyle = flame; g.fillRect(-r, -0.4 * r, 2 * r, 1.7 * r);
+g.restore();
+};
+const settle = (w, h) => {
+seat = w + '/' + h + '/' + place.top + place.low + floor;
+const k = clamp((floor - 12 - h * 0.10) / (h * 0.43 + 6)), size = k < 1 ? Math.max(0.42, Math.sqrt(k)) : 1, top = k < 1 ? Math.min(h * 0.10, place.top + 44) : h * 0.10, foot = k < 1 ? floor - 14 - 6 * size : h * 0.53;
+const down = v => top + (v - 0.10) / 0.43 * (foot - top), isTight = k < 1 && place.low && place.right > 0 && down(spots[2][1]) - spots[2][2] * 1.3 * size < 208, left = isTight ? 60 : 0, wide = isTight ? w - 196 - left : w;
+stands = spots.map(([x, y, r]) => [left + wide * x, down(y), r * size]);
+const apart = 0.72 * Math.sqrt(wide * Math.max(20, foot - top) / Math.max(1, rest));
+small.forEach(d => { d.s = Math.max(Math.min(d.r, 1.4), d.r * size); });
+const set = [];
+let n = 0;
+for (const d of small) for (let tries = 0; ; tries++, n++) {
+const u = k < 1 ? rand(n, 8) : (0.62 + n * 0.7549) % 1, v = k < 1 ? rand(n, 9) : (0.08 + n * 0.5698) % 1, x = left + wide * (0.04 + 0.92 * u), y = down(0.10 + 0.43 * v), tall = d.s * 1.3;
+const isTaken = (isTight && Math.hypot(u - 0.5, v - 0.5) > 0.40 + 0.14 * rand(n, 10)) || (x < 78 + d.s && y < place.top + 84 + tall) || y - tall < place.top + 24 || (place.low && place.right > 0 && x > w - 190 - d.s && y < 208 + tall)
+|| lines.some((_, i) => Math.hypot(stands[i][0] - x, stands[i][1] - y) < stands[i][2] * 1.3 + tall + 8 * size) || set.some(o => Math.hypot(o.x - x, o.y - y) < (k < 1 ? Math.max((o.s + d.s) * 1.15, apart * (1 - tries / 300)) : (o.s + d.s) * 1.2 + 3));
+if (isTaken && tries < 400) continue;
+d.x = x; d.y = y; set.push(d); n++; break;
+}
+};
+const card = big({
+tint: 'lamp', x: 0.5, y: 0.46, blur: 12, name: ko ? 'Aria가 새로 알게 된 것' : 'Things Aria learned about you in ' + Y.year, count: kept.count, unit: ko ? '개' : '',
+line: kept.count > lines.length ? (ko ? `그중 ${['하나를', '두 가지를', '세 가지를'][lines.length - 1]} 골랐어요.` : lines.length > 1 ? `Here are ${['', 'two', 'three'][lines.length - 1]} of them.` : 'Here is one of them.') : '',
+draw(g, glow, t, dark, tint) {
+const w = place.w, h = place.h;
+if (floor === null) floor = card.words.offsetTop;
+if (seat !== w + '/' + h + '/' + place.top + place.low + floor) settle(w, h);
+const key = dark ? 'd' : 'l', far = soft.make(key, 72, 84, c => { c.translate(36, 40); lantern(c, 20, dark, tint, false); });
+for (const d of small) {
+const on = ease(t, d.lag * 0.45, d.lag * 0.45 + 0.45);
+if (on <= 0) continue;
+const a = d.a * on * (1 - 0.55 * glide((d.y / h - 0.42) / 0.14)) * (glow ? 0.8 : 1), y = d.y + (1 - on) * h * d.rise, seen = clear(y + d.s * 1.2, d.y + d.s * 1.2);
+if (seen <= 0) continue;
+g.save(); g.translate(d.x, y); g.scale(d.s / 20, d.s / 20); far.stamp(g, (dark ? a : Math.min(1, a * 1.15)) * seen, -36, -40); g.restore();
+}
+lines.forEach((_, i) => {
+const up = ease(t, 0.30 + i * 0.14, 0.72 + i * 0.14), [x, end, r] = stands[i], y = end + (1 - up) * h * 0.22, on = up * clear(y + r * 1.2, end + r * 1.2), first = i === 0;
+if (on <= 0) return;
+if (!glow) {
+const reach = r * (first ? 5.4 : 4), halo = g.createRadialGradient(x, y + r * 0.4, 0, x, y + r * 0.4, reach);
+for (let k = 0; k <= 12; k++) halo.addColorStop(k / 12, rgba(dark ? tint.lit : tint.peak, (dark ? (first ? 0.50 : 0.27) : (first ? 0.95 : 0.7)) * on * Math.pow(1 - k / 12, 2.6)));
+g.fillStyle = halo; g.fillRect(x - reach, y + r * 0.4 - reach, reach * 2, reach * 2);
+}
+g.save(); g.globalAlpha = on * (glow ? 0.45 : 1); g.translate(x, y); lantern(g, r, dark, tint, !glow, first); g.restore();
+});
+},
+});
+const list = make('div', null, null, card.words), rows = lines.map(text => {
+const row = make('p', 'body', null, list), dot = make('span', null, null, row);
+row.style.cssText = 'position:relative;padding-left:18px;margin-top:9px;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden';
+if (ko) row.style.webkitLineClamp = 'unset';
+dot.style.cssText = 'position:absolute;left:1px;top:.42em;width:8px;height:8px;border-radius:4px';
+make('span', null, text, row);
+return { row, dot };
+});
+list.style.marginTop = '4px';
+const { fit, draw } = card, lead = card.words.querySelector('.line');
+card.fit = dark => {
+besideClock(card.words);
+fit(dark); floor = null; rows.forEach(r => { r.dot.style.background = tints.lamp(dark).lit; });
+};
+card.draw = (t, dark) => { draw(t, dark); lead.style.opacity = ease(t, 0.44, 0.62); rows.forEach((r, i) => { r.row.style.opacity = ease(t, 0.58 + i * 0.11, 0.78 + i * 0.11); }); };
+return card;
+});
+
+cards.push(made => {
+const area = { w: 360, h: 640 }, rings = 12 - firstMonth, total = kind => days.reduce((n, d) => n + d[kind], 0);
+const el = make('section', 'card share'), back = sky(el), face = make('div', 'face', null, el), fill = sky(face, area), picture = new Picture(face, 5, false, area);
+el.firstChild.style.opacity = 0.55;
+picture.box.style.webkitMaskImage = picture.box.style.maskImage = fall('#000000', [[0, 0.75], [0.12, 1], [0.34, 1], [0.66, 0]]);
+const words = make('div', 'facts', null, face), title = make('p', 'year', null, words);
+make('span', 'num', String(Y.year), title); if (ko) make('span', 'unit', '년', title);
+if (began) make('p', 'label', isBrought ? (ko ? `${dated(began)}에 Aria를 시작했어요.` : `You started using Aria on ${dated(began)}.`) : ko ? `${dated(began)}부터 ${dated(yearEnd)}까지` : `${dated(began)} to ${dated(yearEnd)}`, words).style.cssText = 'font-size:13px;margin-top:2px';
+const rows = [[total(lead).toLocaleString('en-US'), ko ? (lead === 'kept' ? '회' : '개') : '', { done: ko ? '완료한 할 일' : 'Tasks done', kept: ko ? '완료한 루틴' : 'Routines done', notes: ko ? '저장한 스크랩' : 'Scraps saved' }[lead]]];
+const month = Y.months.find(m => m.month === Y.peak);
+if (month && days.length >= 59) rows.push([ko ? String(Y.peak) : !/\d/.test(month.name) ? month.name.slice(0, 3) : month.name.length < 4 ? month.name : String(Y.peak), ko ? '월' : '', ko ? { done: '가장 바빴던 달', kept: '가장 많이 완료한 달', notes: '가장 많이 저장한 달' }[lead] : 'Busiest month']);
+if (Y.routine && Y.routine.run >= 5) rows.push([String(Y.routine.run), ko ? '일' : ' days', ko ? '연속 기록' : 'Routine streak']);
+if (rows.length < 2) rows.push([String(days.filter(d => d.all > 0).length), ko ? '일' : '', ko ? '기록을 남긴 날' : 'Active days']);
+const list = make('div', 'three', null, words), isWide = rows.some(r => r[0].length > 4);
+list.style.gap = '10px';
+for (const [n, unit, name] of rows) {
+const one = make('div', null, null, list), top = make('p', null, null, one);
+make('span', 'num', n, top).style.fontSize = isWide ? '25px' : ''; if (unit) make('span', 'small', unit, top);
+make('p', 'label', name, one);
+}
+const mark = make('p', 'mark', null, words), icon = make('canvas', null, null, mark);
+mark.style.cssText = 'display:flex;align-items:center;gap:8px';
+make('span', null, 'Aria', mark); icon.setAttribute('aria-hidden', 'true');
+const button = make('button', 'send', null, total(lead) > 3 ? el : null), arrow = make('canvas', null, null, button);
+arrow.setAttribute('aria-hidden', 'true'); arrow.style.cssText = 'width:1em;height:1.2em;vertical-align:-.2em;margin-right:6px';
+make('span', null, ko ? '이미지로 공유' : 'Share as Image', button);
+button.addEventListener('click', () => say('share'));
+const drawIcon = dark => {
+const side = 26, k = Math.min(3, devicePixelRatio || 1) * 1.5, g = icon.getContext('2d');
+icon.width = icon.height = side * k; icon.style.cssText = `width:${side}px;height:${side}px;border-radius:${side * 0.2237}px;box-shadow:0 0 0 .5px ${dark ? 'rgba(255,255,255,.14)' : 'rgba(0,0,0,.10)'}`;
+g.scale(side * k / 1024, side * k / 1024);
+g.fillStyle = '#2563EB'; g.fillRect(0, 0, 1024, 1024);
+g.transform(7.1107, 1.7729, -1.7729, 7.1107, -273.5355, -400.3803);
+g.fillStyle = '#FFFFFF'; g.fill(new Path2D('M79.91 63.82A54 54 0 0 1 160.09 63.82A170 170 0 0 1 195.62 125.37A54 54 0 0 1 155.54 194.81A170 170 0 0 1 84.46 194.81A54 54 0 0 1 44.38 125.37A170 170 0 0 1 79.91 63.82Z'));
+g.fillStyle = '#2563EB'; for (const x of [104, 142]) { g.beginPath(); g.ellipse(x, 132, 7.6, 12.3, 0, 0, Math.PI * 2); g.fill(); }
+};
+const drawArrow = ink => {
+const k = 4, g = arrow.getContext('2d'); arrow.width = 17 * k; arrow.height = 20.4 * k; g.scale(k, k);
+g.strokeStyle = ink; g.lineWidth = 1.5; g.lineCap = g.lineJoin = 'round';
+g.stroke(new Path2D('M6 7.2H4.6A1.8 1.8 0 0 0 2.8 9v7.2A1.8 1.8 0 0 0 4.6 18h7.8a1.8 1.8 0 0 0 1.8-1.8V9a1.8 1.8 0 0 0-1.8-1.8H11M8.5 12.4V2.2M5.7 4.8 8.5 2l2.8 2.8'));
+};
+const night = tints.night(true);
+face.style.setProperty('--ink', Y.look.ink.dark); face.style.setProperty('--floor', '#000000'); face.style.color = Y.look.ink.dark;
+return {
+el, words, isFree: true, hasButton: total(lead) > 3,
+fit(dark) {
+back(tints.night(dark), dark, 0.5, 0.2); fill(night, true, 0.6, 0.40); picture.size();
+const { accent, onAccent } = Y.look, n = parseInt(accent.dark.slice(1), 16), pale = Math.min(n >> 16, n >> 8 & 255, n & 255) > 215, side = dark && pale ? 'dark' : 'light';
+button.style.background = accent[side]; button.style.color = onAccent[side];
+drawIcon(true); drawArrow(onAccent[side]);
+const high = place.h - place.top - place.bottom - 66 - 12 - 24 - button.offsetHeight - 20, k = Math.min(high / area.h, (place.w - 48) / area.w);
+face.style.transform = `scale(${k})`; face.style.left = (place.w - area.w * k) / 2 + 'px';
+face.style.bottom = place.bottom + 20 + button.offsetHeight + 24 + 'px';
+face.style.boxShadow = `0 ${12 / k}px ${48 / k}px rgba(0,0,0,${dark ? 0.5 : 0.28})`;
+},
+draw(t, dark) {
+picture.paint((g, glow) => orbit(g, glow, t, true, night, { x: area.w * 0.62, y: area.h * 0.31, first: 20 + 26 * (12 - rings) / 10, step: Math.min(104, 276 / rings) }), true, t);
+const rise = ease(t, 0.35, 0.7);
+button.style.opacity = rise; button.style.transform = `translateY(${(1 - rise) * 14}px)`;
+},
+};
+});
+
+tints.dawn = dark => dark ? { top: '#0D1236', mid: '#7B4668', lit: '#F9C9C6', peak: '#FFEBC2' } : { top: '#C0CFFA', mid: '#FFE0D3', lit: '#B95672', peak: '#A85F00' };
+cards.push(() => {
+const found = [], add = (rank, id, title, note, bars) => { 
+if (!title) return;
+if (ko) {
+if (id === 'lookback.hours') {
+if (title === '할 일은 자정이 지난 새벽에 가장 많이 끝냈어요') title = '할 일은 새벽에 가장 많이 끝냈어요';
+if (note) note = note.replace(/^끝낸 (\d{1,3}(?:,\d{3})+|\d+)개 가운데 (\d{1,3}(?:,\d{3})+|\d+)개가 이때였어요\.$/, '$1개 중 $2개를 이 시간대에 끝냈어요.');
+} else if (id === 'lookback.routine') {
+title = title.replace(/^(‘.+’[을를] (?:\d{1,3}(?:,\d{3})+|\d+)번) 지켰어요$/, '$1 완료했어요');
+if (note) note = note.replace(/^가장 길게는 (\d+)일 이어서 지켰어요\.$/, '가장 길게는 $1일 연속으로 했어요.');
+} else if (id === 'task' && note) {
+note = note.replace(/^(\d{1,3}(?:,\d{3})+|\d+)번 미룬 일이에요\.$/, '$1번 미뤘던 일이에요.');
+}
+}
+found.push({ rank, id, title, note, bars });
+};
+for (const i of Y.insights || []) {
+const has = (v, n) => v && v.length === n && v.some(x => x > 0), bars = has(i.week, 7) ? i.week : has(i.hours, 12) ? i.hours : null;
+add({ 'lookback.weekday': 0, 'lookback.routine': 2, 'lookback.hours': 3 }[i.id] ?? 4, i.id, i.title, i.note, bars);
+}
+for (const s of (Y.stops || []).filter(s => s.isTask && !s.quote)) add(1, 'task', s.title, s.note, null);
+found.sort((a, b) => a.rank - b.rank);
+const lead = found.find(f => f.bars) || found[0];
+if (!lead) return null;
+const rest = found.filter(f => f !== lead && f.id !== lead.id).filter((f, i, all) => all.findIndex(o => o.id === f.id) === i).slice(0, 2);
+const el = make('section', 'card'), fill = sky(el), picture = new Picture(el, 12, false, place, true), words = make('div', 'words', null, el), canAsk = (Y.can || []).includes('ask');
+make('h2', 'body name', ko ? '기록을 살펴보니' : 'What Aria noticed', words);
+const title = make('p', 'head', lead.title, words); title.style.cssText = 'margin-top:6px;text-wrap:balance';
+if (lead.note) make('p', 'body', lead.note, words).style.marginTop = '6px';
+const small = make('div', null, null, words); if (rest.length) small.style.cssText = 'margin-top:18px;padding-top:4px';
+const lines = rest.map(f => {
+const row = make('div', null, null, small); row.style.cssText = 'margin-top:12px';
+make('p', 'body name', f.title, row);
+if (f.note) { const n = make('p', 'body', f.note, row); n.style.cssText = 'font-size:calc(15px * var(--text));opacity:.72;margin-top:2px'; }
+return row;
+});
+const button = canAsk ? make('button', 'send', ko ? 'AI에게 더 물어보기' : 'Ask Aria About Your ' + Y.year, el) : null;
+if (button) button.addEventListener('click', () => say('ask'));
+const bars = lead.bars, best = bars ? bars.indexOf(Math.max(...bars)) : -1;
+const week = ko ? ['일', '월', '화', '수', '목', '금', '토'] : ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+const said = lead.id !== 'lookback.weekday' ? -1 : ko ? week.indexOf(lead.title[0]) : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].findIndex(d => lead.title.includes(d));
+const label = i => bars.length === 7 ? (said < 0 ? '' : week[(said - best + i + 14) % 7]) : lead.id === 'lookback.hours' ? (i % 3 ? '' : String(i * 2)) : String(i + 1);
+const every = bars ? Math.max(1, bars.reduce((a, b) => a + b, 0) / 420) : 1, threads = (bars || []).map((n, i) => Array.from({ length: n && Math.max(1, Math.round(n / every)) }, (_, k) => {
+const r = salt => rand(i * 400 + k, salt), far = k ? (r(0) + r(1) + r(4) - 1.5) * 0.92 : 0, side = Math.abs(far) > 0.85 ? far * 0.55 : far;
+return { side, tall: (1 - 0.46 * side * side) * (1 - (k ? 0.30 * r(2) * r(2) : 0)), ink: (0.30 + 0.70 * r(3)) * (1 - 0.55 * side * side) };
+}));
+const rgb = hex => [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16));
+const strand = (near, far) => {
+const c = document.createElement('canvas'), n = c.width = 12, m = c.height = 160, g = c.getContext('2d'), out = g.createImageData(n, m), a = rgb(near), b = rgb(far);
+for (let y = 0; y < m; y++) {
+const u = (y + 0.5) / m, along = glide(u / 0.24) * Math.pow(1 - u, 1.25) * 1.30, hue = a.map((p, i) => p + (b[i] - p) * glide(u * 1.1));
+for (let x = 0; x < n; x++) { const v = Math.abs((x + 0.5) / n * 2 - 1); out.data.set([...hue, 255 * Math.min(1, along * Math.exp(-v * v * 5.5) * glide((1 - v) * 3))], (y * n + x) * 4); }
+}
+g.putImageData(out, 0, 0);
+return c;
+};
+const edge = 44, air = (tall, parts, how) => {
+const c = document.createElement('canvas'), layer = document.createElement('canvas'), w = c.width = layer.width = edge * 2, h = c.height = layer.height = Math.ceil(tall + edge), g = c.getContext('2d'), o = layer.getContext('2d');
+g.globalCompositeOperation = how;
+for (const [spread, hex, a, tail, soft] of parts) {
+const across = o.createLinearGradient(0, 0, w, 0), down = o.createLinearGradient(0, 0, 0, h);
+for (let i = 0; i <= 24; i++) { const v = Math.abs(i / 12 - 1) * edge; across.addColorStop(i / 24, rgba(hex, a * Math.exp(-v * v / (2 * spread * spread)) * glide((edge - v) / 10))); }
+for (let i = 0; i <= 40; i++) { const y = i / 40 * h - edge, u = clamp(y / tall); down.addColorStop(i / 40, rgba('#000000', (tail + (1 - tail) * Math.pow(1 - u, 1.35)) * glide((y + edge) / 12) / (1 + Math.exp(1.6 - y / soft)))); }
+o.globalCompositeOperation = 'source-over'; o.clearRect(0, 0, w, h); o.fillStyle = across; o.fillRect(0, 0, w, h);
+o.globalCompositeOperation = 'destination-in'; o.fillStyle = down; o.fillRect(0, 0, w, h);
+g.drawImage(layer, 0, 0);
+}
+return c;
+};
+let lights;
+let tint;
+return {
+el, words, hasButton: !!button,
+fit(dark) {
+tint = tints.dawn(dark); fill(tint, dark, 0.5, 0.42); picture.size();
+words.style.bottom = `${place.bottom + (button ? 20 + button.offsetHeight + 24 : 30)}px`;
+besideClock(words);
+if (rest.length) small.style.borderTop = `.5px solid ${rgba(dark ? Y.look.ink.dark : Y.look.ink.light, 0.22)}`;
+if (button) {
+const { accent, onAccent } = Y.look, n = parseInt(accent.dark.slice(1), 16), side = dark && Math.min(n >> 16, n >> 8 & 255, n & 255) > 215 ? 'dark' : 'light';
+button.style.background = accent[side]; button.style.color = onAccent[side];
+}
+},
+draw(t, dark) {
+picture.paint((g, glow) => {
+if (!bars) return;
+const w = place.w, y0 = words.offsetTop - 44, most = Math.max(...bars), n = bars.length, full = Math.min(y0 - place.top - 96, place.h * 0.30);
+const hasClock = place.low && place.right > 0, under = hasClock ? Math.min(...bars.map((v, i) => v && 24 + (w - 48) * (i + 0.5) / n + Math.min(30, (w - 48) / n * 0.52) * 0.62 + 8 > w - place.right ? (y0 - 188) * most / v : Infinity)) : Infinity;
+const isAside = under < 72, high = isAside ? full : Math.min(full, under), room = isAside ? w - place.right - 48 : w - 48, wide = Math.min(30, room / n * 0.52), ink = dark ? Y.look.ink.dark : Y.look.ink.light;
+if (high < 40) return;
+const key = `${dark} ${high} ${wide}`, s = wide / 30;
+if (!lights || lights.key !== key) {
+const gold = dark ? [[15 * s, '#FF9E45', 0.34, 0.16, 9], [6.4 * s, '#FFC978', 0.50, 0.10, 6]] : [[16 * s, '#FFBA68', 0.52, 0.16, 12], [8 * s, '#FFA22E', 0.48, 0.10, 14]];
+const rose = dark ? [[13 * s, '#C46A86', 0.26, 0.18, 8], [6.0 * s, '#E79BAA', 0.34, 0.10, 5]] : [[13 * s, '#F4B9C6', 0.50, 0.18, 8], [6.0 * s, '#E88BA4', 0.40, 0.12, 5]];
+lights = { key, gold: strand(...(dark ? ['#FFF6DF', '#FFBE6C'] : ['#F99A00', '#FFBE52'])), core: strand(...(dark ? ['#FFF6DF', '#FFBE6C'] : ['#E77E00', '#F6A93C'])), rose: strand(...(dark ? ['#FFD3D6', '#C2708A'] : ['#C24E73', '#E9A2B6'])), all: bars.map((v, i) => { const tall = Math.max(10, high * v / most); return { tall, air: air(tall, i === best ? gold : rose, dark ? 'lighter' : 'source-over') }; }) };
+}
+g.save();
+if (dark) g.globalCompositeOperation = 'lighter';
+if (!glow) mist(g, w / 2, y0 + 2, w * 1.05, 44, dark ? '#B9607C' : '#F2B3BF', 0.20 * ease(t, 0, 0.6));
+for (let i = 0; i < n; i++) {
+const x = 24 + room * (i + 0.5) / n, on = ease(t, i / n * 0.35, i / n * 0.35 + 0.45), isBest = i === best, { tall, air } = lights.all[i], light = isBest ? lights.gold : lights.rose;
+if (on <= 0 || !bars[i] || (glow && !isBest)) continue;
+const lit = isBest ? ease(t, 0.62, 0.95) : 0, hex = isBest ? (dark ? '#FFC877' : '#F39A2C') : (dark ? '#D98A9A' : '#DE8FA3');
+g.save(); g.beginPath(); g.rect(x - edge, 0, edge * 2, y0); g.clip();
+g.globalAlpha = glow ? 0.55 * lit : isBest ? 0.62 + 0.38 * lit : 0.92 * Math.min(1, on * 1.6); g.drawImage(air, x - edge, y0 - tall * on - edge, edge * 2, tall + edge);
+if (!glow) {
+for (const { side, tall: k, ink: a } of threads[i]) { const long = (tall + Math.min(10, tall * 0.2)) * k * on, thick = isBest ? 2.0 : 2.8; g.globalAlpha = a * (isBest ? 0.40 + 0.34 * lit : 0.46); g.drawImage(light, x + side * wide * 0.62 - thick / 2, y0 - long, thick, long); }
+if (isBest) { g.globalAlpha = 0.40 + 0.50 * lit; g.drawImage(lights.core, x - 3.2 * s, y0 - (tall + 16) * on, 6.4 * s, (tall + 16) * on); }
+}
+g.restore();
+if (!glow) { mist(g, x, y0, wide * 2.7, 26, hex, (isBest ? 0.20 + 0.16 * lit : 0.15) * on); mist(g, x, y0, wide * 1.2, 5, hex, (isBest ? 0.16 + 0.14 * lit : 0.13) * on); }
+}
+g.restore();
+if (glow) return;
+for (let i = 0; i < n; i++) {
+const x = 24 + room * (i + 0.5) / n, isBest = i === best;
+g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = rgba(ink, (isBest ? 1 : dark ? 0.70 : 0.66) * ease(t, 0, 0.12));
+g.font = `${isBest ? '700 17px' : '400 13px'} ui-rounded,-apple-system,sans-serif`; g.fillText(label(i), x, y0 + 18);
+}
+}, dark);
+lines.forEach((l, i) => { l.style.opacity = ease(t, 0.62 + i * 0.12, 0.86 + i * 0.12); });
+small.style.opacity = ease(t, 0.55, 0.75);
+if (button) { const rise = ease(t, 0.70, 0.98); button.style.opacity = rise; button.style.transform = `translateY(${(1 - rise) * 14}px)`; }
+},
+};
+});
+
+open();</script></body></html>
