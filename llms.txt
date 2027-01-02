@@ -62,7 +62,7 @@
 - **Ads and sign-in**: No ads in the app · start without signing in · Sign in with Apple to sync devices · delete your account and data right in the app
 
 ## 가이드
-- [아이폰 일정 관리 앱 추천 7가지 비교 (2026년 10월)](https://letsaria.com/ko/guide/iphone-calendar-app/): 아이폰 기본 캘린더·미리 알림부터 Fantastical, TickTick, Todoist, Things 3, Aria까지 한국 App Store 정보로 비교했어요. 상황별로 고르는 법도 정리했어요.
+- [아이폰 일정 관리 앱 추천 7가지 비교 (2027년)](https://letsaria.com/ko/guide/iphone-calendar-app/): 아이폰 기본 캘린더·미리 알림부터 Fantastical, TickTick, Todoist, Things 3, Aria까지 한국 App Store 정보로 비교했어요. 상황별로 고르는 법도 정리했어요.
 - [AI 일정 관리 앱, Aria는 이렇게 정리해요](https://letsaria.com/ko/guide/ai-schedule-assistant/): “금요일까지 보고서, 내일 오후 3시 회의”처럼 말하면 할 일과 일정으로 나눠 담는 AI 비서 앱 Aria. 아침 브리핑, 저녁 정리, 웹 찾기, 무료 범위까지 정리했어요.
 - [아이폰 할 일 앱으로 Aria 쓰기 — 투두리스트 기능 정리](https://letsaria.com/ko/guide/todo-list-app/): 오늘·예정·언젠가·수신함 목록, 반복과 하위 할 일, 카테고리, 장보기 목록까지. 아이폰 투두리스트 앱으로 Aria를 쓰는 법을 기능별로 정리했어요.
 - [할 일 캘린더 앱 — Aria에서 할 일과 일정을 한 화면에](https://letsaria.com/ko/guide/calendar-planner-app/): 일·3일·주·월 캘린더에서 할 일과 일정을 함께 보고, 할 일을 시간표로 끌어 놓아 시간을 잡는 아이폰 플래너 앱 Aria의 캘린더 기능을 정리했어요.
@@ -106,7 +106,7 @@
 - [시험 공부 계획 세우기 — 스터디 플래너 앱으로 D-day까지](https://letsaria.com/ko/guide/study-planner/): 시험일에서 거꾸로 범위를 나누는 8주 역산 계획표, 하루 공부 목록 쓰는 법, 1·3·7일 복습 알림 예시, 밀린 범위 다시 나누기, 순공 시간 측정 앱과 나눠 쓰는 법을 정리했어요.
 - [여행 준비물 체크리스트 — 예약 확인서부터 출발 알림까지 앱으로](https://letsaria.com/ko/guide/travel-checklist/): 출발 2주 전·1주 전·3일 전·전날·당일로 나눈 여행 준비 체크리스트와 해외여행 준비물 표, 항공권·숙소 확인서 날짜를 일정으로 옮기는 법, 집을 나설 때 여권 알림 설정을 정리했어요.
 - [장보기 리스트 앱으로 쓰는 법 — 카테고리 자동 묶기와 마트 도착 알림](https://letsaria.com/ko/guide/grocery-list-app/): 장보기 목록 앱 고르는 기준, 아이폰 미리 알림 식료품 목록과 Aria 장보기 목록·전용 앱 비교, 한 문장으로 여러 품목 넣기, 마트 도착 알림, 가족과 같이 쓰는 법을 정리했어요.
-- [애플워치 할 일 앱 추천·비교 (2026년 10월)](https://letsaria.com/ko/guide/apple-watch-todo-app/): 미리 알림·캘린더·TickTick·Todoist·Things 3·Fantastical·Aria의 Apple Watch 지원을 한국 App Store 정보로 비교했어요.
+- [애플워치 할 일 앱 추천·비교 (2027년)](https://letsaria.com/ko/guide/apple-watch-todo-app/): 미리 알림·캘린더·TickTick·Todoist·Things 3·Fantastical·Aria의 Apple Watch 지원을 한국 App Store 정보로 비교했어요.
 - [애플워치에서 Aria 쓰는 법 — 할 일 체크·말하기·루틴·컴플리케이션](https://letsaria.com/ko/guide/apple-watch-aria/): Aria 워치 앱 설치, 오늘 할 일 체크, 말하기, 루틴·집중 타이머, 녹음, 시계 화면 컴플리케이션을 표로 정리했어요.
 - [Aria는 어떤 앱이고, 나에게 맞을까요?](https://letsaria.com/ko/guide/what-is-aria/): Aria는 할 일과 일정을 한곳에서 보는 iPhone, iPad, Mac, Apple Watch용 플래너예요. 아침부터 저녁까지 하루를 따라가며 하는 일을 보여 주고, 맞는 사람과 다른 앱이 더 나은 사람을 표로 나눴어요.
 - [Aria는 무료로 어디까지 쓰고, 언제 Pro가 필요해요?](https://letsaria.com/ko/guide/aria-free-vs-pro/): Aria에서 할 일, 캘린더, 루틴은 무료이고 AI도 매주 정해진 만큼 무료예요. 무료로 충분한 사람, 무료로 먼저 해 볼 방법, 그래도 Aria Pro가 필요한 때를 표로 나눴어요.
@@ -161,7 +161,7 @@
 - [회의록 쓰는 법, 결정과 할 일만 남기는 다섯 줄 양식](https://letsaria.com/ko/guide/meeting-notes/): 회의에서 나온 말을 다 받아 적느라 정작 무엇을 하기로 했는지 못 적었나요. 다섯 줄 양식과 채운 예, 길게 쓴 회의록을 줄여 고친 과정, 회의가 끝나기 3분 전에 할 말을 적었어요.
 
 ## Guide (English)
-- [Best Calendar and Planner Apps for iPhone: 7 Compared (October 2026)](https://letsaria.com/en/guide/iphone-calendar-app/): Compare Apple Calendar and Reminders, Fantastical, TickTick, Todoist, Things 3 and Aria using US App Store details, and learn how to choose.
+- [Best Calendar and Planner Apps for iPhone: 7 Compared (2027)](https://letsaria.com/en/guide/iphone-calendar-app/): Compare Apple Calendar and Reminders, Fantastical, TickTick, Todoist, Things 3 and Aria using US App Store details, and learn how to choose.
 - [Best To-Do List Apps for iPhone: 6 Free Options Compared by Device and Purpose](https://letsaria.com/en/guide/todo-app-recommend/): Compare Apple Reminders, Microsoft To Do, Google Tasks, Todoist, TickTick and Aria by devices, free tiers, Apple Watch and Android or Windows support (US App Store).
 - [iPhone Reminders vs. a To-Do App: When the Built-In App Is Enough, and When to Switch](https://letsaria.com/en/guide/reminders-vs-todo-app/): Apple Reminders is enough for some people and not for others. Compare by situation, spot four signs it’s time to switch, and move your lists without losing them.
 - [TickTick Alternatives for iPhone: Pick a To-Do App by Why You’re Leaving](https://letsaria.com/en/guide/ticktick-alternative/): The right TickTick alternative depends on why you are leaving. See options by reason, plus what TickTick has that Aria does not.
@@ -170,7 +170,7 @@
 - [Best To-Do List Apps for Mac: Menu Bar, Widgets and iPhone Sync Compared](https://letsaria.com/en/guide/mac-todo-app/): Compare Mac apps for Reminders, Things 3, Todoist, TickTick and Aria on quick capture, desktop widgets, iPhone sync and price, using US App Store details.
 - [iPad Planner Apps: Handwritten Digital Planner vs. Task and Calendar App](https://letsaria.com/en/guide/ipad-planner-app/): iPad planners are either pen-based notebooks or task-and-calendar apps. Compare them in a table, plus a weekly mix: plan on iPad, get alerts on iPhone.
 - [AI Assistant Apps Compared: General Chatbots, Device Assistants and Planner Assistants](https://letsaria.com/en/guide/ai-assistant-app/): AI assistant apps fall into three groups: general chatbots, device assistants like Siri, and planner assistants. See what each does best, where your history lives, and 5 privacy questions.
-- [Best To-Do Apps for Apple Watch (October 2026)](https://letsaria.com/en/guide/apple-watch-todo-app/): Compare to-do apps with an Apple Watch app: Reminders, Calendar, Todoist, TickTick, Things 3, Fantastical and Aria. US App Store facts as of October 2026.
+- [Best To-Do Apps for Apple Watch (2027)](https://letsaria.com/en/guide/apple-watch-todo-app/): Compare to-do apps with an Apple Watch app: Reminders, Calendar, Todoist, TickTick, Things 3, Fantastical and Aria. Compare wrist capture, alerts and lists for 2027.
 - [AI Schedule Assistant App: How Aria Organizes Your Day](https://letsaria.com/en/guide/ai-schedule-assistant/): Aria is an AI schedule assistant for iPhone. Say a sentence and it splits tasks from events, adds a morning briefing and evening reset, and has a free tier.
 - [To-Do List App for iPhone: Today, Upcoming, Repeats and Subtasks](https://letsaria.com/en/guide/todo-list-app/): Today, Upcoming, Someday and Inbox lists, repeating tasks, subtasks, categories and a grocery list: how to use Aria as your iPhone to-do list app.
 - [To-Do Calendar App: Tasks and Events on One Screen](https://letsaria.com/en/guide/calendar-planner-app/): See tasks and events together in day, 3-day, week and month views, drag tasks onto a timetable, and connect your iPhone calendar. How Aria’s calendar works.
@@ -181,8 +181,8 @@
 - [How to Add Tasks and Events by Voice on iPhone](https://letsaria.com/en/guide/add-tasks-by-voice/): Say one sentence and Aria splits it into tasks and events. Voice or typed input, adding several tasks at once, undo, plus Siri, Shortcuts and widgets, step by step.
 - [How to Add a To-Do Widget to Your iPhone Home Screen and Lock Screen](https://letsaria.com/en/guide/iphone-todo-widget/): Step by step: add Aria's Today tasks, Routine, D-day and monthly calendar widgets to your iPhone Home Screen and Lock Screen, and finish tasks right from the widget.
 - [How to Move Apple Reminders into Aria](https://letsaria.com/en/guide/import-apple-reminders/): Import your iPhone Reminders lists into Aria in four steps. Aria only reads Reminders, so the originals stay put. Includes fixes if the import fails.
-- [How to Manage To-Dos on Apple Watch: Reminders, Siri and Complications](https://letsaria.com/en/guide/apple-watch-reminders/): Four ways to add, view, finish and get alerts for to-dos on Apple Watch: Reminders, Siri, complications, notification settings, and a checklist for missing alerts.
-- [How to Add Google Calendar to iPhone (and Fix It When It Won’t Sync)](https://letsaria.com/en/guide/google-calendar-iphone/): Add your Google account in iPhone Settings so Google Calendar events show in the built-in Calendar app: five steps, plus a checklist for calendars that are missing.
+- [Apple Watch Reminders: Add Tasks with Siri and Fix Alerts](https://letsaria.com/en/guide/apple-watch-reminders/): Four ways to add, view, finish and get alerts for to-dos on Apple Watch: Reminders, Siri, complications, notification settings, and a checklist for missing alerts.
+- [Google Calendar on iPhone: Set Up Sync and Fix Missing Events](https://letsaria.com/en/guide/google-calendar-iphone/): Add your Google account in iPhone Settings so Google Calendar events show in the built-in Calendar app: five steps, plus a checklist for calendars that are missing.
 - [How to Use Reminders on iPhone: Flags, Tags, Smart Lists and Location Alerts](https://letsaria.com/en/guide/iphone-reminders-guide/): Use iPhone Reminders in three steps: lists, reminders, details. Flags vs. tags vs. priority, repeat and location alerts, Smart Lists, templates and sharing.
 - [How to Write a To-Do List You Will Actually Finish](https://letsaria.com/en/guide/todo-list-writing/): Why to-do lists stall and how to rewrite them: 10 before-and-after examples, how many tasks to plan per day, how to break big tasks down, and what to do with leftovers.
 - [How to Make an iPhone Countdown Widget for Exams, Anniversaries and Deadlines](https://letsaria.com/en/guide/iphone-dday-widget/): Add a countdown to your iPhone Home Screen and Lock Screen with Aria. Learn Once, Yearly and Count up, how D-day and day-100 are counted, and fixes if it stalls.

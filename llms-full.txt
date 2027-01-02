@@ -213,35 +213,36 @@ Aria Pro는 월간·연간 자동 갱신 구독이에요. AI를 매주 훨씬 �
 ### ADHD 할 일 관리 — 잊지 않고 시작하게 돕는 앱 설정법
 
 - URL: https://letsaria.com/ko/guide/adhd-todo/
-- 마지막 확인 2026-10-22 · Aria 1.1.6 기준 · 단추 이름은 2027-01-01에 1.3.6 기준으로 확인 · 립슨 작성
+- 수정일 2027-01-02 · Aria를 만든 립슨 작성
 
 
 핵심 답 할 일을 놓치기 쉬울 때는 ‘떠오르면 바로 넣기’, ‘크게 울리는 알림’, ‘첫 행동만 보이게 쪼개기’, ‘시간이 눈에 보이게’ 네 가지 장치가 도움이 될 수 있어요. 앱은 이 네 가지를 설정으로 얼마나 쉽게 만들 수 있는지를 보고 고르세요.
 
-
-**Q. ADHD에 좋은 플래너 앱은?**  
+**Q. ADHD에 좋은 플래너 앱은?**
 A. 사람마다 맞는 앱이 달라서 하나로 말하기 어려워요. 위 체크리스트의 빠른 입력, 강한 알림, 쪼개기, 보이는 시간, 밀린 일 정리를 일주일씩 직접 써 보며 나에게 맞는지 확인해 보세요.
 
-
-**Q. 알림이 너무 많으면 오히려 무시하게 되나요?**  
+**Q. 알림이 너무 많으면 오히려 무시하게 되나요?**
 A. 그럴 수 있어요. 모든 할 일에 알림을 걸기보다 꼭 해야 하는 몇 개만 강한 알람으로 두고, 나머지는 아침 브리핑이나 위젯에서 보는 식으로 나눠 보세요.
 
-
-**Q. 앱만으로 충분한가요?**  
+**Q. 앱만으로 충분한가요?**
 A. 앱은 잊지 않게 돕는 도구일 뿐 진단이나 치료를 대신하지 않아요. 집중이나 일상 관리의 어려움이 계속된다면 정신건강의학과 전문의와 상담해 보세요. 국가정신건강정보포털(mentalhealth.go.kr)에서도 공식 정보를 찾을 수 있어요.
+
+**Q. 어제 못 한 일을 오늘 목록에 전부 옮길까요?**
+A. 오늘 꼭 필요한 한 가지를 먼저 고르세요. 남은 일은 실제 마감일이나 다시 볼 날짜가 있는 것만 따로 표시해 보세요.
+
 
 
 ### AI 비서 앱 비교 — 범용 챗봇·기기 비서·일정 비서, 무엇이 다른가
 
 - URL: https://letsaria.com/ko/guide/ai-assistant-app/
-- 마지막 확인 2026-12-23 · Aria 1.1.6 기준 · 단추 이름은 2027-01-01에 1.3.6 기준으로 확인 · 립슨 작성
+- 수정일 2027-01-02 · Aria를 만든 립슨 작성
 
 
 핵심 답 AI 비서 앱은 무엇이든 묻고 답하는 범용 챗봇(ChatGPT·Gemini 등), 전화·기기 기능과 붙은 비서(Siri·에이닷 등), 말한 내용을 할 일·일정으로 담는 일정 비서(Aria 등)로 나눠 볼 수 있어요. 답만 받으면 되면 범용 챗봇, 말한 것이 알림과 캘린더에 남아야 하면 일정 비서가 맞아요. 쓰기 전에 내 기록이 어디에 남는지 확인하세요.
 
 
 **Q. 무료 AI 비서 앱이 있나요?**  
-A. 네. ChatGPT·Gemini·Claude·에이닷·Aria 모두 한국 App Store에서 무료로 받을 수 있어요(2026-10-17). 무료 범위는 서비스마다 달라서, 많이 쓰면 유료 요금제가 필요할 수 있어요. Aria는 AI를 매주 정해진 사용량까지 무료로 쓸 수 있어요.
+A. 네. ChatGPT·Gemini·Claude·에이닷올·Aria 모두 한국 App Store에서 무료로 받을 수 있어요(2027-01-02). 무료 범위는 서비스마다 달라서, 많이 쓰면 유료 요금제가 필요할 수 있어요. Aria는 AI를 매주 정해진 사용량까지 무료로 쓸 수 있어요.
 
 
 **Q. AI 비서가 내 대화를 학습에 쓰나요?**  
@@ -255,7 +256,7 @@ A. Siri는 아이폰에 들어 있는 기본 비서라 미리 알림·캘린더�
 ### AI 일정 관리 앱, Aria는 이렇게 정리해요
 
 - URL: https://letsaria.com/ko/guide/ai-schedule-assistant/
-- 마지막 확인 2026-12-23 · Aria 1.1.6 기준 · 단추 이름은 2027-01-01에 1.3.6 기준으로 확인 · 립슨 작성
+- 수정일 2027-01-02 · Aria를 만든 립슨 작성
 
 
 핵심 답 Aria는 말하거나 쓴 한 문장을 할 일과 일정으로 나눠 담는 AI 일정 관리 앱이에요. 아침엔 오늘 챙길 것을 두세 문장으로 브리핑하고, 저녁엔 남은 일을 내일로 옮기도록 도와요. 할 일과 캘린더 같은 기본 기능은 무료이고, AI도 매주 정해진 사용량까지 무료예요.
@@ -264,7 +265,7 @@ A. Siri는 아이폰에 들어 있는 기본 비서라 미리 알림·캘린더�
 ### 애플워치에서 Aria 쓰는 법 — 할 일 체크·말하기·루틴·컴플리케이션
 
 - URL: https://letsaria.com/ko/guide/apple-watch-aria/
-- 마지막 확인 2026-10-22 · Aria 1.1.6 기준 · 립슨 작성
+- 수정일 2027-01-02 · Aria를 만든 립슨 작성
 
 
 핵심 답 Aria 워치 앱은 아이폰 Aria와 짝지어 쓰는 앱이라 워치에서 따로 로그인하지 않아요. 오늘 할 일은 원을 눌러 끝내고, 한 줄을 말하면 아이폰의 Aria가 할 일로 담아요. 루틴을 단계별로 따라 하거나, 시계 화면에 남은 할 일을 띄울 수도 있어요.
@@ -303,10 +304,10 @@ A. 네. 미리 알림 앱의 ‘미리 알림 추가’나 Siri로 워치에서 
 A. 네. 워치의 앱 알림은 기본적으로 아이폰 설정을 따라와서, 워치 앱이 없는 할 일 앱도 알림은 받을 수 있어요. 앱별 방식은 아이폰의 Apple Watch 앱 › 나의 시계 › 알림에서 바꿔요.
 
 
-### 애플워치 할 일 앱 추천·비교 (2026년 10월)
+### 애플워치 할 일 앱 추천·비교 (2027년)
 
 - URL: https://letsaria.com/ko/guide/apple-watch-todo-app/
-- 마지막 확인 2026-10-22 · Aria 1.1.6 기준 · 립슨 작성
+- 수정일 2027-01-02 · Aria를 만든 립슨 작성
 
 
 핵심 답 애플워치에서 할 일을 보고 체크하려면 아이폰과 함께 쓰는 할 일 앱의 워치 앱을 고르면 돼요. 기본 앱인 미리 알림·캘린더부터 TickTick·Todoist·Things 3·Fantastical, 그리고 Aria까지 한국 App Store에서 Apple Watch 지원을 확인한 앱을 정리했어요.
@@ -324,7 +325,7 @@ A. 네. 워치의 앱 알림은 기본적으로 아이폰 설정을 따라와서
 ### 할 일 캘린더 앱 — Aria에서 할 일과 일정을 한 화면에
 
 - URL: https://letsaria.com/ko/guide/calendar-planner-app/
-- 마지막 확인 2026-10-22 · Aria 1.1.6 기준 · 립슨 작성
+- 수정일 2027-01-02 · Aria를 만든 립슨 작성
 
 
 핵심 답 Aria 캘린더는 일·3일·주·월 보기에서 할 일과 일정을 함께 보여 줘요. 할 일을 시간표로 끌어 놓으면 시간이 잡히고, 아이폰 캘린더에 연결하면 iCloud·Google 등 기기 캘린더의 일정도 같이 보여요.
@@ -354,22 +355,23 @@ A. Aria는 아이패드에서도 같은 Apple 계정으로 로그인하면 아�
 ### 아이젠하워 매트릭스 사용법 — 긴급·중요 4칸 예시와 할 일 앱에 옮기기
 
 - URL: https://letsaria.com/ko/guide/eisenhower-matrix/
-- 마지막 확인 2026-10-22 · Aria 1.1.6 기준 · 립슨 작성
+- 수정일 2027-01-02 · Aria를 만든 립슨 작성
 
 
 핵심 답 아이젠하워 매트릭스는 할 일을 ‘급한가’와 ‘중요한가’ 두 질문으로 4칸에 나눠 지금 할 일, 시간을 잡을 일, 줄이거나 맡길 일, 지울 일을 가르는 방법이에요. 가장 놓치기 쉬운 칸은 ‘중요하지만 급하지 않은 일’이라, 이 칸의 일을 캘린더에 먼저 잡아 두는 게 핵심이에요.
 
-
-**Q. 엑셀·노션 양식이 필요할까요?**  
+**Q. 엑셀·노션 양식이 필요할까요?**
 A. 처음 한두 번은 종이에 십자를 그려도 충분해요. 양식은 칸을 보기 좋게 나눠 주지만, 나눈 일을 날짜·알림으로 옮기지 않으면 표에서 멈추기 쉬워요. 이미 쓰는 할 일 앱이 있다면 위 표처럼 목록과 캘린더로 바로 옮기는 편이 덜 번거로워요.
 
-
-**Q. 모든 일이 다 급하고 중요하면?**  
+**Q. 모든 일이 다 급하고 중요하면?**
 A. 1칸에 다섯 개가 넘게 들어갔다면 기준이 느슨한 거예요. ‘오늘 안 하면 실제로 무슨 일이 생기나’를 한 줄씩 적어 보고, 답이 약한 일부터 2칸이나 3칸으로 내려요. 순서 정하기는 할 일 우선순위 정하는 법에 더 있어요.
 
-
-**Q. 맡길 사람이 없으면 3번째 칸은?**  
+**Q. 맡길 사람이 없으면 3번째 칸은?**
 A. 혼자 일하거나 학생이라면 ‘맡기기’를 ‘줄이기’로 읽어요. 답장은 하루 두 번 모아서 하고, 회의는 안건만 받아 보고, 요청은 마감을 다시 물어 쓰는 시간을 줄여요.
+
+**Q. 혼자 일하면 위임 칸은 어떻게 쓰나요?**
+A. 대신할 사람이 없다면 범위를 줄이거나 답장 시간을 묶어 보세요. 예를 들어 단순 문의를 오후 4시에 한 번에 처리해요.
+
 
 
 ### Aria 자주 묻는 질문
@@ -485,7 +487,7 @@ A. 미리 알림은 iCloud로 애플 기기끼리 맞춰져서 구글 캘린더�
 ### 장보기 리스트 앱으로 쓰는 법 — 카테고리 자동 묶기와 마트 도착 알림
 
 - URL: https://letsaria.com/ko/guide/grocery-list-app/
-- 마지막 확인 2026-10-22 · Aria 1.1.6 기준 · 단추 이름은 2027-01-01에 1.3.6 기준으로 확인 · 립슨 작성
+- 수정일 2027-01-02 · Aria를 만든 립슨 작성
 
 
 핵심 답 장보기 목록은 ‘떠오를 때 바로 넣기’와 ‘마트 동선대로 묶어 보기’ 두 가지만 되면 충분해요. 아이폰 미리 알림의 식료품 목록이나 Aria의 장보기 목록은 넣은 품목을 카테고리별로 알아서 묶어 주고, 장소 알림을 걸면 마트에 도착했을 때 알려 줘요.
@@ -527,7 +529,7 @@ A. 빠르게 한곳에 넣을 수 있는지(수집), 할 일을 쪼갤 수 있�
 ### Apple 미리 알림에서 Aria로 할 일 옮겨 오는 법
 
 - URL: https://letsaria.com/ko/guide/import-apple-reminders/
-- 마지막 확인 2026-10-22 · Aria 1.1.6 기준 · 립슨 작성
+- 수정일 2027-01-02 · Aria를 만든 립슨 작성
 
 
 핵심 답 Aria 설정 › 연결 › 가져오기에서 ‘Apple 미리 알림 가져오기’를 누르고 목록을 고르면, AI가 카테고리·마감·반복을 정리해 미리보기로 보여 줘요. 고른 것만 할 일로 가져오고, 미리 알림은 읽기만 해서 지우거나 바꾸지 않아요.
@@ -536,7 +538,7 @@ A. 빠르게 한곳에 넣을 수 있는지(수집), 할 일을 쪼갤 수 있�
 ### 아이패드 플래너 앱 추천 — 손글씨형 vs 할 일·캘린더형
 
 - URL: https://letsaria.com/ko/guide/ipad-planner-app/
-- 마지막 확인 2026-10-22 · Aria 1.1.6 기준 · 립슨 작성
+- 수정일 2027-01-02 · Aria를 만든 립슨 작성
 
 
 핵심 답 펜으로 쓰는 맛과 꾸미기가 중요하면 노트 앱에 PDF 플래너 양식을, 알림·반복·기기 동기화가 중요하면 할 일·캘린더형 앱을 고르세요. 아이패드에서 한 주를 크게 계획하고 알림은 아이폰으로 받는 ‘섞어 쓰기’도 많이 써요.
@@ -554,13 +556,13 @@ A. PDF 양식에 손으로 쓴 일정은 그 자체로 알림이 울리지 않�
 A. Aria 기록은 두 기기 모두 같은 Apple 계정으로 로그인해야 이어져요. 기기 캘린더 일정은 각 기기의 캘린더 계정 설정을 따르니, 그 기기에서도 iCloud·Google 계정 캘린더가 켜져 있는지 확인하세요.
 
 
-### 아이폰 일정 관리 앱 추천 7가지 비교 (2026년 10월)
+### 아이폰 일정 관리 앱 추천 7가지 비교 (2027년)
 
 - URL: https://letsaria.com/ko/guide/iphone-calendar-app/
-- 마지막 확인 2026-12-23 · Aria 1.1.6 기준 · 립슨 작성
+- 수정일 2027-01-02 · Aria를 만든 립슨 작성
 
 
-핵심 답 아이폰 일정 관리는 기본 앱인 캘린더·미리 알림으로 시작하고, 필요에 따라 자연어 입력(Fantastical·Todoist), 할 일 목록 중심(TickTick·Todoist·Things 3), 말 한마디로 할 일과 일정을 함께 정리하는 AI 비서(Aria) 가운데서 고르면 돼요. 아래 표는 2026년 10월 17일 한국 App Store 정보를 기준으로 정리했어요.
+핵심 답 아이폰 일정 관리는 기본 앱인 캘린더·미리 알림으로 시작하고, 필요에 따라 자연어 입력(Fantastical·Todoist), 할 일 목록 중심(TickTick·Todoist·Things 3), 말 한마디로 할 일과 일정을 함께 정리하는 AI 비서(Aria) 가운데서 고르면 돼요. 가격과 지원 기기는 아래 표의 조사 시점을 함께 확인하세요.
 
 
 ### 아이폰 캘린더 공유하는 법 — 가족·연인·갤럭시 사용자와 일정 같이 보기
@@ -587,7 +589,7 @@ A. 공유한 사람은 ‘캘린더’ › 그 캘린더의 ⓘ › 사람 이�
 ### 아이폰 디데이 위젯 만드는 법 — 시험·기념일·마감 D-day
 
 - URL: https://letsaria.com/ko/guide/iphone-dday-widget/
-- 마지막 확인 2026-10-22 · Aria 1.1.6 기준 · 단추 이름은 2027-01-01에 1.3.6 기준으로 확인 · 립슨 작성
+- 수정일 2027-01-02 · Aria를 만든 립슨 작성
 
 
 핵심 답 아이폰 홈 화면·잠금 화면에 디데이를 띄우려면 디데이를 지원하는 앱에서 날짜를 만들고 그 앱의 위젯을 놓으면 돼요. Aria에서는 대시보드의 디데이 칸에서 ＋를 누르거나 채팅에 ‘수능 11월 19일 디데이’처럼 말해 만들고, 기념일은 세는 법을 ‘함께한 날’로 고르면 시작일을 1일로 세요.
@@ -598,7 +600,7 @@ A. ‘D-’는 오늘을 빼고 그날까지 남은 날수예요. 그래서 내�
 
 
 **Q. 커플 100일은 어떻게 계산하나요?**  
-A. 시작한 날을 1일로 세면 100일은 시작일에서 99일 뒤예요. 예를 들어 2026년 7월 10일에 시작했다면 2026년 10월 17일이 100일이에요. Aria에서 세는 법을 ‘함께한 날’로 고르면 오늘이 며칠째인지와 다음 기념일까지 남은 날을 함께 보여 줘요.
+A. 시작한 날을 1일로 세면 100일은 시작일에서 99일 뒤예요. 예를 들어 2027년 7월 10일에 시작했다면 2027년 10월 17일이 100일이에요. Aria에서 세는 법을 ‘함께한 날’로 고르면 오늘이 며칠째인지와 다음 기념일까지 남은 날을 함께 보여 줘요.
 
 
 **Q. 디데이 위젯이 안 될 때는?**  
@@ -608,22 +610,26 @@ A. 위젯 목록에 Aria가 없으면 앱을 한 번 열고 다시 찾아보세�
 ### 아이폰 미리 알림 사용법 — 깃발·태그·스마트 목록·위치 알림까지
 
 - URL: https://letsaria.com/ko/guide/iphone-reminders-guide/
-- 마지막 확인 2026-10-22 · Aria 1.1.6 기준 · 립슨 작성
+- 수정일 2027-01-02 · Aria를 만든 립슨 작성
 
 
 핵심 답 미리 알림은 목록을 만들고, 할 일을 넣고, 세부사항(날짜·시간·위치·태그·깃발·우선순위)을 붙이는 순서로 쓰면 돼요. 깃발은 ‘중요 표시’라 ‘깃발 표시됨’ 목록에 모이고, 태그와 사용자 설정 스마트 목록을 쓰면 여러 목록의 할 일을 조건별로 모아 볼 수 있어요.
 
-
-**Q. 미리 알림 깃발은 무슨 뜻인가요?**  
+**Q. 미리 알림 깃발은 무슨 뜻인가요?**
 A. ‘중요하다’는 표시예요. 깃발을 단 항목은 어느 목록에 있든 ‘깃발 표시됨’ 스마트 목록에 모여요. 낮음·중간·높음 단계가 있는 우선순위와 달리 깃발은 켜고 끄기만 있어요.
 
-
-**Q. 미리 알림 소리를 바꿀 수 있나요?**  
+**Q. 미리 알림 소리를 바꿀 수 있나요?**
 A. 아이폰 설정 앱 › 사운드 및 햅틱 › ‘미리 알림 경고’에서 바꿀 수 있어요. 무음 모드나 집중 모드에서는 이 소리도 그 설정을 따라요.
 
-
-**Q. 미리 알림이 캘린더에 보이나요?**  
+**Q. 미리 알림이 캘린더에 보이나요?**
 A. 네. 날짜가 있는 미리 알림은 캘린더 앱에서도 보고 만들고 완료할 수 있어요. 켜는 순서와 안 보일 때 볼 곳은 캘린더에서 미리 알림 보기에 있어요. 캘린더와 할 일을 한 화면에서 시간표로 다루고 싶다면 할 일 앱도 함께 보세요.
+
+**Q. 매주 화요일 장보기 알림은 어디서 설정하나요?**
+A. 미리 알림의 세부사항에서 첫 화요일과 시간을 고른 뒤 반복을 매주로 설정하세요. 일회성 품목은 따로 적어 두세요.
+
+**Q. 항목은 있는데 알림 소리가 안 나면 어떻게 하나요?**
+A. 시간이 지정됐는지 먼저 확인하세요. 설정의 알림에서 미리 알림의 알림 허용과 사운드를 살피고, 집중 모드가 켜져 있는지도 확인하세요.
+
 
 
 ### 아이폰 할 일 알림, Aria로 놓치지 않게 맞추기
@@ -647,22 +653,20 @@ A. 네. 날짜가 있는 미리 알림은 캘린더 앱에서도 보고 만들�
 ### 맥 할 일 앱 추천 — 맥북 메뉴 막대·위젯으로 쓰는 투두리스트
 
 - URL: https://letsaria.com/ko/guide/mac-todo-app/
-- 마지막 확인 2026-10-22 · Aria 1.1.6 기준 · 립슨 작성
+- 수정일 2027-01-02 · Aria를 만든 립슨 작성
 
 
 핵심 답 맥에서는 ‘일하던 창에서 바로 넣을 수 있나’와 ‘아이폰과 같은 기록인가’를 먼저 보세요. 미리 알림·Things 3·Todoist·TickTick 모두 맥 앱이 있고, Aria는 메뉴 막대에서 대화창을 열어 한 문장으로 할 일을 넣을 수 있으며 Apple로 로그인하면 아이폰과 같은 기록으로 이어져요.
 
-
-**Q. 맥북 바탕화면에 할 일을 띄울 수 있나요?**  
+**Q. 맥북 바탕화면에 할 일을 띄울 수 있나요?**
 A. 네. 바탕화면 빈 곳을 Control-클릭하고 ‘위젯 편집’에서 할 일 앱 위젯을 놓으면 돼요. Aria는 오늘 할 일과 마감을, Things 3와 미리 알림도 위젯으로 목록을 보여 준다고 소개해요.
 
+**Q. 맥 앱은 따로 사야 하나요?**
+A. 앱마다 달라요. Things 3는 맥 앱을 따로 사요(2027-01-02 한국 Mac App Store ￦77,000). Todoist·TickTick·Aria 맥 앱은 무료로 받고, 유료 구독은 필요할 때 따로 골라요.
 
-**Q. 맥 앱은 따로 사야 하나요?**  
-A. 앱마다 달라요. Things 3는 맥 앱을 따로 사요(2026-10-17 한국 Mac App Store ￦77,000). Todoist·TickTick·Aria 맥 앱은 무료로 받고, 유료 구독은 필요할 때 따로 골라요.
-
-
-**Q. 아이폰에 쓴 할 일이 맥에 안 보이면?**  
+**Q. 아이폰에 쓴 할 일이 맥에 안 보이면?**
 A. 두 기기가 같은 계정으로 로그인돼 있는지부터 보세요. Aria는 두 기기 모두 같은 Apple 계정으로 ‘Apple로 로그인’하고 설정에 ‘동기화됨’이 보여야 해요.
+
 
 
 ### 회의·강의 녹음 요약, Aria로 받아쓰고 할 일까지
@@ -707,14 +711,14 @@ A. 돼요. 종이에 순서를 적어 눈에 띄는 곳에 붙이고, 끝낸 날
 ### 노션 캘린더 대안 — 노션 없이 할 일과 일정을 한 화면에
 
 - URL: https://letsaria.com/ko/guide/notion-calendar-alternative/
-- 마지막 확인 2026-10-22 · Aria 1.1.6 기준 · 단추 이름은 2027-01-01에 1.3.6 기준으로 확인 · 립슨 작성
+- 수정일 2027-01-02 · Aria를 만든 립슨 작성
 
 
 핵심 답 Notion 캘린더는 Google 캘린더·iCloud 캘린더 일정과 노션 데이터베이스를 한 화면에 잇는 데 강해요. 노션을 계속 쓴다면 그대로 두는 편이 낫고, 노션을 줄이면서 아이폰에서 할 일까지 빠르게 넣고 싶다면 기기 캘린더 일정을 함께 보며 할 일을 시간에 끌어 놓는 앱이 대안이에요. Aria는 노션과 직접 연동되지 않아요.
 
 
 **Q. 노션 캘린더는 아이폰에서 쓸 수 있나요?**  
-A. 네. 한국 App Store에 ‘Notion 캘린더’ iPhone·iPad 앱이 무료로 올라와 있어요(2026년 10월 기준). 공식 페이지는 macOS·Windows·Android 앱도 안내해요.
+A. 네. 한국 App Store에 ‘Notion 캘린더’ iPhone·iPad 앱이 무료로 올라와 있어요. 공식 페이지는 macOS·Windows·Android 앱도 안내해요.
 
 
 **Q. 노션 캘린더는 무료인가요?**  
@@ -821,7 +825,7 @@ A. 팀에서는 마감과 영향을 누가 판단하는지가 먼저예요. 요�
 ### 아이폰 미리 알림 vs 할 일 앱 — 기본 앱으로 충분할 때, 바꿔야 할 때
 
 - URL: https://letsaria.com/ko/guide/reminders-vs-todo-app/
-- 마지막 확인 2026-12-23 · Aria 1.1.6 기준 · 립슨 작성
+- 수정일 2027-01-02 · Aria를 만든 립슨 작성
 
 
 핵심 답 할 일이 많지 않고 애플 기기만 쓴다면 미리 알림으로 충분해요. 밀린 일을 한 번에 다시 정하거나, 할 일을 시간표에 끌어 놓거나, 말·사진에서 할 일을 뽑고 싶어질 때부터 전용 할 일 앱이 편해져요. Aria로 옮겨도 미리 알림 원본은 그대로 남아요.
@@ -902,14 +906,14 @@ A. 이 글의 1·3·7일은 많이 쓰는 예시예요. 과목과 시험까지 �
 ### 틱틱(TickTick) 대안 — 떠나는 이유별로 고르는 할 일 앱
 
 - URL: https://letsaria.com/ko/guide/ticktick-alternative/
-- 마지막 확인 2026-12-23 · Aria 1.1.6 기준 · 단추 이름은 2027-01-01에 1.3.6 기준으로 확인 · 립슨 작성
+- 수정일 2027-01-02 · Aria를 만든 립슨 작성
 
 
 핵심 답 틱틱을 떠나는 이유가 ‘기능이 많아서’라면 단순한 미리 알림·Things 3, ‘입력이 번거로워서’라면 한 문장으로 넣는 AI 비서형, ‘윈도우 PC에서도 써야 해서’라면 Todoist가 후보예요. 뽀모도로·습관 기록·여러 운영체제 지원이 꼭 필요하다면 틱틱을 계속 쓰는 편이 나을 수 있어요.
 
 
 **Q. 틱틱 무료와 유료는 무엇이 다른가요?**  
-A. 2026년 10월 한국 App Store 설명에는 캘린더 보기, 할 일마다 다섯 개의 알람, Siri로 할 일 추가, 스마트 리스트, 다른 캘린더 구독 등이 Pro 기능으로 적혀 있어요. 가격과 정확한 범위는 TickTick 앱에서 확인하세요.
+A. 한국 App Store 설명에는 모든 캘린더 보기, 할 일당 최대 5개 알림, 사용자 지정 스마트 목록, 캘린더 구독 등이 Premium 기능으로 적혀 있어요. 가격과 정확한 범위는 TickTick 앱에서 확인하세요.
 
 
 **Q. 틱틱 뽀모도로 대신 쓸 방법은?**  
@@ -944,14 +948,14 @@ A. 돼요. 세로 시간 칸이 있는 플래너에 형광펜으로 블록을 �
 ### 할 일 앱 추천 — 무료 투두리스트 앱 7가지, 기기·목적별로 고르기
 
 - URL: https://letsaria.com/ko/guide/todo-app-recommend/
-- 마지막 확인 2026-12-23 · Aria 1.1.6 기준 · 단추 이름은 2027-01-01에 1.3.6 기준으로 확인 · 립슨 작성
+- 수정일 2027-01-02 · Aria를 만든 립슨 작성
 
 
 핵심 답 애플 기기만 쓰고 가볍게 시작하려면 기본 앱인 미리 알림, 윈도우 PC나 안드로이드 폰도 함께 쓰면 Google Tasks·Todoist·TickTick처럼 여러 운영체제에서 되는 앱이 맞아요. 말 한 문장을 할 일과 일정으로 나눠 담길 원하면 Aria 같은 AI 비서형을 보세요. 고를 때는 쓰는 기기, 무료 범위, 넣는 방식 세 가지를 먼저 보면 돼요.
 
 
 **Q. 무료로 쓸 수 있는 투두리스트 앱은 무엇이 있나요?**  
-A. 이 글의 7개 앱은 모두 무료로 받을 수 있어요(미리 알림은 아이폰 기본 앱). Todoist·TickTick·Aria는 무료로 쓰다가 구독으로 기능을 더하는 방식이고, Microsoft To Do는 App Store 설명에 모든 기기에서 무료로 쓸 수 있다고 적혀 있어요(2026년 10월 기준). 다만 Microsoft To Do 앱은 2027년 6월 30일에 끝나요.
+A. 이 글의 7개 앱은 모두 무료로 받을 수 있어요(미리 알림은 아이폰 기본 앱). Todoist·TickTick·Aria는 무료로 쓰다가 구독으로 기능을 더하는 방식이고, Microsoft To Do는 App Store 설명에 모든 기기에서 무료로 쓸 수 있다고 적혀 있어요. 다만 Microsoft To Do 앱은 2027년 6월 30일에 끝나요.
 
 
 **Q. 할 일 앱과 캘린더 앱은 따로 써야 하나요?**  
@@ -965,10 +969,14 @@ A. 윈도우 앱이 있는 TickTick이나, 브라우저로 쓸 수 있는 Todois
 ### 아이폰 할 일 앱으로 Aria 쓰기 — 투두리스트 기능 정리
 
 - URL: https://letsaria.com/ko/guide/todo-list-app/
-- 마지막 확인 2026-10-22 · Aria 1.1.6 기준 · 단추 이름은 2027-01-01에 1.3.6 기준으로 확인 · 립슨 작성
+- 수정일 2027-01-02 · Aria를 만든 립슨 작성
 
 
 핵심 답 Aria는 오늘·예정·언젠가·수신함 네 목록으로 할 일을 나누고, 반복·하위 할 일·카테고리를 지원하는 아이폰 할 일 앱이에요. 말로 담은 할 일도 같은 목록에 들어가고, 목록·반복·하위 할 일 같은 기본 기능은 무료예요.
+
+**Q. 마감이 없는 할 일에도 알림을 붙일까요?**
+A. 하루에 한 번 목록을 볼 시각부터 정해 보세요. 그때까지 기다릴 수 없는 일에만 별도 알림을 붙이면 돼요.
+
 
 
 ### 투두리스트 작성법 — 끝까지 지우게 되는 할 일 목록 쓰는 규칙
@@ -995,14 +1003,14 @@ A. 여러 사람이 진행 상황을 함께 보는 일이라면 표가 편해요
 ### 투두이스트(Todoist) 대안 — 내 쓰는 방식에 맞는 할 일 앱 찾기
 
 - URL: https://letsaria.com/ko/guide/todoist-alternative/
-- 마지막 확인 2026-10-22 · Aria 1.1.6 기준 · 립슨 작성
+- 수정일 2027-01-02 · Aria를 만든 립슨 작성
 
 
 핵심 답 Todoist는 프로젝트·라벨로 일을 쌓아 가는 데 강해서, 개인 할 일을 하루 단위로만 챙기려는 사람에겐 구조가 무겁게 느껴질 수 있어요. 애플 기기만 쓰면 미리 알림·Things 3, 윈도우 PC도 함께 쓰면 TickTick, 입력부터 줄이고 싶다면 말로 넣는 AI 비서형이 대안이에요. 팀 협업이 중심이라면 Todoist를 계속 쓰는 편이 맞아요.
 
 
 **Q. Todoist 무료 플랜에서 알림이 되나요?**  
-A. 2026년 10월 Todoist 공식 요금제 페이지를 보면 무료 ‘비기너’에 작업 미리 알림이 들어 있고, ‘프로’에는 사용자 정의 작업 미리 알림이 따로 적혀 있어요. 바뀔 수 있으니 가입 전에 요금제 페이지를 확인하세요.
+A. Todoist 공식 요금제 페이지를 보면 무료 ‘비기너’에 작업 미리 알림이 들어 있고, ‘프로’에는 사용자 정의 작업 미리 알림이 따로 적혀 있어요. 바뀔 수 있으니 가입 전에 요금제 페이지를 확인하세요.
 
 
 **Q. Todoist처럼 자연어로 입력되는 앱은?**  
@@ -1721,22 +1729,23 @@ A. 공식 연결이 있으면 그쪽을 쓰세요. Things는 자료를 직접 �
 ### 아이폰 캘린더에서 미리 알림도 같이 보려면?
 
 - URL: https://letsaria.com/ko/guide/reminders-in-calendar-app/
-- 마지막 확인 2026-12-28 · Aria 1.3.2(iPhone · iPad) 기준 · 립슨 작성
+- 수정일 2027-01-02 · Aria를 만든 립슨 작성
 
 
 핵심 답 캘린더 앱에서 화면 아래 ‘캘린더’ 버튼을 누르고 ‘예정된 미리 알림’을 고르면 돼요. iOS 18부터 되고, 날짜를 정한 미리 알림이 일정 옆에 나와요. 날짜가 없는 할 일은 미리 알림 앱에서 봐요.
 
-
-**Q. 캘린더에서 미리 알림을 숨기면 지워져요?**  
+**Q. 캘린더에서 미리 알림을 숨기면 지워져요?**
 A. 아니요. ‘예정된 미리 알림’을 해제하면 캘린더에서만 안 보여요. 미리 알림 앱에는 그대로 있어요. 다만 캘린더에서 ‘미리 알림 삭제’를 누르면 진짜로 지워져요.
 
-
-**Q. Mac 캘린더에서도 미리 알림을 볼 수 있어요?**  
+**Q. Mac 캘린더에서도 미리 알림을 볼 수 있어요?**
 A. 돼요. Mac 캘린더 앱의 왼쪽 캘린더 목록에서 ‘예정된 미리 알림’을 골라요. 목록이 안 보이면 메뉴에서 보기 › 캘린더 목록 보기를 눌러요.
 
-
-**Q. 미리 알림을 캘린더 일정으로 바꿔야 해요?**  
+**Q. 미리 알림을 캘린더 일정으로 바꿔야 해요?**
 A. 바꾸지 않아도 돼요. 누구를 만나거나 어디에 있어야 하면 일정, 끝냈다고 표시할 일이면 미리 알림이 맞아요. 둘은 한 화면에 함께 보여요.
+
+**Q. 날짜만 지정한 미리 알림은 어디에 보이나요?**
+A. 해당 날짜의 종일 영역부터 보세요. 시간표 안에서 보고 싶으면 세부사항에 시각을 지정하세요.
+
 
 
 ### 캘린더, 할 일, 루틴, 알람 중 어디에 적어야 해요?
@@ -2489,35 +2498,36 @@ Key answer Open the Aria chat and say or type one sentence. The AI splits it int
 ### ADHD To-Do List Tips: Set Up Your Phone to Remember and Start Tasks
 
 - URL: https://letsaria.com/en/guide/adhd-todo/
-- Last checked 2026-10-17 · Aria 1.1.4 · Start Focus and other button names checked in 1.3.6 on 2027-01-01 · Written by LIPSON
+- Updated 2027-01-02 · By LIPSON, the maker of Aria
 
 
 Key answer When tasks slip through, four things can help: capture a thought the moment it appears, use loud alerts for a few must-do items, split big tasks so only the first step shows, and make time visible. Pick a to-do app by how easily it lets you set up these four.
 
-
-**Q. What is the best planner app for ADHD?**  
+**Q. What is the best planner app for ADHD?**
 A. It depends on the person, so no single app fits everyone. Try each item on the checklist above (fast capture, strong alerts, task splitting, visible time, catching up on overdue tasks) for a week and keep what works for you.
 
-
-**Q. Do too many notifications make me ignore them?**  
+**Q. Do too many notifications make me ignore them?**
 A. They can. Instead of putting an alert on every task, give a strong alarm to only the few that truly must happen, and check the rest in a morning briefing or on a widget.
 
-
-**Q. Is an app enough?**  
+**Q. Is an app enough?**
 A. An app is only a tool for remembering. It does not replace a diagnosis or treatment. If trouble with focus or daily routines keeps affecting your life, talk to a doctor or a mental health professional. Your local health authority or national health service website also has reliable general information.
+
+**Q. Should I move every overdue task to today?**
+A. Pick the one item with a real consequence today. Give the others a review date or leave them off today’s list until you have time.
+
 
 
 ### AI Assistant Apps Compared: General Chatbots, Device Assistants and Planner Assistants
 
 - URL: https://letsaria.com/en/guide/ai-assistant-app/
-- Last checked 2026-12-23 · Based on Aria 1.1.4 · Button names checked in 1.3.6 on 2027-01-01 · Written by LIPSON, the maker of Aria
+- Updated 2027-01-02 · By LIPSON, the maker of Aria
 
 
 Key answer AI assistant apps fall into three groups: general chatbots that answer almost anything (ChatGPT, Gemini, Claude), device assistants tied to your phone’s own apps (Siri), and planner assistants that turn what you say into tasks and calendar events (Aria). If you only need answers, a chatbot is enough. If what you say has to end up as a reminder and a calendar event, a planner assistant fits better. Before you start, check where your history is kept.
 
 
 **Q. Is there a free AI assistant app?**  
-A. Yes. ChatGPT, Gemini, Claude and Aria are all free to download from the US App Store (checked October 17, 2026). What the free tier covers differs by service, and heavy use may need a paid plan. In Aria, AI is free up to a weekly usage limit.
+A. Yes. ChatGPT, Gemini, Claude and Aria are all free to download from the US App Store (checked January 2, 2027). What the free tier covers differs by service, and heavy use may need a paid plan. In Aria, AI is free up to a weekly usage limit.
 
 
 **Q. Does an AI assistant use my chats for training?**  
@@ -2531,7 +2541,7 @@ A. Siri is the assistant built into iPhone, so it connects directly to built-in 
 ### AI Schedule Assistant App: How Aria Organizes Your Day
 
 - URL: https://letsaria.com/en/guide/ai-schedule-assistant/
-- Last checked 2026-12-23 · Based on Aria 1.1.4 · Start Focus and other button names checked in 1.3.6 on 2027-01-01 · Written by LIPSON, the maker of Aria.
+- Updated 2027-01-02 · By LIPSON, the maker of Aria
 
 
 Key answer Aria is an AI schedule assistant that turns one spoken or typed sentence into tasks and events. In the morning it briefs you in two or three sentences on what matters today, and in the evening it helps you move what is left to tomorrow. Basics like tasks and calendar are free, and AI is free up to a weekly usage limit.
@@ -2558,31 +2568,32 @@ A. No. The watch uses the records of Aria on your paired iPhone, so there is no 
 A. In the Apple Watch app on your iPhone, My Watch, check that Aria is installed, open Aria on the watch once, then look again. Available complication slots can differ by watch face.
 
 
-### How to Manage To-Dos on Apple Watch: Reminders, Siri and Complications
+### Apple Watch Reminders: Add Tasks with Siri and Fix Alerts
 
 - URL: https://letsaria.com/en/guide/apple-watch-reminders/
-- Last checked 2026-10-17 · Based on Aria 1.1.4 · By LIPSON
+- Updated 2027-01-02 · By LIPSON, the maker of Aria
 
 
 Key answer On Apple Watch, open a list in the Reminders app and tap the circle next to an item to finish it. Add new to-dos with Add Reminder at the bottom of a list, or with Siri. Touch and hold the watch face, tap Edit, and change a complication to open Reminders right from your wrist. Notifications from your iPhone to-do app follow your iPhone settings by default, so they reach your watch too.
 
-
-**Q. Can I choose a Reminders list on Apple Watch?**  
+**Q. Can I choose a Reminders list on Apple Watch?**
 A. Yes. Open the Reminders app on the watch to see your lists, then tap one to open it. You can also tell Siri the list name to add an item straight to it.
 
-
-**Q. Can I add a to-do from the watch alone?**  
+**Q. Can I add a to-do from the watch alone?**
 A. Yes. Use Add Reminder in the Reminders app or Siri. With iCloud Reminders, the item also appears on the iPhone and other devices signed in to the same Apple Account.
 
-
-**Q. Do other iPhone to-do apps send alerts to my watch?**  
+**Q. Do other iPhone to-do apps send alerts to my watch?**
 A. Yes. By default, watch app notifications follow your iPhone settings, so a to-do app without a watch app can still alert you. To change it per app, use the Apple Watch app on your iPhone › My Watch › Notifications.
 
+**Q. Why does my iPhone get the reminder but my Apple Watch stays silent?**
+A. An unlocked iPhone normally receives the alert. Try again with the phone locked and the watch unlocked, connected and on your wrist.
 
-### Best To-Do Apps for Apple Watch (October 2026)
+
+
+### Best To-Do Apps for Apple Watch (2027)
 
 - URL: https://letsaria.com/en/guide/apple-watch-todo-app/
-- Last checked 2026-10-17 · Based on Aria 1.1.4 · Written by LIPSON, the maker of Aria.
+- Updated 2027-01-02 · By LIPSON, the maker of Aria
 
 
 Key answer To see and check off tasks on your Apple Watch, pick a to-do app that has a watch app and runs alongside your iPhone app. We listed apps whose US App Store listing shows Apple Watch support: Apple Reminders and Calendar, Todoist, TickTick, Things 3, Fantastical and Aria.
@@ -2642,22 +2653,23 @@ A. On iPad, sign in with the same Apple Account and Aria uses the same records a
 ### Eisenhower Matrix Explained: Urgent vs. Important, with 16 Examples and App Setup
 
 - URL: https://letsaria.com/en/guide/eisenhower-matrix/
-- Last checked 2026-10-17 · Aria 1.1.4 · Written by LIPSON
+- Updated 2027-01-02 · By LIPSON, the maker of Aria
 
 
 Key answer The Eisenhower matrix sorts tasks with two questions, is it urgent and is it important, into four boxes: do now, schedule, reduce or delegate, and delete. The easiest box to neglect is important but not urgent, so put those tasks on your calendar first.
 
-
-**Q. Do I need a spreadsheet or Notion template?**  
+**Q. Do I need a spreadsheet or Notion template?**
 A. A cross drawn on paper is enough the first couple of times. Templates make the boxes look neat, but if you do not move the sorted tasks into dates and reminders, the list tends to stay on the page. If you already use a to-do app, moving things straight into its lists and calendar, as in the table above, is less work.
 
-
-**Q. What if everything is urgent and important?**  
+**Q. What if everything is urgent and important?**
 A. If more than five tasks landed in box 1, your standard is too loose. Write one line for each: what actually happens if I do not do this today? Move the ones with weak answers down to box 2 or 3.
 
-
-**Q. What if I have nobody to delegate to in box 3?**  
+**Q. What if I have nobody to delegate to in box 3?**
 A. If you work alone or are a student, read delegate as reduce. Answer messages twice a day in a batch, ask for the agenda before a meeting, and ask when a request is really due to cut the time you spend.
+
+**Q. What goes in the delegate box if I work alone?**
+A. Reduce the scope or batch low-impact requests. For example, answer routine scheduling messages together at 4 pm.
+
 
 
 ### Aria FAQ: Pricing, Devices, Privacy, Notifications and Integrations
@@ -2749,25 +2761,32 @@ A. Yes. Today’s tasks, routines, D-day and monthly calendar widgets can go on 
 A. The Support page explains how. Including your device type, OS version and app version (Settings › Info › Version) helps us check faster.
 
 
-### How to Add Google Calendar to iPhone (and Fix It When It Won’t Sync)
+### Google Calendar on iPhone: Set Up Sync and Fix Missing Events
 
 - URL: https://letsaria.com/en/guide/google-calendar-iphone/
-- Last checked 2026-10-17 · Based on Aria 1.1.4 · Written by LIPSON, the maker of Aria.
+- Updated 2027-01-02 · By LIPSON, the maker of Aria
 
 
 Key answer Go to Settings, Apps, Calendar, Calendar Accounts, Add Account, Google, sign in, and turn on Calendars. Your Google events then show in the built-in Calendar app, and other apps that read the device calendar (such as Aria) see them too. If only some calendars are missing, first check that they are ticked in the Calendar app’s calendar list.
 
+**Q. Why can’t my iPhone connect to my calendar account?**
+A. Confirm you can sign in to the intended Google account in a browser. Complete any verification prompts on the phone. A work or school account may require administrator approval.
 
-**Q. Why can’t my iPhone connect to my calendar account?**  
-A. It is usually a sign-in or network problem. Check your internet connection and password again, and if you use 2-step verification, follow the prompts all the way through. Google’s help says that on devices that are not on the latest operating system, 2-step verification needs an app password. If it still fails, remove the account and add it again.
-
-
-**Q. How do I add a Google Calendar widget on iPhone?**  
+**Q. How do I add a Google Calendar widget on iPhone?**
 A. Touch and hold an empty spot on the Home Screen, tap Edit, then Add Widget, pick Calendar (the built-in app) or Google Calendar, and choose a size. The built-in Calendar widget also shows connected Google events.
 
-
-**Q. Can I sync iPhone Reminders with Google Calendar?**  
+**Q. Can I sync iPhone Reminders with Google Calendar?**
 A. Reminders sync between Apple devices through iCloud and do not flow straight into Google Calendar. Google’s to-dos are managed separately in the Google Calendar app’s tasks or in Google Tasks.
+
+**Q. Does installing Google Calendar automatically add it to Apple Calendar?**
+A. No. Add the Google account in iPhone Calendar Accounts and turn on Calendars. Check the account list even if Gmail already works.
+
+**Q. Why is my shared Google calendar missing on iPhone?**
+A. Accept the invitation with the intended account. Confirm the calendar appears on the web, then select it in the Calendars list on iPhone.
+
+**Q. Will switching the default calendar move old iCloud events to Google?**
+A. No. It changes the suggested destination for new events. Open an older event to check which calendar owns it.
+
 
 
 ### Best Way to Use a Grocery List App on iPhone: Auto-Sort and Store Arrival Alerts
@@ -2815,7 +2834,7 @@ A. Look for three things: a fast single place to capture (capture), a way to bre
 ### How to Move Apple Reminders into Aria
 
 - URL: https://letsaria.com/en/guide/import-apple-reminders/
-- Last checked 2026-10-17 · Based on Aria 1.1.4 · Written by LIPSON, the maker of Aria.
+- Updated 2027-01-02 · By LIPSON, the maker of Aria
 
 
 Key answer In Aria, go to Settings, Connections, Import, tap Import Apple Reminders, and pick your lists. The AI sorts categories, due dates and repeats into a preview, and only the items you choose are imported as tasks. Aria only reads Reminders, so nothing is deleted or changed there.
@@ -2824,7 +2843,7 @@ Key answer In Aria, go to Settings, Connections, Import, tap Import Apple Remind
 ### iPad Planner Apps: Handwritten Digital Planner vs. Task and Calendar App
 
 - URL: https://letsaria.com/en/guide/ipad-planner-app/
-- Last checked 2026-10-17 · Aria 1.1.4 · Written by LIPSON
+- Updated 2027-01-02 · By LIPSON, the maker of Aria
 
 
 Key answer If writing with a pen and decorating matter most, use a note-taking app with a PDF planner template. If alerts, repeating tasks and syncing across devices matter most, pick a task-and-calendar app. Many people mix the two: plan the week big on iPad and get alerts on iPhone.
@@ -2842,13 +2861,13 @@ A. Events you write by hand in a PDF template do not trigger alerts on their own
 A. Aria records need the same Apple account signed in on both devices. Device calendar events follow each device's calendar accounts, so check that your iCloud or Google calendar is turned on on that device too.
 
 
-### Best Calendar and Planner Apps for iPhone: 7 Compared (October 2026)
+### Best Calendar and Planner Apps for iPhone: 7 Compared (2027)
 
 - URL: https://letsaria.com/en/guide/iphone-calendar-app/
-- Last checked 2026-12-23 · Based on Aria 1.1.4 · Written by LIPSON, the maker of Aria
+- Updated 2027-01-02 · By LIPSON, the maker of Aria
 
 
-Key answer Start with the built-in Calendar and Reminders apps on iPhone, then choose by need: natural-language entry (Fantastical, Todoist), a to-do-list-first app (TickTick, Todoist, Things 3), or an AI assistant that files tasks and events from one spoken sentence (Aria). The table below uses US App Store details as of October 17, 2026.
+Key answer Start with the built-in Calendar and Reminders apps on iPhone, then choose by need: natural-language entry (Fantastical, Todoist), a to-do-list-first app (TickTick, Todoist, Things 3), or an AI assistant that files tasks and events from one spoken sentence (Aria). Download prices were checked on January 2, 2027.
 
 
 **Q. What is the best calendar app for iPhone?**  
@@ -2866,22 +2885,26 @@ A. Basics like tasks and calendar are free in Aria, and AI is free up to a weekl
 ### How to Share an iPhone Calendar with Family, a Partner or Android Users
 
 - URL: https://letsaria.com/en/guide/iphone-calendar-share/
-- Last checked 2026-10-17 · Based on Aria 1.1.4 · Written by LIPSON, the maker of Aria.
+- Updated 2027-01-02 · By LIPSON, the maker of Aria
 
 
-Key answer In the Calendar app, tap Calendars, tap the info (i) button beside the iCloud calendar you want to share, then Add Person to invite someone. If the other person does not use iCloud (for example, they have a Galaxy phone), share a Google calendar and add the same Google account to your iPhone instead.
+Key answer In the Calendar app, tap Calendars, tap the info (i) button beside the iCloud calendar you want to share, then Add Person to invite someone. If the other person does not use iCloud (for example, they have a Galaxy phone), invite their Google address to a shared calendar. Each person signs in with their own account.
 
-
-**Q. How do I share my iPhone calendar with someone on Google?**  
+**Q. How do I share my iPhone calendar with someone on Google?**
 A. Adding people to an iCloud calendar is for iCloud users. To work with someone on Google, create the events in a Google calendar and share it, then add that Google account to your iPhone so it also shows in the iPhone Calendar app. If they only need to view, you can send an iCloud public calendar link instead.
 
-
-**Q. Can the people I share with edit events?**  
+**Q. Can the people I share with edit events?**
 A. On an iCloud calendar, you have to turn on Allow Editing for each person. On Google Calendar, you need to give them “Make changes” permission or higher. A calendar someone subscribed to by public link is view only.
 
-
-**Q. How do I delete a shared calendar or leave it?**  
+**Q. How do I delete a shared calendar or leave it?**
 A. As the owner, tap Calendars, the calendar’s info (i) button, the person’s name, then Delete to stop sharing with that one person. If you were invited, delete the calendar or unsubscribe from the bottom of the same info screen. Deleting an iCloud calendar itself also deletes the events in it, so be careful.
+
+**Q. Can I share an iCloud calendar without letting someone edit it?**
+A. Yes. Open Calendars, tap the info button beside the shared calendar, select the person and turn off Allow Editing.
+
+**Q. Why can my partner see old events but not the one I just added?**
+A. Open the new event and check its Calendar field. A personal calendar can appear next to a shared one on your phone. Only events saved to the shared calendar are visible to its members.
+
 
 
 ### How to Make an iPhone Countdown Widget for Exams, Anniversaries and Deadlines
@@ -2947,22 +2970,20 @@ Key answer Touch and hold an empty spot on the Home Screen, tap Edit, then Add W
 ### Best To-Do List Apps for Mac: Menu Bar, Widgets and iPhone Sync Compared
 
 - URL: https://letsaria.com/en/guide/mac-todo-app/
-- Last checked 2026-10-17 · Based on Aria 1.1.4 · Written by LIPSON, the maker of Aria
+- Updated 2027-01-02 · By LIPSON, the maker of Aria
 
 
 Key answer On a Mac, check two things first: can you add a task without leaving the window you are working in, and is it the same data as on your iPhone? Reminders, Things 3, Todoist and TickTick all have Mac apps. Aria lets you open a chat from the menu bar and add tasks with one sentence, and signing in with Apple links it to the same records as your iPhone.
 
-
-**Q. Can I show my to-dos on my MacBook desktop?**  
+**Q. Can I show my to-dos on my MacBook desktop?**
 A. Yes. Control-click an empty spot on the desktop, choose Edit Widgets, and place a to-do app’s widget. Aria shows today’s tasks and deadlines, and the Things 3 and Reminders listings also mention widgets.
 
+**Q. Do I have to buy the Mac app separately?**
+A. It depends on the app. Things 3 is a separate Mac purchase ($49.99 on the US Mac App Store as of January 2, 2027). The Todoist, TickTick and Aria Mac apps are free to download, and you pick a paid subscription later if you need one.
 
-**Q. Do I have to buy the Mac app separately?**  
-A. It depends on the app. Things 3 is a separate Mac purchase ($49.99 on the US Mac App Store as of October 17, 2026). The Todoist, TickTick and Aria Mac apps are free to download, and you pick a paid subscription later if you need one.
-
-
-**Q. What if tasks I wrote on my iPhone do not show on my Mac?**  
+**Q. What if tasks I wrote on my iPhone do not show on my Mac?**
 A. First check that both devices are signed in with the same account. In Aria, sign in with Apple using the same Apple Account on both and make sure Settings shows Synced.
+
 
 
 ### Meeting and Lecture Recording Summaries: Transcribe and Pull Out To-Dos with Aria
@@ -3019,14 +3040,14 @@ A. Yes. Arrival and departure alerts only work with location permission for Aria
 ### Notion Calendar Alternatives: Tasks and Events on One Screen, Without Notion
 
 - URL: https://letsaria.com/en/guide/notion-calendar-alternative/
-- Last checked 2026-10-17 · Based on Aria 1.1.4 · Button names checked in 1.3.6 on 2027-01-01 · Written by LIPSON, the maker of Aria.
+- Updated 2027-01-02 · By LIPSON, the maker of Aria
 
 
 Key answer Notion Calendar is strongest at tying Google and iCloud calendar events to Notion databases. If you still live in Notion, keep it. If you are cutting back on Notion and want to add tasks quickly on iPhone, an alternative is an app that shows your device calendars and lets you drag tasks onto time slots. Aria does not connect to Notion directly.
 
 
 **Q. Can I use Notion Calendar on iPhone?**  
-A. Yes. Notion Calendar has an iPhone app that is free on the US App Store (as of October 2026). Notion’s official page also lists macOS, Windows and Android.
+A. Yes. Notion Calendar has an iPhone app that is free on the US App Store. Notion’s official page also lists macOS, Windows and Android.
 
 
 **Q. Is Notion Calendar free?**  
@@ -3133,7 +3154,7 @@ A. In a team, first decide who judges deadline and impact. Re-confirm the deadli
 ### iPhone Reminders vs. a To-Do App: When the Built-In App Is Enough, and When to Switch
 
 - URL: https://letsaria.com/en/guide/reminders-vs-todo-app/
-- Last checked 2026-12-23 · Based on Aria 1.1.4 · Written by LIPSON, the maker of Aria.
+- Updated 2027-01-02 · By LIPSON, the maker of Aria
 
 
 Key answer If you have a handful of tasks a day and only use Apple devices, Reminders is enough. A dedicated to-do app starts to help when you want to re-plan a pile of overdue tasks at once, drag tasks onto a schedule, or pull tasks out of speech and photos. If you move to Aria, your original Reminders stay untouched.
@@ -3214,14 +3235,14 @@ Key answer To use your Aria records on several devices, sign in with Apple using
 ### TickTick Alternatives for iPhone: Pick a To-Do App by Why You’re Leaving
 
 - URL: https://letsaria.com/en/guide/ticktick-alternative/
-- Last checked 2026-12-23 · Based on Aria 1.1.4 · Start Focus and other button names checked in 1.3.6 on 2027-01-01 · Written by LIPSON, the maker of Aria
+- Updated 2027-01-02 · By LIPSON, the maker of Aria
 
 
 Key answer If you are leaving TickTick because it has too many features, look at Reminders or Things 3. If typing tasks is a chore, look at an AI assistant that takes one sentence (Aria). If you also need Windows, look at Todoist. If you need a Pomodoro timer, a habit tracker or many operating systems, you may be better off staying with TickTick.
 
 
 **Q. What is the difference between TickTick free and paid?**  
-A. As of October 2026, the US App Store description lists features such as more lists and tasks, up to 5 reminders per task, calendar subscriptions, a grid view of the calendar and custom Smart Lists as Premium. Check the TickTick app for the exact price and scope.
+A. The US App Store listing describes more lists and tasks, up to 5 reminders per task, calendar subscriptions, full access to calendar views and custom Smart Lists as Premium. Check the TickTick app for the exact price and scope.
 
 
 **Q. What can I use instead of TickTick’s Pomodoro timer?**  
@@ -3256,14 +3277,14 @@ A. Yes. Shade blocks with a highlighter in a planner with vertical time slots an
 ### Best To-Do List Apps for iPhone: 6 Free Options Compared by Device and Purpose
 
 - URL: https://letsaria.com/en/guide/todo-app-recommend/
-- Last checked 2026-12-23 · Aria 1.1.4 · Button names checked in 1.3.6 on 2027-01-01 · Written by LIPSON
+- Updated 2027-01-02 · By LIPSON, the maker of Aria
 
 
 Key answer If you only use Apple devices and want something light, start with the built-in Reminders app. If you also use a Windows PC or an Android phone, choose a cross-platform app such as Google Tasks, Todoist or TickTick. If you want one spoken sentence split into tasks and events, look at an AI assistant app like Aria. Start by checking your devices, the free tier and how you add tasks.
 
 
 **Q. Which free to-do list apps are there?**  
-A. All six apps in this guide are free to download (Reminders is built into iPhone). Todoist, TickTick and Aria let you start free and add features with a subscription, and Microsoft To Do's App Store listing says it is free on all your devices (as of October 2026). The Microsoft To Do apps retire on June 30, 2027.
+A. All six apps in this guide are free to download (Reminders is built into iPhone). Todoist, TickTick and Aria let you start free and add features with a subscription, and Microsoft To Do's App Store listing says it is free on all your devices. The Microsoft To Do apps retire on June 30, 2027.
 
 
 **Q. Do I need separate task and calendar apps?**  
@@ -3277,22 +3298,23 @@ A. Look at TickTick, which has a Windows app, or Todoist or Google Tasks, which 
 ### To-Do List App for iPhone: Today, Upcoming, Repeats and Subtasks
 
 - URL: https://letsaria.com/en/guide/todo-list-app/
-- Last checked 2026-12-23 · Based on Aria 1.1.4 · Button names checked in 1.3.6 on 2027-01-01 · Written by LIPSON, the maker of Aria
+- Updated 2027-01-02 · By LIPSON, the maker of Aria
 
 
 Key answer Aria is an iPhone to-do list app that sorts tasks into four lists (Today, Upcoming, Someday and Inbox) and supports repeating tasks, subtasks and categories. Tasks you add by voice land in the same lists, and basics like lists, repeats and subtasks are free.
 
-
-**Q. Is Aria’s to-do list free?**  
+**Q. Is Aria’s to-do list free?**
 A. Yes. Basics like lists, repeats and subtasks are free in Aria. AI is free too, up to a weekly usage limit.
 
-
-**Q. Can I set a task to repeat?**  
+**Q. Can I set a task to repeat?**
 A. Yes. Aria supports repeating tasks, and a routine is a good fit for things you do every day.
 
-
-**Q. Can I move my existing reminders into Aria?**  
+**Q. Can I move my existing reminders into Aria?**
 A. Yes. Use Settings › Connections › Import › Import Apple Reminders. See Move tasks from Apple Reminders to Aria.
+
+**Q. Do I need an alert for every task without a deadline?**
+A. Try one daily review first. Reserve individual alerts for actions that cannot wait until the next review.
+
 
 
 ### How to Write a To-Do List You Will Actually Finish
@@ -3319,14 +3341,14 @@ A. A table is handy when several people track progress together. For your own da
 ### Todoist Alternatives: Find the To-Do App That Fits How You Work
 
 - URL: https://letsaria.com/en/guide/todoist-alternative/
-- Last checked 2026-10-17 · Aria 1.1.4 · Written by LIPSON
+- Updated 2027-01-02 · By LIPSON, the maker of Aria
 
 
 Key answer Todoist is strong at stacking work in projects and labels, so it can feel heavy if you just manage personal tasks day by day. If you use only Apple devices, look at Reminders or Things 3; if you also use a Windows PC, TickTick; and if you want to cut down on typing, an AI assistant you can talk to. If team collaboration is central, staying with Todoist is the better fit.
 
 
 **Q. Do reminders work on the Todoist free plan?**  
-A. On Todoist's official pricing page (October 2026), the free Beginner plan includes task reminders and Pro lists custom task reminders separately. This can change, so check the pricing page before signing up.
+A. On Todoist's official pricing page, the free Beginner plan includes task reminders and Pro lists custom task reminders separately. This can change, so check the pricing page before signing up.
 
 
 **Q. Which apps take natural-language input like Todoist?**  
@@ -4045,22 +4067,23 @@ A. Use the official one if there is one. Things warns that unofficial tools whic
 ### How do I show reminders in the iPhone Calendar app?
 
 - URL: https://letsaria.com/en/guide/reminders-in-calendar-app/
-- Last checked 2026-12-28 · Based on Aria 1.3.2 (iPhone and iPad) · Written by Lipson, the maker of Aria
+- Updated 2027-01-02 · By LIPSON, the maker of Aria
 
 
 Key answer Open Calendar, tap Calendars at the bottom of the screen, and select Scheduled Reminders. This works in iOS 18 and later, and shows reminders that have a date next to your events. Anything without a date stays in the Reminders app.
 
-
-**Q. If I hide reminders in Calendar, are they deleted?**  
+**Q. If I hide reminders in Calendar, are they deleted?**
 A. No. Deselecting Scheduled Reminders only takes them out of Calendar, and they stay in the Reminders app. Tapping Delete Reminder is different: that does delete it.
 
-
-**Q. Can I see reminders in Calendar on my Mac?**  
+**Q. Can I see reminders in Calendar on my Mac?**
 A. Yes. In Calendar on the Mac, select the Scheduled Reminders checkbox in the calendar list on the left. If you don’t see that list, choose View › Show Calendar List.
 
-
-**Q. Should I turn my reminders into events?**  
+**Q. Should I turn my reminders into events?**
 A. Usually not. Use an event when you have to be somewhere or meet someone, and a reminder when it’s something to check off. Calendar can show both side by side.
+
+**Q. Where does a reminder with a date but no time appear?**
+A. Check the all-day area for that date. Assign a time if you want it to appear alongside timed events.
+
 
 
 ### Calendar, to-do list, routine or alarm: where does each thing go?
