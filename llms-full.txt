@@ -1797,6 +1797,145 @@ A. 우체국의 주거이전 우편물 전송서비스를 신청하면 새 주�
 **Q. 아이 전학은 언제 준비해요?**  
 A. 날짜가 정해지면 지금 학교에 먼저 알려요. 초등학생은 전입신고를 할 때 주민센터에서 취학아동 전입통지서를 받아 새 학교에 내요. 중학생과 고등학생은 교육청에서 학교를 배정해요. 일반 고등학교는 학군이나 시·도가 바뀌는 이사일 때만 전학할 수 있어요.
 
+### 아이폰 할 일 앱 추천 2027, 출근길에 세 가지로 고르는 법
+
+- URL: https://letsaria.com/ko/guide/best-iphone-todo-app-2027/
+- 2027-01-02
+
+출근길에 할 일을 적고 점심에 찾고 퇴근 전에 고쳐 보세요. 미리 알림과 Aria 중 내 하루에 맞는 앱을 고르는 세 가지 실전 예시예요.
+
+### 무료 할 일 앱과 유료 앱, 구독 전에 일주일 기록해 볼 것
+
+- URL: https://letsaria.com/ko/guide/free-vs-paid-todo-app/
+- 2027-01-02
+
+무료 투두리스트로 충분할까요? 알림을 놓친 날과 AI 한도에 닿은 날을 구분해 Aria Pro 구독이 필요한지 판단해 보세요.
+
+### 아이폰 할 일 위젯, 잠금 화면과 홈 화면에 다르게 놓는 법
+
+- URL: https://letsaria.com/ko/guide/iphone-todo-widget-guide/
+- 2027-01-02
+
+잠금 화면에서는 어디까지 보여도 될까요? 아이폰 할 일 위젯을 출근 전 확인용과 집에서 체크할 목록으로 나누는 배치 예시예요.
+
+### 캘린더와 할 일을 한 화면에, 오후 3시 발표부터 거꾸로 계획하기
+
+- URL: https://letsaria.com/ko/guide/todo-and-calendar-in-one-app/
+- 2027-01-02
+
+오후 3시 발표에 준비 40분과 이동 20분이 필요하다면 언제 시작할까요? 아이폰 달력과 할 일을 겹치지 않게 배치하는 예시예요.
+
+### 반복 할 일과 루틴 자동 정리, 금요일 마감을 놓쳤을 때
+
+- URL: https://letsaria.com/ko/guide/recurring-tasks-routine-guide/
+- 2027-01-02
+
+매주 내는 보고서와 매일 하는 책상 정리를 다르게 관리하세요. 반복 설정 후 한 번 늦었을 때 다음 날짜와 습관 기록을 점검하는 법이에요.
+
+### 미룬 할 일 정리법, 늦은 약속을 다시 잡고 끝내는 순서
+
+- URL: https://letsaria.com/ko/guide/overdue-tasks-reset-guide/
+- 2027-01-02
+
+어제 보내기로 한 견적서가 아직 남았다면 날짜를 바꾸기 전에 무엇부터 할까요? 지연 안내 예문과 완료 확인법으로 밀린 일을 정리해 보세요.
+
+### 아이폰 음성으로 할 일 추가하기, 날짜와 숫자 실수 줄이는 법
+
+- URL: https://letsaria.com/ko/guide/voice-to-do-list-iphone/
+- 2027-01-02
+
+‘내일 세 시’와 ‘세 개’를 헷갈리지 않게 말해 보세요. 장보기와 약속을 음성으로 남기고 날짜, 수량, 중복을 확인하는 연습이에요.
+
+### 아이폰·아이패드·맥·애플워치 할 일 동기화, 한 건으로 확인하기
+
+- URL: https://letsaria.com/ko/guide/apple-ecosystem-todo-sync/
+- 2027-01-02
+
+아이폰에서 만든 할 일이 맥과 아이패드에 보이고 워치에서 끝나는지 한 건으로 확인하세요. 어디서 멈췄는지 기록하는 표도 담았어요.
+
+### Todoist·TickTick·Things 3 대안 비교, 행사 하나로 고르는 할 일 앱
+
+- URL: https://letsaria.com/ko/guide/todoist-ticktick-things-alternatives/
+- 2027-01-02
+
+팀 초대장과 내 발표 준비를 어디에 둘까요? Todoist, TickTick, Things 3, Aria를 행사 준비 한 건에 대입해 전환할 범위를 정해 보세요.
+
+### 직장인 업무 우선순위 정하기, 마감이 같은 두 가지 일 정리법
+
+- URL: https://letsaria.com/ko/guide/work-task-priority-guide/
+- 2027-01-02
+
+두 팀이 모두 정오까지 부탁했는데 한 시간밖에 없다면? 업무 순서를 정하고 마감 조정을 요청하는 예문과 실전 시간표를 확인하세요.
+
+### AI 할 일 관리 앱으로 하루 계획 자동화하기
+
+- URL: https://letsaria.com/ko/guide/ai-todo-daily-planning/
+- 2027-01-02
+
+면접과 원고 마감, 점심 약속을 한 문장으로 입력해 보세요. AI가 제안한 일정에서 중복을 덜고 마감 전에 쓸 시간을 확보하는 순서예요.
+
+### 타임블로킹으로 회의 사이 빈 시간에 할 일 배치하기
+
+- URL: https://letsaria.com/ko/guide/time-blocking-free-time-todo/
+- 2027-01-02
+
+40분이 비었는데 회의가 25분 늦게 끝났다면 어떻게 할까요? 준비와 정리 시간을 빼고 남은 15분에도 쓸 수 있는 할 일을 정해 봐요.
+
+### 아침 루틴과 저녁 회고를 잇는 체크리스트 만들기
+
+- URL: https://letsaria.com/ko/guide/morning-evening-routine-checklist/
+- 2027-01-02
+
+퇴근 전에 남긴 한 줄로 내일 아침을 시작해 보세요. 아침과 저녁에 짝지어 확인할 세 가지와 늦잠 잔 날의 짧은 루틴을 담았어요.
+
+### 자격증 시험 디데이와 공부 계획을 할 일 앱으로 관리하는 법
+
+- URL: https://letsaria.com/ko/guide/exam-study-dday-todo-guide/
+- 2027-01-02
+
+시험일까지 남은 날짜와 접수 마감일을 따로 관리해요. 모의고사 오답을 다시 풀 날짜와 시험장에 가기 전 확인할 준비물까지 정리했어요.
+
+### 프리랜서와 1인 창업자의 프로젝트 할 일 관리법
+
+- URL: https://letsaria.com/ko/guide/freelancer-project-todo-guide/
+- 2027-01-02
+
+시안 전달부터 고객 피드백, 최종 납품과 입금 확인까지 이어지는 할 일 목록을 만들어 보세요. 답장이 늦을 때 보낼 문장도 담았어요.
+
+### 주간 회고로 매주 되풀이되는 미완료 할 일 줄이기
+
+- URL: https://letsaria.com/ko/guide/weekly-review-todo-system/
+- 2027-01-02
+
+금요일마다 같은 일을 다음 주로 넘긴다면 두 번 미룬 항목부터 살펴보세요. 원인을 적고 다음 금요일에 바뀐 점을 확인하는 방법이에요.
+
+### 포모도로 집중 타이머와 할 일 앱을 함께 쓰는 법
+
+- URL: https://letsaria.com/ko/guide/focus-timer-pomodoro-todo/
+- 2027-01-02
+
+25분이 끝나도 보고서가 남았다면 어디까지 체크할까요? 타이머를 켜기 전 정한 결과와 중간에 끊겼을 때 쓸 재시작 메모를 예로 들어요.
+
+### 메모·스크랩·링크를 바로 할 일로 바꾸는 법
+
+- URL: https://letsaria.com/ko/guide/turn-notes-links-into-tasks/
+- 2027-01-02
+
+‘나중에 읽기’만 쌓인다면 저장한 자료 하나에서 필요한 행동과 끝낼 조건을 뽑아 보세요. 원문을 다시 찾을 수 있는 할 일 제목도 예로 들어요.
+
+### 중요한 마감일을 위한 아이폰 할 일 알림 설정법
+
+- URL: https://letsaria.com/ko/guide/never-miss-deadline-iphone-alerts/
+- 2027-01-02
+
+오후 6시 제출 마감이라면 언제 알림을 받아야 할까요? 제출 시간을 역산하고 아이폰 알림 허용, 집중 모드, 시간 지정 요약까지 점검해요.
+
+### 애플 미리 알림에서 할 일 앱으로 옮기기 전 해 볼 세 가지
+
+- URL: https://letsaria.com/ko/guide/upgrade-from-apple-reminders/
+- 2027-01-02
+
+Apple 미리 알림 원본을 남겨 두고 Aria로 개인 할 일 몇 개만 가져와 보세요. 공유 목록을 지키고 중복 알림을 확인하고 원래 목록으로 돌아가는 방법도 확인해요.
 
 ## 정책 · 지원
 
@@ -4623,6 +4762,145 @@ A. Write only what each of you agreed to do, with dates, and send it to the othe
 **Q. I forget what I heard right after the meeting.**  
 A. Get into the habit of writing one line as you walk out. Saying requests back helps too.
 
+### Best iPhone to-do app for 2027? Try these three errands
+
+- URL: https://letsaria.com/en/guide/best-iphone-todo-app-2027/
+- 2027-01-02
+
+Try Apple Reminders and Aria with a quick errand, a meeting and a changed deadline. Pick an iPhone task manager you can still use on a busy commute.
+
+### Free vs paid to-do apps, a seven-day subscription check
+
+- URL: https://letsaria.com/en/guide/free-vs-paid-todo-app/
+- 2027-01-02
+
+Decide whether a paid task app would help by logging missed reminders, AI limits and workarounds for a week. See which Aria features cost extra.
+
+### iPhone to-do widgets for the Lock Screen and Home Screen
+
+- URL: https://letsaria.com/en/guide/iphone-todo-widget-guide/
+- 2027-01-02
+
+Set up iPhone widgets for quick glances outside and task checkoffs at home. Check which details are visible before you leave your phone on a shared desk.
+
+### How to plan tasks and calendar events in one app
+
+- URL: https://letsaria.com/en/guide/todo-and-calendar-in-one-app/
+- 2027-01-02
+
+Plan backwards from a 3 pm talk with 40 minutes of prep and a 20-minute walk. Put tasks beside calendar events without double-booking yourself.
+
+### Recurring tasks and routines when you miss a Friday deadline
+
+- URL: https://letsaria.com/en/guide/recurring-tasks-routine-guide/
+- 2027-01-02
+
+Choose a repeating task for a weekly report and a routine for daily cleanup. See what to check after a late finish so the next deadline stays correct.
+
+### How to reset overdue tasks when someone is waiting
+
+- URL: https://letsaria.com/en/guide/overdue-tasks-reset-guide/
+- 2027-01-02
+
+Recover a missed handoff with a short message, a realistic new time and a way to verify delivery before clearing the task.
+
+### How to add tasks by voice on iPhone and catch date mistakes
+
+- URL: https://letsaria.com/en/guide/voice-to-do-list-iphone/
+- 2027-01-02
+
+Dictate a shopping list and an appointment on your iPhone. Catch mixed-up times, quantities and repeated lines before they reach your to-do list.
+
+### Check to-do sync across iPhone, iPad, Mac and Apple Watch
+
+- URL: https://letsaria.com/en/guide/apple-ecosystem-todo-sync/
+- 2027-01-02
+
+Trace a single task from iPhone to iPad and Mac, then finish it on Apple Watch. Find the last device that saw a change without risking your real lists.
+
+### Todoist, TickTick and Things 3 alternatives for one real project
+
+- URL: https://letsaria.com/en/guide/todoist-ticktick-things-alternatives/
+- 2027-01-02
+
+Compare Todoist, TickTick, Things 3 and Aria using a small event. Decide which parts of a project to move and which to keep in a shared tool.
+
+### How to prioritize work tasks with the same deadline
+
+- URL: https://letsaria.com/en/guide/work-task-priority-guide/
+- 2027-01-02
+
+Two teams want work by noon and you have one hour. Decide which task goes first, calculate the shortfall and ask for a revised deadline.
+
+### How to automate a daily plan with an AI to-do list
+
+- URL: https://letsaria.com/en/guide/ai-todo-daily-planning/
+- 2027-01-02
+
+Use one planning prompt to fit a writing task around an interview. Check for duplicate events, protect travel time and separate writing time from the deadline.
+
+### Time blocking for a gap that keeps shrinking
+
+- URL: https://letsaria.com/en/guide/time-blocking-free-time-todo/
+- 2027-01-02
+
+Turn a 40-minute calendar gap into a realistic work block. Use a five-minute fallback when a meeting runs late and still get to the next one on time.
+
+### A morning routine checklist that starts the night before
+
+- URL: https://letsaria.com/en/guide/morning-evening-routine-checklist/
+- 2027-01-02
+
+Pair an evening review with a morning routine. Leave one useful note at shutdown and use a shorter checklist when you wake up late.
+
+### Plan a certification exam with a countdown and a study list
+
+- URL: https://letsaria.com/en/guide/exam-study-dday-todo-guide/
+- 2027-01-02
+
+Track registration separately from exam day. Schedule a practice paper and a second attempt at missed questions, then check admission details.
+
+### A freelance project to-do list for solo business owners
+
+- URL: https://letsaria.com/en/guide/freelancer-project-todo-guide/
+- 2027-01-02
+
+Track draft delivery, client feedback, final files and payment separately. Use a follow-up message when a review runs late without losing the agreed deadline.
+
+### A weekly review for tasks that keep rolling over
+
+- URL: https://letsaria.com/en/guide/weekly-review-todo-system/
+- 2027-01-02
+
+Compare two Friday lists, find the work that stalled twice and change one condition. Use a short review note to check whether the change helped.
+
+### How to use a Pomodoro timer with a to-do list
+
+- URL: https://letsaria.com/en/guide/focus-timer-pomodoro-todo/
+- 2027-01-02
+
+Decide what to check off when the timer rings. Split a report into visible results and leave a restart note if a phone call interrupts your focus session.
+
+### Turn notes, saved links and clippings into actionable tasks
+
+- URL: https://letsaria.com/en/guide/turn-notes-links-into-tasks/
+- 2027-01-02
+
+Replace “read later” with a decision, a source you can reopen and a clear finish line. Try examples for meeting notes, hotel links and course material.
+
+### How to set iPhone reminders for important deadlines
+
+- URL: https://letsaria.com/en/guide/never-miss-deadline-iphone-alerts/
+- 2027-01-02
+
+Work back from a 6 pm submission cutoff. Test iPhone notification permissions, Focus and Scheduled Summary before you rely on a task alert.
+
+### How to try a new to-do app without leaving Apple Reminders
+
+- URL: https://letsaria.com/en/guide/upgrade-from-apple-reminders/
+- 2027-01-02
+
+Run a one-day Aria trial with three personal reminders. Keep shared lists intact, check for duplicate alerts and know how to switch back.
 
 ## Policies and support
 
